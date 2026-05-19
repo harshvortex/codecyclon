@@ -1,5 +1,16 @@
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence, useScroll, useTransform } from "motion/react";
+import { motion, AnimatePresence, useScroll, useTransform, useMotionValue, useSpring } from "motion/react";
+import { Routes, Route, useLocation } from "react-router-dom";
+import Home from "./pages/Home";
+import WorkDetail from "./pages/WorkDetail";
+import ServiceDetail from "./pages/ServiceDetail";
+import Ethos from "./pages/Ethos";
+import Insights from "./pages/Insights";
+import Initiate from "./pages/Initiate";
+import Portal from "./pages/Portal";
+import PageWrapper from "./components/PageWrapper";
+import TelemetryHUD from "./components/TelemetryHUD";
+import NeuralGlobe from "./components/NeuralGlobe";
 import { 
   Globe, 
   Cpu, 
@@ -29,13 +40,15 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import AIConsultant from "@/src/components/AIConsultant";
 import NeuralBackground from "@/src/components/NeuralBackground";
 import SocialSidebar from "@/src/components/SocialSidebar";
+import NProgress from "nprogress";
+import "nprogress/nprogress.css";
 
 const NAV_LINKS = [
-  { name: "Services", href: "#services" },
-  { name: "Work", href: "#work" },
-  { name: "AI Strategist", href: "#ai-strategist" },
-  { name: "FAQ", href: "#faq" },
-  { name: "Contact", href: "#contact" },
+  { name: "Ethos", href: "/ethos" },
+  { name: "Work", href: "/work/masterwork" },
+  { name: "Services", href: "/services/neural-core" },
+  { name: "Insights", href: "/insights" },
+  { name: "Initiate", href: "/initiate" },
 ];
 
 const SERVICES = [
@@ -157,16 +170,30 @@ const FAQ_DATA = [
 
 
 export default function App() {
+  const location = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isBotOpen, setIsBotOpen] = useState(false);
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  const cursorX = useMotionValue(-100);
+  const cursorY = useMotionValue(-100);
+  const cursorXSpring = useSpring(cursorX, { stiffness: 1200, damping: 50, mass: 0.05 });
+  const cursorYSpring = useSpring(cursorY, { stiffness: 1200, damping: 50, mass: 0.05 });
   const [isHovering, setIsHovering] = useState(false);
-  const [themeMode, setThemeMode] = useState<"dark" | "light">("dark");
+  const [themeMode, setThemeMode] = useState<"dark" | "light">(() => typeof window !== "undefined" && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
   const [isMobile, setIsMobile] = useState(false);
   const { scrollYProgress, scrollY } = useScroll();
   const scaleX = useTransform(scrollYProgress, [0, 1], [0, 1]);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [initialLoading, setInitialLoading] = useState(true);
 
+  useEffect(() => {
+    NProgress.configure({ showSpinner: false });
+    NProgress.start();
+    const timer = setTimeout(() => {
+      setInitialLoading(false);
+      NProgress.done();
+    }, 1500);
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     const checkMobile = () => {
@@ -181,7 +208,7 @@ export default function App() {
     if (isMobile) return;
     
     const handleMouseMove = (e: MouseEvent) => {
-      setMousePos({ x: e.clientX, y: e.clientY });
+      cursorX.set(e.clientX); cursorY.set(e.clientY);
       const target = e.target as HTMLElement;
       setIsHovering(!!target.closest("a, button, [role='button'], input, textarea"));
     };
@@ -208,6 +235,29 @@ export default function App() {
     }
   }, [themeMode]);
 
+  if (initialLoading) {
+    return (
+      <div className="fixed inset-0 bg-background flex flex-col items-center justify-center z-[9999] gap-8">
+        <motion.div initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }} className="relative flex items-center justify-center">
+          <motion.div animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 3, ease: "linear" }} className="absolute w-28 h-28 rounded-full border border-dashed border-primary/30" />
+          <motion.div animate={{ rotate: -360 }} transition={{ repeat: Infinity, duration: 5, ease: "linear" }} className="absolute w-40 h-40 rounded-full border border-dashed border-primary/10" />
+          <svg className="w-14 h-14 drop-shadow-[0_0_20px_rgba(59,130,246,0.5)]" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="50" fill="#3b82f6" />
+            <path d="M70 30 C50 10, 20 20, 20 50 C20 80, 50 90, 70 70" stroke="white" strokeWidth="12" strokeLinecap="round" fill="none" />
+            <path d="M60 40 C45 30, 35 35, 35 50 C35 65, 45 70, 60 60" stroke="white" strokeWidth="8" strokeLinecap="round" fill="none" />
+          </svg>
+        </motion.div>
+        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="text-center">
+          <div className="text-xl font-black tracking-tighter uppercase"><span className="text-foreground">Code</span><span className="text-primary">Cyclon</span></div>
+          <div className="text-[9px] uppercase tracking-[0.4em] text-foreground/30 font-bold mt-1">Initializing Systems</div>
+        </motion.div>
+        <div className="w-48 h-[2px] bg-foreground/5 rounded-full overflow-hidden">
+          <motion.div initial={{ x: "-100%" }} animate={{ x: "0%" }} transition={{ duration: 1.3, ease: [0.22, 1, 0.36, 1] }} className="h-full bg-primary rounded-full" />
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-background text-foreground transition-colors duration-500 overflow-x-hidden font-sans relative selection:bg-primary/20">
       <div className="bg-grid" />
@@ -217,24 +267,16 @@ export default function App() {
       {!isMobile && (
         <>
           <motion.div 
-            className="fixed w-2 h-2 bg-primary rounded-full pointer-events-none z-[99999]"
-            animate={{ 
-              x: mousePos.x - 4, 
-              y: mousePos.y - 4,
-              scale: isHovering ? 0 : 1
-            }}
-            transition={{ type: "spring", damping: 30, stiffness: 600, mass: 0.2 }}
+            className="fixed top-0 left-0 w-3 h-3 bg-white rounded-full pointer-events-none z-[99999] mix-blend-difference"
+            style={{ x: cursorX, y: cursorY, translateX: "-6px", translateY: "-6px" }}
+            animate={{ scale: isHovering ? 0 : 1 }}
+            transition={{ duration: 0.1 }}
           />
           <motion.div 
-            className="fixed w-12 h-12 border border-primary/30 rounded-full pointer-events-none z-[99998]"
-            animate={{ 
-              x: mousePos.x - 24, 
-              y: mousePos.y - 24,
-              scale: isHovering ? 2 : 1,
-              backgroundColor: isHovering ? "var(--primary-glow)" : "transparent",
-              borderColor: isHovering ? "var(--primary)" : "var(--primary-glow)"
-            }}
-            transition={{ type: "spring", damping: 35, stiffness: 300, mass: 0.4 }}
+            className="fixed top-0 left-0 w-12 h-12 bg-white rounded-full pointer-events-none z-[99998] mix-blend-difference flex items-center justify-center"
+            style={{ x: cursorXSpring, y: cursorYSpring, translateX: "-24px", translateY: "-24px" }}
+            animate={{ scale: isHovering ? 1.8 : 0.5, opacity: isHovering ? 1 : 0.4 }}
+            transition={{ type: "spring", damping: 30, stiffness: 500 }}
           />
         </>
       )}
@@ -249,9 +291,13 @@ export default function App() {
       <nav className={`fixed top-0 w-full z-50 transition-all duration-500 border-b ${isScrolled ? "bg-background/80 backdrop-blur-xl border-border py-4" : "bg-transparent border-transparent py-8"}`}>
         <div className="max-w-[1400px] mx-auto px-6 md:px-10 flex items-center justify-between">
           <div className="flex items-center gap-12">
-            <a href="#" className="font-sans text-2xl font-black tracking-tighter hover:tracking-normal transition-all duration-700 flex items-center gap-2 group">
-              <span className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-background text-sm group-hover:rotate-[360deg] transition-transform duration-1000 shadow-lg shadow-primary/20">C</span>
-              Codecyclon
+            <a href="/" className="font-sans text-2xl font-black tracking-tighter hover:tracking-normal transition-all duration-700 flex items-center gap-2 group">
+              <svg className="w-8 h-8 group-hover:rotate-[360deg] transition-transform duration-1000 shadow-lg shadow-primary/20 rounded-full" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="50" fill="#3b82f6" />
+                <path d="M70 30 C50 10, 20 20, 20 50 C20 80, 50 90, 70 70" stroke="white" strokeWidth="12" strokeLinecap="round" fill="none" />
+                <path d="M60 40 C45 30, 35 35, 35 50 C35 65, 45 70, 60 60" stroke="#0f172a" strokeWidth="8" strokeLinecap="round" fill="none" className="dark:stroke-background stroke-white" />
+              </svg>
+              <span className="text-foreground">Code</span><span className="text-primary -ml-[2px]">Cyclon</span>
             </a>
             <div className="hidden lg:flex items-center gap-10">
               {NAV_LINKS.map((link) => (
@@ -332,414 +378,32 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      {/* Hero Section */}
-      <section className="relative min-h-screen flex flex-col justify-center px-6 md:px-10 overflow-hidden pt-20">
-        <NeuralBackground />
-        <div className="kinetic-glow" />
-        
-        <div className="max-w-[1400px] mx-auto w-full relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <motion.div 
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.5, duration: 0.8 }}
-              className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-primary/20 bg-primary/5 text-primary font-bold uppercase tracking-[0.3em] text-[10px] mb-8"
-            >
-              <span className="w-1.5 h-1.5 bg-primary rounded-full animate-pulse" />
-              The Architectural Standard
-            </motion.div>
-            
-            <h1 className="text-[clamp(2.5rem,8vw,8rem)] md:text-[clamp(4rem,10vw,10rem)] font-sans font-black leading-[1] md:leading-[0.8] tracking-tighter mb-8 md:mb-12 uppercase text-gradient">
-              Architecting <br />
-              <span className="text-primary drop-shadow-[0_0_15px_rgba(14,165,233,0.3)]">Digital Systems.</span>
-            </h1>
-
-            <p className="text-xl md:text-3xl text-foreground/50 max-w-2xl leading-relaxed font-light mb-12 tracking-tight">
-              Codecyclon engineers high-integrity digital systems and strategic roadmaps for enterprises that demand <span className="text-foreground font-medium">architectural excellence</span> and <span className="text-foreground font-medium">strategic foresight</span>.
-            </p>
-
-            <div className="flex flex-wrap gap-6 items-center">
-              <a href="#contact">
-                <Button className="h-14 md:h-16 px-8 md:px-10 bg-primary text-background hover:scale-105 transition-all rounded-2xl font-bold uppercase tracking-widest text-[11px] flex items-center gap-3 btn-sweep shadow-xl shadow-primary/20 dark:shadow-[0_4px_20px_rgba(56,189,248,0.25)]">
-                   Get a Free Quote <ArrowRight size={18} />
-                </Button>
-              </a>
-              <a href="#work">
-                 <Button variant="outline" className="h-14 md:h-16 px-8 md:px-10 border-border text-foreground hover:bg-foreground/[0.02] dark:hover:bg-foreground/[0.05] transition-all rounded-2xl font-bold uppercase tracking-widest text-[11px] flex items-center gap-3">
-                   View Masterworks
-                 </Button>
-              </a>
-              
-              <div className="flex items-center gap-8 md:gap-12 pl-4 md:pl-8 border-l border-border mt-4 md:mt-0">
-                <div>
-                  <motion.div 
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    className="text-3xl font-sans font-bold text-primary"
-                  >
-                    140+
-                  </motion.div>
-                  <div className="text-[9px] uppercase tracking-widest text-foreground/40 font-bold">Solutions Shipped</div>
-                </div>
-                <div>
-                  <motion.div 
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    className="text-3xl font-sans font-bold text-primary"
-                  >
-                    $200M+
-                  </motion.div>
-                  <div className="text-[9px] uppercase tracking-widest text-foreground/40 font-bold">Client Value Created</div>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-
-        {/* Parallax Image Simulation */}
-        <motion.div 
-          style={{ y: useTransform(scrollY, [0, 500], [0, 100]) }}
-          className="absolute right-[-10%] top-1/2 -translate-y-1/2 w-2/3 h-full opacity-[0.03] dark:opacity-[0.07] pointer-events-none hidden lg:block"
-        >
-          <div className="w-full h-full border-[40px] border-primary rounded-full mix-blend-overlay filter blur-[100px]" />
-        </motion.div>
-      </section>
-
-      {/* Tech Marquee */}
-      <section className="py-24 bg-foreground/[0.02] border-y border-border overflow-hidden">
-        <div className="marquee-track flex gap-24 items-center">
-          {[...Array(2)].map((_, i) => (
-            <div key={i} className="flex gap-24 items-center shrink-0">
-              {["CONSULTANCY", "STRATEGY", "SYSTEMS", "ARCHITECTURE", "AI OPS", "SOLUTIONS", "ENTERPRISE", "NEURAL"].map(tech => (
-                <span key={tech} className="text-5xl md:text-8xl font-sans font-black opacity-[0.05] hover:opacity-100 hover:text-primary transition-all duration-500 cursor-default tracking-tighter">
-                  {tech}
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
-      </section>
-
-
-      {/* Manifesto / About Section */}
-      <section id="about" className="py-40 px-6 md:px-10 max-w-[1400px] mx-auto text-center">
-        <motion.div 
-          initial={{ opacity: 0, scale: 0.98 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1 }}
-          className="max-w-4xl mx-auto"
-        >
-          <p className="text-primary font-bold uppercase tracking-[0.4em] text-[10px] mb-8">The Ethos</p>
-          <h2 className="text-[clamp(2.5rem,5vw,6rem)] font-sans font-black leading-tight mb-12 uppercase tracking-tighter">
-            We don't just build code. <br />
-            <span className="text-primary">We architect futures.</span>
-          </h2>
-          <p className="text-xl md:text-3xl text-foreground/40 font-light leading-relaxed max-w-2xl mx-auto tracking-tight">
-            Codecyclon is a strategic engineering partner. We operate at the intersection of <span className="text-foreground/80 font-medium">high-level consultancy</span> and <span className="text-foreground/80 font-medium">complex system architecture</span>.
-          </p>
-        </motion.div>
-      </section>
-
-      {/* Capabilities (Glass Bento Grid) */}
-      <section id="services" className="py-20 px-6 md:px-10 max-w-[1400px] mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {SERVICES.map((service, i) => (
-              <motion.div 
-                key={i}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1, duration: 0.8 }}
-                className="glass-card p-10 group relative"
-              >
-                <div className={`absolute -right-10 -top-10 w-40 h-40 bg-gradient-to-br ${service.color} rounded-full blur-[80px] opacity-0 group-hover:opacity-100 transition-opacity duration-1000`} />
-                <div className="relative z-10">
-                  <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-10 group-hover:scale-110 transition-transform duration-700 shadow-inner">
-                    {service.icon}
-                  </div>
-                  <h3 className="text-3xl font-sans font-black mb-6 uppercase tracking-tighter group-hover:text-primary transition-colors duration-500">{service.title}</h3>
-                  <p className="text-xl text-foreground/50 font-light leading-relaxed mb-10 tracking-tight">
-                    {service.description}
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {service.tags.map(tag => (
-                      <Badge key={tag} variant="outline" className="text-[10px] uppercase tracking-widest border-border text-foreground/40 bg-foreground/[0.02] px-3 py-1">{tag}</Badge>
-                    ))}
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-      </section>
-
-      {/* Feature Strip */}
-      <section className="py-24 border-y border-border bg-foreground/[0.01]">
-        <div className="px-6 md:px-10 max-w-[1400px] mx-auto flex flex-wrap justify-center lg:justify-between gap-6 md:gap-12">
-          {[
-            { icon: <ShieldCheck />, text: "ISO 27001 Certified" },
-            { icon: <Zap />, text: "Real-time Latency Ops" },
-            { icon: <Layers />, text: "Infinite Scalability" },
-            { icon: <Rocket />, text: "Green Code Verified" }
-          ].map((feat, i) => (
-            <div key={i} className="flex items-center gap-4 md:gap-6 group bg-background dark:bg-card-bg px-6 py-3 rounded-full border border-border shadow-sm">
-              <div className="w-12 h-12 md:w-16 md:h-16 rounded-full border border-border flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-background transition-all duration-700 shadow-sm">
-                {feat.icon}
-              </div>
-              <span className="text-[10px] md:text-[11px] uppercase font-bold tracking-[0.2em] text-foreground/60 group-hover:text-foreground transition-colors">{feat.text}</span>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Process Section */}
-      <section id="process" className="py-40 px-6 md:px-10 max-w-[1400px] mx-auto border-b border-border">
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-24"
-        >
-          <p className="text-primary font-bold uppercase tracking-[0.4em] text-[10px] mb-6">Methodology</p>
-          <h2 className="text-[clamp(2.5rem,5vw,6rem)] font-sans font-black leading-tight mb-8 uppercase tracking-tighter">
-            How we <br /><span className="text-primary">Work.</span>
-          </h2>
-        </motion.div>
-        
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-8">
-          {[
-            { step: "01", title: "Discovery", desc: "Technical audit & strategy" },
-            { step: "02", title: "Design", desc: "Architecture & UI/UX" },
-            { step: "03", title: "Build", desc: "Engineering & integration" },
-            { step: "04", title: "Launch", desc: "Deployment & QA" },
-            { step: "05", title: "Support", desc: "Scaling & maintenance" }
-          ].map((item, i) => (
-            <motion.div 
-              key={i}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              className="glass-card p-8 text-center group relative overflow-hidden flex flex-col items-center justify-center min-h-[240px]"
-            >
-              <div className="text-5xl font-black text-primary/10 mb-6 group-hover:text-primary transition-colors duration-500 absolute top-4 right-6">{item.step}</div>
-              <h3 className="text-xl font-bold mb-3 text-foreground uppercase tracking-wider mt-4">{item.title}</h3>
-              <p className="text-sm text-foreground/50">{item.desc}</p>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      {/* Featured Work */}
-      <section id="work" className="py-40 px-6 md:px-10 max-w-[1400px] mx-auto">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-24 gap-8">
-          <h2 className="text-[clamp(2.5rem,5vw,6rem)] font-sans font-bold leading-tight uppercase tracking-tighter">
-            Selected <br /><span className="text-primary font-black">Masterworks.</span>
-          </h2>
-          <a href="#" className="text-primary font-bold uppercase tracking-[0.3em] text-[10px] border-b border-primary pb-2 group hover:pr-8 transition-all duration-500">
-            View All Systems
-          </a>
-        </div>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-16">
-          {PROJECTS.map((project, i) => (
-            <motion.div 
-              key={i}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1, duration: 0.8 }}
-              className="group"
-            >
-              <div className="overflow-hidden rounded-[2.5rem] mb-10 aspect-[4/3] relative border border-border bg-gradient-to-br from-background via-foreground/[0.02] to-primary/5 shadow-xl transition-all duration-500 group-hover:shadow-2xl flex items-center justify-center">
-                <div className="absolute inset-0 bg-grid opacity-20 pointer-events-none" />
-                <div className="text-4xl font-mono font-black text-foreground/10 group-hover:text-primary/20 transition-colors duration-500 z-10">{project.code}</div>
-                
-                <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 z-20" />
-                <div className="absolute bottom-6 left-6 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-700 opacity-0 group-hover:opacity-100 z-30">
-                  <Badge className="bg-primary text-background uppercase tracking-widest text-[9px] px-3 py-1 shadow-xl">
-                    {project.category}
-                  </Badge>
-                </div>
-              </div>
-              <h3 className="text-2xl md:text-3xl font-sans font-black mb-4 group-hover:text-primary transition-colors duration-500 uppercase tracking-tighter">{project.title}</h3>
-              <p className="text-lg text-foreground/40 font-light leading-relaxed mb-6 line-clamp-2 tracking-tight">{project.description}</p>
-              <a href={project.link} className="inline-flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.3em] text-primary group-hover:gap-6 transition-all duration-700">
-                Explore Architecture <ArrowRight size={14} />
-              </a>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      {/* AI Strategist Chat */}
-      <section id="ai-strategist" className="py-40 px-6 md:px-10 max-w-[1400px] mx-auto">
-        <div className="glass-card rounded-[3.5rem] overflow-hidden grid grid-cols-1 lg:grid-cols-2">
-          <div className="p-10 md:p-20 flex flex-col justify-center">
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-            >
-              <h2 className="text-[clamp(2.5rem,4vw,5rem)] font-sans font-black leading-[1] mb-10 uppercase text-gradient tracking-tighter">
-                Consult with <br /><span className="text-primary">Arch.</span>
-              </h2>
-              <p className="text-xl text-foreground/50 font-light leading-relaxed mb-12">
-                Arch is our proprietary AI Strategist, trained on over <span className="text-foreground/80 font-medium">50,000 hours</span> of engineering data to help you scope your project in real-time.
-              </p>
-              <div className="flex items-center gap-6">
-                <div className="flex -space-x-4">
-                  {['JD', 'AM', 'RK', 'SL'].map((initials, i) => (
-                    <div key={i} className="w-14 h-14 rounded-full border-4 border-background bg-foreground/[0.05] shadow-lg flex items-center justify-center overflow-hidden relative group cursor-pointer">
-                       <span className="text-sm font-bold text-foreground/60 group-hover:text-primary transition-colors">{initials}</span>
-                    </div>
-                  ))}
-                </div>
-                <div className="flex flex-col">
-                   <span className="text-xl font-sans font-bold text-primary">400+</span>
-                   <span className="text-[9px] uppercase font-bold tracking-[0.2em] text-foreground/40">Founders Scoped</span>
-                </div>
-              </div>
-            </motion.div>
-          </div>
-          <div className="bg-foreground/[0.03] border-l border-border relative p-4 md:p-8">
-            <AIConsultant />
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ Section */}
-      <section id="faq" className="py-40 px-6 md:px-10 max-w-4xl mx-auto">
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-24"
-        >
-          <p className="text-primary font-bold uppercase tracking-[0.4em] text-[10px] mb-6">Inquiries</p>
-          <h2 className="text-[clamp(2.5rem,5vw,6rem)] font-sans font-black leading-tight mb-8 uppercase tracking-tighter">
-            Frequent <br /><span className="text-primary">Inquiries.</span>
-          </h2>
-        </motion.div>
-        <div className="space-y-6">
-          <Accordion type="single" collapsible className="w-full space-y-4">
-            {FAQ_DATA.map((item, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-              >
-                <AccordionItem value={`item-${i}`} className="glass-card border-border rounded-3xl px-8 hover:bg-foreground/[0.02] transition-all duration-500">
-                  <AccordionTrigger className="text-xl md:text-2xl font-sans font-bold py-10 hover:no-underline text-foreground text-left group/trigger">
-                    <div className="flex items-center justify-between w-full pr-4">
-                      <span className="group-hover/trigger:text-primary transition-colors duration-500 tracking-tight">{item.q}</span>
-                      <div className="w-12 h-12 rounded-2xl bg-primary/5 flex items-center justify-center text-primary group-data-[state=open]:rotate-[135deg] transition-transform duration-700 shadow-inner">
-                        <Plus size={24} />
-                      </div>
-                    </div>
-                  </AccordionTrigger>
-                  <AccordionContent className="text-lg md:text-xl text-foreground/40 font-light leading-relaxed pb-12 pt-4 border-t border-border px-2 tracking-tight">
-                    {item.a}
-                  </AccordionContent>
-                </AccordionItem>
-              </motion.div>
-            ))}
-          </Accordion>
-        </div>
-      </section>
-
-      {/* Contact Section */}
-      <section id="contact" className="py-40 px-6 md:px-10 max-w-[1400px] mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-32">
-          <div>
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-            >
-              <h2 className="text-[clamp(2.5rem,5vw,6rem)] font-sans font-black leading-tight mb-10 uppercase tracking-tighter">
-                Initiate <br /><span className="text-primary">Sequence.</span>
-              </h2>
-              <p className="text-xl text-foreground/40 font-light leading-relaxed mb-16 max-w-md tracking-tight">
-                Ready to architect the digital future? We reply within <span className="text-foreground/80 font-medium">24 hours</span>.
-              </p>
-              
-              <div className="space-y-12">
-                <div className="flex items-center gap-8 group">
-                  <div className="w-16 h-16 rounded-2xl bg-foreground/[0.03] border border-border flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-background transition-all duration-700 shadow-sm">
-                    <Mail size={24} />
-                  </div>
-                  <div className="group-hover:translate-x-3 transition-transform duration-700">
-                    <div className="text-[10px] uppercase font-bold tracking-[0.4em] text-foreground/20 mb-2">Direct Channel</div>
-                    <a href="mailto:hq@codecyclon.com" className="text-2xl md:text-3xl font-sans font-bold text-foreground hover:text-primary transition-colors">hq@codecyclon.com</a>
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex gap-4 mt-20">
-                {[Linkedin, Instagram, Twitter, Github].map((Icon, i) => (
-                  <a key={i} href="#" className="w-16 h-16 rounded-2xl bg-foreground/[0.03] border border-border flex items-center justify-center hover:bg-primary hover:text-background transition-all duration-700 text-foreground/20 hover:scale-110 shadow-sm">
-                    <Icon size={24} />
-                  </a>
-                ))}
-              </div>
-            </motion.div>
-          </div>
-
-          <motion.form 
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="space-y-12 bg-white dark:bg-foreground/[0.03] p-8 md:p-16 rounded-[4rem] border-2 border-primary/20 shadow-[0_40px_100px_-20px_rgba(0,0,0,0.08)] dark:shadow-2xl"
-          >
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-              <div className="flex flex-col gap-4">
-                <label className="text-[10px] uppercase font-bold tracking-[0.4em] text-foreground/40 ml-4">Identity</label>
-                <input 
-                  type="text" 
-                  placeholder="Enter your name" 
-                  className="bg-transparent border-b border-border py-6 px-4 text-2xl font-light focus:outline-none focus:border-primary transition-colors text-foreground placeholder:text-foreground/20"
-                />
-              </div>
-              <div className="flex flex-col gap-4">
-                <label className="text-[10px] uppercase font-bold tracking-[0.4em] text-foreground/40 ml-4">Email</label>
-                <input 
-                  type="email" 
-                  placeholder="email@company.com" 
-                  className="bg-transparent border-b border-border py-6 px-4 text-2xl font-light focus:outline-none focus:border-primary transition-colors text-foreground placeholder:text-foreground/20"
-                />
-              </div>
-            </div>
-            <div className="flex flex-col gap-4">
-              <label className="text-[10px] uppercase font-bold tracking-[0.4em] text-foreground/40 ml-4">Project Brief</label>
-              <textarea 
-                placeholder="Tell us about the system you envision..." 
-                rows={4}
-                className="bg-transparent border-b border-border py-6 px-4 text-2xl font-light focus:outline-none focus:border-primary transition-colors resize-none text-foreground placeholder:text-foreground/20"
-              />
-            </div>
-            <Button className="w-full h-24 bg-primary text-background font-bold uppercase tracking-[0.4em] text-sm hover:scale-[1.02] transition-all rounded-3xl flex items-center gap-6 justify-center btn-sweep shadow-xl shadow-primary/20 dark:shadow-[0_4px_20px_rgba(56,189,248,0.25)]">
-              Send Message <Rocket size={24} />
-            </Button>
-            <p className="text-center text-[10px] uppercase tracking-widest text-foreground/40 mt-6 flex items-center justify-center gap-2">
-              <ShieldCheck size={14} /> No spam. No sharing.
-            </p>
-          </motion.form>
-        </div>
-      </section>
-
+      <div className="pt-20 relative z-10">
+        <AnimatePresence mode="wait">
+          <Routes location={location} key={location.pathname}>
+            <Route path="/" element={<PageWrapper><Home /></PageWrapper>} />
+            <Route path="/work/:id" element={<PageWrapper><WorkDetail /></PageWrapper>} />
+            <Route path="/services/:slug" element={<PageWrapper><ServiceDetail /></PageWrapper>} />
+            <Route path="/ethos" element={<PageWrapper><Ethos /></PageWrapper>} />
+            <Route path="/insights" element={<PageWrapper><Insights /></PageWrapper>} />
+            <Route path="/initiate" element={<PageWrapper><Initiate /></PageWrapper>} />
+            <Route path="/portal" element={<PageWrapper><Portal /></PageWrapper>} />
+          </Routes>
+        </AnimatePresence>
+      </div>
       {/* Footer */}
-      <footer className="border-t border-border bg-foreground/[0.01]">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-10 py-32">
+      <footer className="border-t border-border bg-primary/5 dark:bg-foreground/[0.01] relative overflow-hidden">
+        <NeuralGlobe />
+        <div className="max-w-[1400px] mx-auto px-6 md:px-10 py-32 relative z-10">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-24">
             <div className="max-w-md">
-              <a href="#" className="font-sans text-4xl font-black tracking-tighter text-primary mb-8 block">
-                Codecyclon
+              <a href="/" className="font-sans text-4xl font-black tracking-tighter hover:tracking-normal transition-all duration-700 flex items-center gap-2 group mb-8">
+                <svg className="w-10 h-10 shadow-lg shadow-primary/20 rounded-full" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="50" cy="50" r="50" fill="#3b82f6" />
+                  <path d="M70 30 C50 10, 20 20, 20 50 C20 80, 50 90, 70 70" stroke="white" strokeWidth="12" strokeLinecap="round" fill="none" />
+                  <path d="M60 40 C45 30, 35 35, 35 50 C35 65, 45 70, 60 60" stroke="#0f172a" strokeWidth="8" strokeLinecap="round" fill="none" className="dark:stroke-background stroke-white" />
+                </svg>
+                <span className="text-foreground">Code</span><span className="text-primary -ml-[2px]">Cyclon</span>
               </a>
               <p className="text-2xl text-foreground/20 font-light italic leading-relaxed">
                 Architecting digital futures for the elite. Based in India, shipping globally.
@@ -763,6 +427,13 @@ export default function App() {
                   <span>Dehradun, IN</span>
                   <span>Berlin, DE</span>
                   <span>Remote Ops</span>
+                </div>
+              </div>
+              <div>
+                <h4 className="text-[11px] uppercase font-bold tracking-[0.4em] text-foreground/20 mb-10">Clients</h4>
+                <div className="flex flex-col gap-6 text-lg font-sans font-medium text-foreground/40">
+                  <a href="/portal" className="hover:text-primary transition-colors">Client Portal</a>
+                  <a href="#" className="hover:text-primary transition-colors">Documentation</a>
                 </div>
               </div>
             </div>
@@ -840,6 +511,7 @@ export default function App() {
           {isBotOpen ? <X size={28} className="relative z-10 md:w-8 md:h-8" /> : <Bot size={28} className="relative z-10 md:w-8 md:h-8" />}
         </motion.button>
       </div>
+      <TelemetryHUD />
     </div>
   );
 }

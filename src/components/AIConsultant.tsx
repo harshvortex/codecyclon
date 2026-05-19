@@ -99,11 +99,11 @@ Current Strategic Query: ${userMessage}` }],
               <Bot size={24} />
             </div>
             <div>
-              <CardTitle className="text-foreground font-sans flex items-center gap-2 tracking-tight font-black uppercase text-sm">
+              <CardTitle className="text-white font-sans flex items-center gap-2 tracking-tight font-black uppercase text-sm">
                 Arch
                 <Badge variant="outline" className="text-[9px] uppercase tracking-[0.2em] border-primary/30 text-primary bg-primary/5 px-2">v4.0</Badge>
               </CardTitle>
-              <CardDescription className="text-foreground/40 text-[9px] uppercase tracking-[0.25em] font-bold">Strategic Neural Core</CardDescription>
+              <CardDescription className="text-white/40 text-[9px] uppercase tracking-[0.25em] font-bold">Strategic Neural Core</CardDescription>
             </div>
           </div>
           <Sparkles className="text-primary/50 animate-pulse" size={18} />
@@ -127,7 +127,7 @@ Current Strategic Query: ${userMessage}` }],
                     <div className={`p-5 rounded-2xl text-sm leading-relaxed shadow-xl ${
                       m.role === "user" 
                          ? "bg-primary text-white font-semibold rounded-tr-none" 
-                        : "bg-white/[0.03] border border-white/5 text-foreground/90 rounded-tl-none font-sans"
+                        : "bg-white/[0.03] border border-white/5 text-white/90 rounded-tl-none font-sans"
                     }`}>
                       <div className="markdown-body prose dark:prose-invert prose-sm max-w-none">
                         <ReactMarkdown>{m.content}</ReactMarkdown>
@@ -145,7 +145,7 @@ Current Strategic Query: ${userMessage}` }],
               >
                 <div className="flex gap-4 items-center bg-white/[0.03] border border-white/5 p-5 rounded-2xl rounded-tl-none">
                   <Loader2 className="animate-spin text-primary" size={16} />
-                  <span className="text-[10px] text-foreground/30 font-bold uppercase tracking-[0.2em]">Synthesizing Strategy...</span>
+                  <span className="text-[10px] text-white/30 font-bold uppercase tracking-[0.2em]">Synthesizing Strategy...</span>
                 </div>
               </motion.div>
             )}
@@ -159,7 +159,7 @@ Current Strategic Query: ${userMessage}` }],
               placeholder="Query the architect..."
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              className="bg-white/[0.03] border-white/5 text-foreground placeholder:text-foreground/20 focus-visible:ring-primary rounded-xl h-14 text-sm"
+              className="bg-white/[0.03] border-white/5 text-white placeholder:text-white/20 focus-visible:ring-primary rounded-xl h-14 text-sm"
               disabled={isLoading}
             />
             <Button 
@@ -171,7 +171,7 @@ Current Strategic Query: ${userMessage}` }],
               <Send size={20} />
             </Button>
           </form>
-          <p className="text-[8px] text-foreground/10 mt-6 text-center font-bold uppercase tracking-[0.4em]">Proprietary Neural Engine / Codecyclon Studio</p>
+          <p className="text-[8px] text-white/10 mt-6 text-center font-bold uppercase tracking-[0.4em]">Proprietary Neural Engine / Codecyclon Studio</p>
         </div>
       </CardContent>
     </Card>

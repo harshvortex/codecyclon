@@ -7,8 +7,8 @@ const SocialSidebar = () => {
     { icon: <Linkedin size={18} />, href: "#", label: "LinkedIn" },
     { icon: <Instagram size={18} />, href: "#", label: "Instagram" },
     { icon: <Twitter size={18} />, href: "#", label: "Twitter" },
-    { icon: <Github size={18} />, href: "#", label: "GitHub" },
-    { icon: <Mail size={18} />, href: "mailto:hq@codecyclon.com", label: "Email" },
+    { icon: <Github size={18} />, href: "https://www.github.com/codecyclon/", label: "GitHub" },
+    { icon: <Mail size={18} />, href: "mailto:codecyclon@gmail.com", label: "Email" },
   ];
 
   return (
@@ -21,7 +21,7 @@ const SocialSidebar = () => {
           animate={{ x: 0, opacity: 1 }}
           transition={{ delay: 1 + i * 0.1, duration: 0.8 }}
           whileHover={{ x: -8 }}
-          className="w-12 h-12 bg-white/[0.03] dark:bg-white/[0.03] border border-black/5 dark:border-white/5 backdrop-blur-xl flex items-center justify-center rounded-xl text-foreground/40 hover:text-primary hover:border-primary/30 transition-all duration-300 group relative"
+          className="w-12 h-12 bg-background dark:bg-white/[0.03] border border-border dark:border-white/5 backdrop-blur-xl flex items-center justify-center rounded-xl text-foreground/40 hover:text-primary hover:border-primary/30 transition-all duration-300 group relative"
         >
           {social.icon}
           <span className="absolute right-14 px-3 py-1.5 rounded-lg bg-primary text-background text-[10px] font-bold uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">
