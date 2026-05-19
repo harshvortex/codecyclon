@@ -61,16 +61,16 @@
   }
 
   .dark {
-    --bg: #0a0a0a; /* Layered darks: body */
-    --fg: #e2e2e2; /* Avoid pure white for body copy */
+    --bg: #020205; /* Absolute OLED obsidian pitch-black backdrop */
+    --fg: #e2e2e2; /* Sleek slate-white text */
     --primary: #38bdf8;
-    --primary-glow: rgba(56, 189, 248, 0.15);
+    --primary-glow: rgba(56, 189, 248, 0.12);
     --accent: #c084fc;
-    --border-color: rgba(255, 255, 255, 0.1);
-    --glass-bg: rgba(30, 30, 30, 0.8); /* #1e1e1e for testimonial / cards on dark */
-    --glass-border: rgba(255, 255, 255, 0.15); /* Visible border */
-    --card-bg: #111111; /* Layered darks: cards */
-    --form-bg: #1a1a1a; /* Layered darks: modals */
+    --border-color: rgba(255, 255, 255, 0.06);
+    --glass-bg: rgba(8, 8, 12, 0.85); /* Rich dark obsidian translucent glass */
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --card-bg: #07070a; /* Premium floating dark card backdrop */
+    --form-bg: #0d0d10;
     --selection-bg: rgba(56, 189, 248, 0.3);
     color-scheme: dark;
   }
@@ -149,40 +149,9 @@
   /* Enhanced Glass Card */
   .glass-card {
     @apply relative backdrop-blur-md border transition-all duration-700 rounded-[3rem] overflow-hidden;
-    background-color: rgba(10, 10, 10, 0.92);
-    border-color: rgba(255, 255, 255, 0.12);
-    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.3);
-    color: #e2e2e2;
-  }
-
-  .glass-card h1,
-  .glass-card h2,
-  .glass-card h3,
-  .glass-card h4,
-  .glass-card h5,
-  .glass-card h6 {
-    color: #ffffff !important;
-  }
-
-  .glass-card p,
-  .glass-card span:not(.text-primary):not(.bg-primary) {
-    color: rgba(255, 255, 255, 0.6);
-  }
-
-  .glass-card .text-foreground {
-    color: #ffffff !important;
-  }
-
-  .glass-card .text-foreground\/50,
-  .glass-card .text-foreground\/40,
-  .glass-card .text-foreground\/30 {
-    color: rgba(255, 255, 255, 0.4) !important;
-  }
-
-  .glass-card input,
-  .glass-card textarea {
-    color: #ffffff !important;
-    border-color: rgba(255, 255, 255, 0.15) !important;
+    background-color: var(--glass-bg);
+    border-color: var(--glass-border);
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
   }
 
   .dark .glass-card {

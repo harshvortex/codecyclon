@@ -91,19 +91,19 @@ Current Strategic Query: ${userMessage}` }],
   };
 
   return (
-    <Card className="w-full max-w-2xl mx-auto border-white/5 bg-white/[0.02] backdrop-blur-3xl shadow-[0_0_50px_-12px_theme(colors.primary/10%)] overflow-hidden h-[600px] flex flex-col rounded-[2rem]">
-      <CardHeader className="border-b border-white/5 bg-white/[0.01]">
+    <Card className="w-full max-w-2xl mx-auto border-border bg-background/80 backdrop-blur-3xl shadow-[0_0_50px_-12px_theme(colors.primary/10%)] overflow-hidden h-[600px] flex flex-col rounded-[2rem]">
+      <CardHeader className="border-b border-border bg-background/50">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-4">
             <div className="p-3 rounded-2xl bg-primary/10 text-primary shadow-lg shadow-primary/5">
               <Bot size={24} />
             </div>
             <div>
-              <CardTitle className="text-white font-sans flex items-center gap-2 tracking-tight font-black uppercase text-sm">
+              <CardTitle className="text-foreground font-sans flex items-center gap-2 tracking-tight font-black uppercase text-sm">
                 Arch
                 <Badge variant="outline" className="text-[9px] uppercase tracking-[0.2em] border-primary/30 text-primary bg-primary/5 px-2">v4.0</Badge>
               </CardTitle>
-              <CardDescription className="text-white/40 text-[9px] uppercase tracking-[0.25em] font-bold">Strategic Neural Core</CardDescription>
+              <CardDescription className="text-foreground/40 text-[9px] uppercase tracking-[0.25em] font-bold">Strategic Neural Core</CardDescription>
             </div>
           </div>
           <Sparkles className="text-primary/50 animate-pulse" size={18} />
@@ -121,13 +121,13 @@ Current Strategic Query: ${userMessage}` }],
                   className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}
                 >
                   <div className={`flex gap-4 max-w-[90%] ${m.role === "user" ? "flex-row-reverse" : "flex-row"}`}>
-                    <div className={`mt-1 p-2 rounded-xl h-fit shadow-sm ${m.role === "user" ? "bg-white/10 text-white/40" : "bg-primary/10 text-primary"}`}>
+                    <div className={`mt-1 p-2 rounded-xl h-fit shadow-sm ${m.role === "user" ? "bg-foreground/10 text-foreground/40" : "bg-primary/10 text-primary"}`}>
                       {m.role === "user" ? <User size={14} /> : <Bot size={14} />}
                     </div>
                     <div className={`p-5 rounded-2xl text-sm leading-relaxed shadow-xl ${
                       m.role === "user" 
                          ? "bg-primary text-white font-semibold rounded-tr-none" 
-                        : "bg-white/[0.03] border border-white/5 text-white/90 rounded-tl-none font-sans"
+                        : "bg-foreground/5 border border-border text-foreground/90 rounded-tl-none font-sans"
                     }`}>
                       <div className="markdown-body prose dark:prose-invert prose-sm max-w-none">
                         <ReactMarkdown>{m.content}</ReactMarkdown>
@@ -143,14 +143,14 @@ Current Strategic Query: ${userMessage}` }],
                 animate={{ opacity: 1 }}
                 className="flex justify-start"
               >
-                <div className="flex gap-4 items-center bg-white/[0.03] border border-white/5 p-5 rounded-2xl rounded-tl-none">
+                <div className="flex gap-4 items-center bg-foreground/5 border border-border p-5 rounded-2xl rounded-tl-none">
                   <Loader2 className="animate-spin text-primary" size={16} />
-                  <span className="text-[10px] text-white/30 font-bold uppercase tracking-[0.2em]">Synthesizing Strategy...</span>
+                  <span className="text-[10px] text-foreground/30 font-bold uppercase tracking-[0.2em]">Synthesizing Strategy...</span>
                 </div>
               </motion.div>
             )}
           </div>
-        <div className="p-6 border-t border-white/5 bg-white/[0.01] backdrop-blur-sm">
+        <div className="p-6 border-t border-border bg-background/50 backdrop-blur-sm">
           <form 
             onSubmit={(e) => { e.preventDefault(); handleSend(); }}
             className="flex gap-3"
@@ -159,7 +159,7 @@ Current Strategic Query: ${userMessage}` }],
               placeholder="Query the architect..."
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              className="bg-white/[0.03] border-white/5 text-white placeholder:text-white/20 focus-visible:ring-primary rounded-xl h-14 text-sm"
+              className="bg-foreground/5 border-border text-foreground placeholder:text-foreground/20 focus-visible:ring-primary rounded-xl h-14 text-sm"
               disabled={isLoading}
             />
             <Button 
@@ -171,7 +171,7 @@ Current Strategic Query: ${userMessage}` }],
               <Send size={20} />
             </Button>
           </form>
-          <p className="text-[8px] text-white/10 mt-6 text-center font-bold uppercase tracking-[0.4em]">Proprietary Neural Engine / Codecyclon Studio</p>
+          <p className="text-[8px] text-foreground/10 mt-6 text-center font-bold uppercase tracking-[0.4em]">Proprietary Neural Engine / Codecyclon Studio</p>
         </div>
       </CardContent>
     </Card>
