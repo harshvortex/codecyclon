@@ -392,22 +392,20 @@ export default function App() {
       </AnimatePresence>
 
       <div className="pt-20 relative z-10">
-        <AnimatePresence mode="wait">
-          <Routes location={location} key={location.pathname}>
-            <Route path="/" element={<PageWrapper><Home /></PageWrapper>} />
-            <Route path="/services" element={<PageWrapper><Services /></PageWrapper>} />
-            <Route path="/work" element={<PageWrapper><Work /></PageWrapper>} />
-            <Route path="/pricing" element={<PageWrapper><Pricing /></PageWrapper>} />
-            <Route path="/work/:id" element={<PageWrapper><WorkDetail /></PageWrapper>} />
-            <Route path="/services/:slug" element={<PageWrapper><ServiceDetail /></PageWrapper>} />
-            <Route path="/ethos" element={<PageWrapper><Ethos /></PageWrapper>} />
-            <Route path="/insights" element={<PageWrapper><Insights /></PageWrapper>} />
-            <Route path="/initiate" element={<PageWrapper><Initiate /></PageWrapper>} />
-            <Route path="/portal" element={<PageWrapper><Portal /></PageWrapper>} />
-            <Route path="/privacy" element={<PageWrapper><Privacy /></PageWrapper>} />
-            <Route path="/terms" element={<PageWrapper><Terms /></PageWrapper>} />
-          </Routes>
-        </AnimatePresence>
+        <Routes>
+          <Route path="/" element={<PageWrapper><Home /></PageWrapper>} />
+          <Route path="/services" element={<PageWrapper><Services /></PageWrapper>} />
+          <Route path="/work" element={<PageWrapper><Work /></PageWrapper>} />
+          <Route path="/pricing" element={<PageWrapper><Pricing /></PageWrapper>} />
+          <Route path="/work/:id" element={<PageWrapper><WorkDetail /></PageWrapper>} />
+          <Route path="/services/:slug" element={<PageWrapper><ServiceDetail /></PageWrapper>} />
+          <Route path="/ethos" element={<PageWrapper><Ethos /></PageWrapper>} />
+          <Route path="/insights" element={<PageWrapper><Insights /></PageWrapper>} />
+          <Route path="/initiate" element={<PageWrapper><Initiate /></PageWrapper>} />
+          <Route path="/portal" element={<PageWrapper><Portal /></PageWrapper>} />
+          <Route path="/privacy" element={<PageWrapper><Privacy /></PageWrapper>} />
+          <Route path="/terms" element={<PageWrapper><Terms /></PageWrapper>} />
+        </Routes>
       </div>
       {/* Footer */}
       <footer className="border-t border-border bg-primary/5 dark:bg-foreground/[0.01] relative overflow-hidden">
