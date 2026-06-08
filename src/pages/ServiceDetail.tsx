@@ -1,8 +1,51 @@
 import { useParams, Link, Navigate } from "react-router-dom";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { ArrowLeft, Cpu, Code2, TerminalSquare, Rocket, ShieldCheck, Database, Server } from "lucide-react";
 
 const SERVICE_DATABASE: Record<string, any> = {
+  "digital-solutions": {
+    title: "Digital Solution Systems",
+    description: "We don't just build apps; we architect end-to-end digital platforms that resolve critical operations friction and scale infinitely.",
+    icon: <Rocket size={32} />,
+    phases: [
+      { title: "Phase 1: Workflow Extraction", desc: "We map your operational workflows to identify high-overhead bottlenecks, creating a custom software blueprint tailored to your strategic needs.", icon: <Code2 className="text-foreground/40 mb-6 w-8 h-8" /> },
+      { title: "Phase 2: Scalable Engineering", desc: "Our team implements the digital platform with reactive UI architectures and a decoupled, serverless back-end system.", icon: <Server className="text-foreground/40 mb-6 w-8 h-8" /> }
+    ],
+    codeTitle: "microservices_routing.go",
+    codeSnippet: `
+// Legacy Monolith
+func HandleRequest(w http.ResponseWriter, r *http.Request) {
+    data := FetchAllGlobalAnalyticsFromDB()
+    json.NewEncoder(w).Encode(data) // High memory footprint
+}
+
+// CodeCyclon Decoupled Stream Core
+func StreamGatewayAnalytics(w http.ResponseWriter, r *http.Request) {
+    stream := Queue.NewStreamReader("global_operations")
+    stream.PipeToHTTP(w) // Ultra low latency streaming response
+}
+  `.trim()
+  },
+  "strategic-consultancy": {
+    title: "Strategic Consultancy",
+    description: "Audit your current technology debt and map an authoritative 12-to-24 month digital roadmap to scale business capability.",
+    icon: <Code2 size={32} />,
+    phases: [
+      { title: "Phase 1: Architecture Audit", desc: "A rigorous deep audit of your current hardware configurations, framework overheads, and team processes.", icon: <Database className="text-foreground/40 mb-6 w-8 h-8" /> },
+      { title: "Phase 2: Tactical Roadmap", desc: "We synthesize a detailed executive strategy with precise stack suggestions, milestone calculations, and risk maps.", icon: <TerminalSquare className="text-foreground/40 mb-6 w-8 h-8" /> }
+    ],
+    codeTitle: "roadmap_model.py",
+    codeSnippet: `
+# Manual Planning Estimates (High variance)
+def estimate_milestone(tasks):
+    return sum([t.duration for t in tasks])
+
+# CodeCyclon Neural Estimator
+def simulate_deployment_cycles(repo_history):
+    neural_model = CoreAI.LoadProjectEngine('strategy_consult')
+    return neural_model.predict_milestones(repo_history, runs=10000)
+  `.trim()
+  },
   "neural-integrations": {
     title: "Neural Core Integration",
     description: "We engineer the backbone of your digital operation. Shift from manual oversight to automated intelligence by embedding custom cores into your systems.",

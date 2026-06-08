@@ -1,16 +1,21 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, lazy, Suspense } from "react";
 import { motion, AnimatePresence, useScroll, useTransform, useMotionValue, useSpring } from "motion/react";
-import { Routes, Route, useLocation } from "react-router-dom";
+import { Routes, Route, useLocation, Link } from "react-router-dom";
 import Home from "./pages/Home";
+import Services from "./pages/Services";
+import Work from "./pages/Work";
+import Pricing from "./pages/Pricing";
 import WorkDetail from "./pages/WorkDetail";
 import ServiceDetail from "./pages/ServiceDetail";
 import Ethos from "./pages/Ethos";
 import Insights from "./pages/Insights";
 import Initiate from "./pages/Initiate";
 import Portal from "./pages/Portal";
+import Privacy from "./pages/Privacy";
+import Terms from "./pages/Terms";
 import PageWrapper from "./components/PageWrapper";
-import TelemetryHUD from "./components/TelemetryHUD";
-import NeuralGlobe from "./components/NeuralGlobe";
+import ScrollToTop from "./components/ScrollToTop";
+import Lenis from "lenis";
 import { 
   Globe, 
   Cpu, 
@@ -38,15 +43,17 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import AIConsultant from "@/src/components/AIConsultant";
-import NeuralBackground from "@/src/components/NeuralBackground";
 import SocialSidebar from "@/src/components/SocialSidebar";
 import NProgress from "nprogress";
+
+const NeuralGlobe = lazy(() => import("./components/NeuralGlobe"));
 import "nprogress/nprogress.css";
 
 const NAV_LINKS = [
   { name: "Ethos", href: "/ethos" },
-  { name: "Work", href: "/work/masterwork" },
-  { name: "Services", href: "/services/neural-core" },
+  { name: "Work", href: "/work" },
+  { name: "Services", href: "/services" },
+  { name: "Pricing", href: "/pricing" },
   { name: "Insights", href: "/insights" },
   { name: "Initiate", href: "/initiate" },
 ];
@@ -54,76 +61,76 @@ const NAV_LINKS = [
 const SERVICES = [
   {
     icon: <Rocket className="w-6 h-6" />,
-    title: "Digital Solution Systems",
-    description: "We don't just build apps; we architect end-to-end digital systems that solve core business friction. From custom ERPs to high-velocity consumer platforms, we engineer the backbone of your digital operation.",
-    tags: ["Systems Architecture", "Full-Stack", "Scalability"],
+    title: "Systems & App Development",
+    description: "We design and build custom systems, applications, and websites from scratch. From high-performance React/Next.js platforms to robust mobile applications, we engineer scalable digital infrastructure designed to perform.",
+    tags: ["Web & Mobile", "Custom Systems", "Scalability"],
     color: "from-primary/20 to-accent/20"
   },
   {
-    icon: <Bot className="w-6 h-6" />,
-    title: "Strategic Consultancy",
-    description: "Navigate the complex landscape of AI and modern engineering with senior-level strategic guidance. We audit your current stack and design 12-24 month digital roadmaps to ensure your technology is an asset, not a liability.",
-    tags: ["Tech Audit", "AI Roadmap", "Digital Strategy"],
+    icon: <Cpu className="w-6 h-6" />,
+    title: "Strategic Tech Consultancy",
+    description: "Solve complex business challenges with strategic technology consulting. We audit your existing stack, identify operational bottlenecks, and design comprehensive 12-24 month technical roadmaps.",
+    tags: ["Tech Audit", "System Design", "Problem Solving"],
     color: "from-accent/20 to-primary/20"
   },
   {
-    icon: <Cpu className="w-6 h-6" />,
-    title: "Neural Integrations",
-    description: "Shift from manual oversight to automated intelligence by embedding custom neural cores into your systems. We build autonomous agents that execute high-level strategy while maintaining technical agility.",
-    tags: ["LLM Ops", "Custom RAG", "Workflow Automation"],
+    icon: <Zap className="w-6 h-6" />,
+    title: "Legacy Modernization & Upgrades",
+    description: "Breathe new life into existing software. We modernize outdated architectures, refactor legacy codebases, perform secure cloud migrations, and upgrade libraries to improve speed, security, and developer velocity.",
+    tags: ["Code Modernization", "Cloud Migration", "Refactoring"],
     color: "from-primary/20 to-accent/20"
   },
   {
     icon: <ShieldCheck className="w-6 h-6" />,
-    title: "Digital Fortification",
-    description: "Protect your intellectual property with rigorous audits and zero-trust architectural principles. We harden your digital systems against modern vulnerabilities before they become catastrophic failures.",
-    tags: ["Cyber Audits", "Zero-Trust", "Security Engineering"],
+    title: "Ops & Dedicated Maintenance",
+    description: "Focus on your business while we run and maintain your systems. We provide proactive monitoring, vulnerability patches, routine bug fixes, and performance optimization backed by dedicated SLA retainers.",
+    tags: ["24/7 Monitoring", "System Running", "SLA Support"],
     color: "from-accent/20 to-primary/20"
   }
 ];
 
 const PROJECTS = [
   {
-    title: "Cyber-Copilot",
-    category: "Security System",
-    code: "CYB-01",
-    description: "An advanced security intelligence system leveraging LLMs to detect vulnerabilities and automate threat response.",
-    link: "https://github.com/harshvortex/Cyber-copilot"
+    title: "POSA Ledger",
+    category: "Enterprise POS",
+    code: "PSA-01",
+    description: "High-velocity client financial transaction portal securing ledger syncing and invoicing flows.",
+    link: "/work/posa"
   },
   {
-    title: "Quiz AI Engine",
+    title: "Project Mentor",
     category: "EdTech Solution",
-    code: "EDU-02",
-    description: "A comprehensive assessment system that automates content generation and evaluation for enterprise learning.",
-    link: "https://github.com/harshvortex/quiz-ai-platform"
+    code: "MEN-02",
+    description: "Intelligent mentor assessment and developer progression platform matching students with senior engineers.",
+    link: "/work/project-mentor"
   },
   {
-    title: "VoiceSense Core",
-    category: "Neural Audio System",
-    code: "VSC-03",
-    description: "A high-precision vocal data processing system designed for sentiment analysis and real-time transcription.",
-    link: "https://github.com/harshvortex/voicesense"
+    title: "Helpmate Core",
+    category: "Agentic AI System",
+    code: "HLP-03",
+    description: "Autonomous virtual assistant core designed for recursive vector context RAG retrieval.",
+    link: "/work/helpmate"
   },
   {
-    title: "Nexus ERP",
-    category: "Enterprise System",
-    code: "NEX-04",
-    description: "A next-generation resource planning system with real-time supply chain intelligence and predictive analytics.",
-    link: "#"
+    title: "EduScheduler",
+    category: "AI Scheduling Engine",
+    code: "SIH-04",
+    description: "AI institutional timetabling solver leveraging heuristics to auto-generate resource schedules.",
+    link: "/work/eduscheduler"
   },
   {
-    title: "Aura Health",
-    category: "Digital Health Core",
-    code: "AUR-05",
-    description: "A secure, HIPAA-compliant patient management system integrated with custom neural diagnostic tools.",
-    link: "#"
+    title: "Codecyclon Hub",
+    category: "Agency Core Ecosystem",
+    code: "CYC-05",
+    description: "Sleek dynamic branding hub and Operations Console securing active retainer pipelines.",
+    link: "/work/codecyclon"
   },
   {
-    title: "Titan Ledger",
-    category: "Fintech Solution",
-    code: "TIT-06",
-    description: "A high-frequency distributed ledger system architected for ultra-low latency transaction processing.",
-    link: "#"
+    title: "Emotion AI",
+    category: "Cognitive Vision System",
+    code: "EMO-06",
+    description: "Edge computer vision tool performing real-time mood vectoring and landmark mapping.",
+    link: "/work/emotion-ai"
   }
 ];
 
@@ -147,24 +154,24 @@ const REVIEWS = [
 
 const FAQ_DATA = [
   { 
-    q: "How does your consultancy work?", 
-    a: "We begin with a deep-dive technical audit of your current systems and business objectives. From there, we architect a solution system and a strategic roadmap, ensuring every line of code serves a high-level business goal." 
+    q: "How does your technology consultancy work?", 
+    a: "We start with a thorough technical audit of your current systems, architecture, and business bottlenecks. We then map out a clear technical resolution and architecture blueprint to solve your specific problem using modern tech." 
   },
   { 
-    q: "Do you only build the software?", 
-    a: "No. We provide the full spectrum: from high-level strategic consultancy to the final engineering of complex software systems. We are your partners in digital transformation, not just a dev shop." 
+    q: "Do you maintain the systems you build?", 
+    a: "Yes. We offer comprehensive, long-term maintenance and operations retainers. We proactively monitor performance, resolve bugs, deploy security updates, and scale resources, ensuring your software runs smoothly 24/7." 
   },
   { 
-    q: "What is the typical investment for a system solution?", 
-    a: "Our system-level solutions typically start at $15k, reflecting the deep architectural work and strategic consultancy involved. We build assets that generate long-term value, not just short-term tools." 
+    q: "Can you run or upgrade our existing software?", 
+    a: "Absolutely. We specialize in legacy software modernization. We run existing systems under active maintenance, clean up technical debt, upgrade dependencies, rewrite outdated segments, and migrate systems to high-performance cloud environments." 
   },
   { 
-    q: "Can we hire you for strategy only?", 
-    a: "Yes. Many enterprises engage Arch and our senior architects for high-level strategy and system design before moving into the implementation phase." 
+    q: "What kinds of digital systems do you build?", 
+    a: "We engineer websites, mobile apps, enterprise portals, custom CRM/ERPs, automated workflows, and high-performance databases. Every system is built to be secure, fast, and scalable from day one." 
   },
   { 
     q: "Who owns the intellectual property?", 
-    a: "You do. Every system we architect and every roadmap we design becomes your intellectual property. We build the fortress; you hold the keys." 
+    a: "You do. Every line of code we write, system we build, or upgrade we deploy becomes your exclusive intellectual property. We are your implementation partners; you hold the keys to the kingdom." 
   }
 ];
 
@@ -173,11 +180,6 @@ export default function App() {
   const location = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isBotOpen, setIsBotOpen] = useState(false);
-  const cursorX = useMotionValue(-100);
-  const cursorY = useMotionValue(-100);
-  const cursorXSpring = useSpring(cursorX, { stiffness: 1200, damping: 50, mass: 0.05 });
-  const cursorYSpring = useSpring(cursorY, { stiffness: 1200, damping: 50, mass: 0.05 });
-  const [isHovering, setIsHovering] = useState(false);
   const [themeMode, setThemeMode] = useState<"dark" | "light">(() => typeof window !== "undefined" && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
   const [isMobile, setIsMobile] = useState(false);
   const { scrollYProgress, scrollY } = useScroll();
@@ -205,20 +207,41 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (isMobile) return;
+    // Route transition progress indicator
+    NProgress.start();
+    const timer = setTimeout(() => {
+      NProgress.done();
+    }, 400);
     
-    const handleMouseMove = (e: MouseEvent) => {
-      cursorX.set(e.clientX); cursorY.set(e.clientY);
-      const target = e.target as HTMLElement;
-      setIsHovering(!!target.closest("a, button, [role='button'], input, textarea"));
-    };
-    window.addEventListener("mousemove", handleMouseMove);
-    document.documentElement.classList.add("custom-cursor-active");
     return () => {
-      window.removeEventListener("mousemove", handleMouseMove);
-      document.documentElement.classList.remove("custom-cursor-active");
+      clearTimeout(timer);
+      NProgress.done();
     };
-  }, [isMobile]);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      orientation: "vertical",
+      gestureOrientation: "vertical",
+      smoothWheel: true,
+      wheelMultiplier: 1,
+      touchMultiplier: 2,
+      infinite: false,
+    });
+
+    function raf(time: number) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+
+    requestAnimationFrame(raf);
+
+    return () => {
+      lenis.destroy();
+    };
+  }, []);
 
   useEffect(() => {
     const unsubscribe = scrollY.on("change", (latest) => {
@@ -235,51 +258,39 @@ export default function App() {
     }
   }, [themeMode]);
 
-  if (initialLoading) {
-    return (
-      <div className="fixed inset-0 bg-background flex flex-col items-center justify-center z-[9999] gap-8">
-        <motion.div initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }} className="relative flex items-center justify-center">
-          <motion.div animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 3, ease: "linear" }} className="absolute w-28 h-28 rounded-full border border-dashed border-primary/30" />
-          <motion.div animate={{ rotate: -360 }} transition={{ repeat: Infinity, duration: 5, ease: "linear" }} className="absolute w-40 h-40 rounded-full border border-dashed border-primary/10" />
-          <svg className="w-14 h-14 drop-shadow-[0_0_20px_rgba(59,130,246,0.5)]" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="50" cy="50" r="50" fill="#3b82f6" />
-            <path d="M70 30 C50 10, 20 20, 20 50 C20 80, 50 90, 70 70" stroke="white" strokeWidth="12" strokeLinecap="round" fill="none" />
-            <path d="M60 40 C45 30, 35 35, 35 50 C35 65, 45 70, 60 60" stroke="white" strokeWidth="8" strokeLinecap="round" fill="none" />
-          </svg>
-        </motion.div>
-        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="text-center">
-          <div className="text-xl font-black tracking-tighter uppercase"><span className="text-foreground">Code</span><span className="text-primary">Cyclon</span></div>
-          <div className="text-[9px] uppercase tracking-[0.4em] text-foreground/30 font-bold mt-1">Initializing Systems</div>
-        </motion.div>
-        <div className="w-48 h-[2px] bg-foreground/5 rounded-full overflow-hidden">
-          <motion.div initial={{ x: "-100%" }} animate={{ x: "0%" }} transition={{ duration: 1.3, ease: [0.22, 1, 0.36, 1] }} className="h-full bg-primary rounded-full" />
-        </div>
-      </div>
-    );
-  }
-
   return (
     <div className="min-h-screen bg-background text-foreground transition-colors duration-500 overflow-x-hidden font-sans relative selection:bg-primary/20">
+      <ScrollToTop />
+      
+      <AnimatePresence>
+        {initialLoading && (
+          <motion.div 
+            initial={{ opacity: 1 }}
+            exit={{ opacity: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } }}
+            className="fixed inset-0 bg-background flex flex-col items-center justify-center z-[9999] gap-8"
+          >
+            <motion.div initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }} className="relative flex items-center justify-center">
+              <motion.div animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 3, ease: "linear" }} className="absolute w-28 h-28 rounded-full border border-dashed border-primary/30" />
+              <motion.div animate={{ rotate: -360 }} transition={{ repeat: Infinity, duration: 5, ease: "linear" }} className="absolute w-40 h-40 rounded-full border border-dashed border-primary/10" />
+              <svg className="w-14 h-14 drop-shadow-[0_0_20px_rgba(59,130,246,0.5)]" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="50" fill="#3b82f6" />
+                <path d="M70 30 C50 10, 20 20, 20 50 C20 80, 50 90, 70 70" stroke="white" strokeWidth="12" strokeLinecap="round" fill="none" />
+                <path d="M60 40 C45 30, 35 35, 35 50 C35 65, 45 70, 60 60" stroke="white" strokeWidth="8" strokeLinecap="round" fill="none" />
+              </svg>
+            </motion.div>
+            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="text-center">
+              <div className="text-xl font-black tracking-tighter uppercase"><span className="text-foreground">Code</span><span className="text-primary">Cyclon</span></div>
+              <div className="text-[9px] uppercase tracking-[0.4em] text-foreground/30 font-bold mt-1">Initializing Systems</div>
+            </motion.div>
+            <div className="w-48 h-[2px] bg-foreground/5 rounded-full overflow-hidden">
+              <motion.div initial={{ x: "-100%" }} animate={{ x: "0%" }} transition={{ duration: 1.3, ease: [0.22, 1, 0.36, 1] }} className="h-full bg-primary rounded-full" />
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       <div className="bg-grid" />
       <div className="grain-overlay" />
-      
-      {/* Custom Cursor */}
-      {!isMobile && (
-        <>
-          <motion.div 
-            className="fixed top-0 left-0 w-3 h-3 bg-white rounded-full pointer-events-none z-[99999] mix-blend-difference"
-            style={{ x: cursorX, y: cursorY, translateX: "-6px", translateY: "-6px" }}
-            animate={{ scale: isHovering ? 0 : 1 }}
-            transition={{ duration: 0.1 }}
-          />
-          <motion.div 
-            className="fixed top-0 left-0 w-12 h-12 bg-white rounded-full pointer-events-none z-[99998] mix-blend-difference flex items-center justify-center"
-            style={{ x: cursorXSpring, y: cursorYSpring, translateX: "-24px", translateY: "-24px" }}
-            animate={{ scale: isHovering ? 1.8 : 0.5, opacity: isHovering ? 1 : 0.4 }}
-            transition={{ type: "spring", damping: 30, stiffness: 500 }}
-          />
-        </>
-      )}
 
       {/* Scroll Progress Bar */}
       <motion.div 
@@ -291,24 +302,23 @@ export default function App() {
       <nav className={`fixed top-0 w-full z-50 transition-all duration-500 border-b ${isScrolled ? "bg-background/80 backdrop-blur-xl border-border py-4" : "bg-transparent border-transparent py-8"}`}>
         <div className="max-w-[1400px] mx-auto px-6 md:px-10 flex items-center justify-between">
           <div className="flex items-center gap-12">
-            <a href="/" className="font-sans text-2xl font-black tracking-tighter hover:tracking-normal transition-all duration-700 flex items-center gap-2 group">
+            <Link to="/" className="font-sans text-2xl font-black tracking-tighter hover:tracking-normal transition-all duration-700 flex items-center gap-2 group">
               <svg className="w-8 h-8 group-hover:rotate-[360deg] transition-transform duration-1000 shadow-lg shadow-primary/20 rounded-full" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <circle cx="50" cy="50" r="50" fill="#3b82f6" />
                 <path d="M70 30 C50 10, 20 20, 20 50 C20 80, 50 90, 70 70" stroke="white" strokeWidth="12" strokeLinecap="round" fill="none" />
                 <path d="M60 40 C45 30, 35 35, 35 50 C35 65, 45 70, 60 60" stroke="#0f172a" strokeWidth="8" strokeLinecap="round" fill="none" className="dark:stroke-background stroke-white" />
               </svg>
               <span className="text-foreground">Code</span><span className="text-primary -ml-[2px]">Cyclon</span>
-            </a>
+            </Link>
             <div className="hidden lg:flex items-center gap-10">
               {NAV_LINKS.map((link) => (
-                <motion.a 
+                <Link 
                   key={link.name} 
-                  href={link.href} 
-                  whileHover={{ y: -2 }}
-                  className="text-[11px] uppercase tracking-[0.3em] font-bold text-foreground/50 hover:text-primary transition-all"
+                  to={link.href} 
+                  className="text-[11px] uppercase tracking-[0.3em] font-bold text-foreground/50 hover:text-primary transition-all duration-300"
                 >
                   {link.name}
-                </motion.a>
+                </Link>
               ))}
             </div>
           </div>
@@ -327,11 +337,11 @@ export default function App() {
               <span className="w-2 h-2 bg-primary rounded-full animate-pulse shadow-[0_0_8px_var(--primary)]" />
               Status: Available
             </div>
-            <a href="#contact" className="hidden sm:block">
+            <Link to="/initiate" className="hidden sm:block">
               <Button className="bg-primary text-background px-8 h-12 rounded-2xl font-bold uppercase tracking-[0.2em] text-[10px] hover:shadow-xl hover:shadow-primary/20 transition-all btn-sweep border border-primary/20">
                 Initiate Strategy
               </Button>
-            </a>
+            </Link>
             <button className="lg:hidden p-2 text-foreground/60 hover:text-primary transition-colors" onClick={() => setIsMenuOpen(!isMenuOpen)}>
               {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
             </button>
@@ -352,17 +362,20 @@ export default function App() {
             </button>
             <div className="flex flex-col items-center gap-8">
               {NAV_LINKS.map((link, i) => (
-                <motion.a 
-                  key={link.name} 
-                  href={link.href} 
+                <motion.div 
+                  key={link.name}
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.1 }}
-                  className="text-4xl font-sans font-black uppercase tracking-tighter text-foreground hover:text-primary transition-all"
-                  onClick={() => setIsMenuOpen(false)}
                 >
-                  {link.name}
-                </motion.a>
+                  <Link 
+                    to={link.href} 
+                    className="text-4xl font-sans font-black uppercase tracking-tighter text-foreground hover:text-primary transition-all"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    {link.name}
+                  </Link>
+                </motion.div>
               ))}
             </div>
             <motion.div
@@ -382,29 +395,36 @@ export default function App() {
         <AnimatePresence mode="wait">
           <Routes location={location} key={location.pathname}>
             <Route path="/" element={<PageWrapper><Home /></PageWrapper>} />
+            <Route path="/services" element={<PageWrapper><Services /></PageWrapper>} />
+            <Route path="/work" element={<PageWrapper><Work /></PageWrapper>} />
+            <Route path="/pricing" element={<PageWrapper><Pricing /></PageWrapper>} />
             <Route path="/work/:id" element={<PageWrapper><WorkDetail /></PageWrapper>} />
             <Route path="/services/:slug" element={<PageWrapper><ServiceDetail /></PageWrapper>} />
             <Route path="/ethos" element={<PageWrapper><Ethos /></PageWrapper>} />
             <Route path="/insights" element={<PageWrapper><Insights /></PageWrapper>} />
             <Route path="/initiate" element={<PageWrapper><Initiate /></PageWrapper>} />
             <Route path="/portal" element={<PageWrapper><Portal /></PageWrapper>} />
+            <Route path="/privacy" element={<PageWrapper><Privacy /></PageWrapper>} />
+            <Route path="/terms" element={<PageWrapper><Terms /></PageWrapper>} />
           </Routes>
         </AnimatePresence>
       </div>
       {/* Footer */}
       <footer className="border-t border-border bg-primary/5 dark:bg-foreground/[0.01] relative overflow-hidden">
-        <NeuralGlobe />
+        <Suspense fallback={<div className="w-[300px] h-[300px] absolute right-[-10%] top-1/2 -translate-y-1/2 bg-transparent" />}>
+          <NeuralGlobe />
+        </Suspense>
         <div className="max-w-[1400px] mx-auto px-6 md:px-10 py-32 relative z-10">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-24">
             <div className="max-w-md">
-              <a href="/" className="font-sans text-4xl font-black tracking-tighter hover:tracking-normal transition-all duration-700 flex items-center gap-2 group mb-8">
+              <Link to="/" className="font-sans text-4xl font-black tracking-tighter hover:tracking-normal transition-all duration-700 flex items-center gap-2 group mb-8">
                 <svg className="w-10 h-10 shadow-lg shadow-primary/20 rounded-full" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <circle cx="50" cy="50" r="50" fill="#3b82f6" />
                   <path d="M70 30 C50 10, 20 20, 20 50 C20 80, 50 90, 70 70" stroke="white" strokeWidth="12" strokeLinecap="round" fill="none" />
                   <path d="M60 40 C45 30, 35 35, 35 50 C35 65, 45 70, 60 60" stroke="#0f172a" strokeWidth="8" strokeLinecap="round" fill="none" className="dark:stroke-background stroke-white" />
                 </svg>
                 <span className="text-foreground">Code</span><span className="text-primary -ml-[2px]">Cyclon</span>
-              </a>
+              </Link>
               <p className="text-2xl text-foreground/20 font-light italic leading-relaxed">
                 Architecting digital futures for the elite. Based in India, shipping globally.
               </p>
@@ -415,9 +435,9 @@ export default function App() {
                 <h4 className="text-[11px] uppercase font-bold tracking-[0.4em] text-foreground/20 mb-10">Navigation</h4>
                 <div className="flex flex-col gap-6">
                   {NAV_LINKS.map(link => (
-                    <a key={link.name} href={link.href} className="text-lg font-sans font-medium text-foreground/40 hover:text-primary transition-colors">
+                    <Link key={link.name} to={link.href} className="text-lg font-sans font-medium text-foreground/40 hover:text-primary transition-colors">
                       {link.name}
-                    </a>
+                    </Link>
                   ))}
                 </div>
               </div>
@@ -442,8 +462,8 @@ export default function App() {
           <div className="mt-40 pt-16 border-t border-border flex flex-col sm:flex-row justify-between items-center gap-10">
             <span className="text-[10px] uppercase font-bold tracking-[0.5em] text-foreground/20">© 2026 CODECYCLON STUDIO</span>
             <div className="flex gap-12">
-              <a href="#" className="text-[10px] uppercase font-bold tracking-[0.5em] text-foreground/20 hover:text-primary transition-colors">Privacy Policy</a>
-              <a href="#" className="text-[10px] uppercase font-bold tracking-[0.5em] text-foreground/20 hover:text-primary transition-colors">Terms of Service</a>
+              <a href="/privacy" className="text-[10px] uppercase font-bold tracking-[0.5em] text-foreground/20 hover:text-primary transition-colors">Privacy Policy</a>
+              <a href="/terms" className="text-[10px] uppercase font-bold tracking-[0.5em] text-foreground/20 hover:text-primary transition-colors">Terms of Service</a>
             </div>
           </div>
         </div>
@@ -511,7 +531,6 @@ export default function App() {
           {isBotOpen ? <X size={28} className="relative z-10 md:w-8 md:h-8" /> : <Bot size={28} className="relative z-10 md:w-8 md:h-8" />}
         </motion.button>
       </div>
-      <TelemetryHUD />
     </div>
   );
 }

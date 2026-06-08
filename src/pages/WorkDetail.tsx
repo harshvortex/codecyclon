@@ -1,44 +1,80 @@
 import { useParams, Link, Navigate } from "react-router-dom";
-import { motion } from "framer-motion";
-import { ArrowLeft, Server, Activity, Database, Zap, ArrowUpRight, Shield, HeartPulse, Landmark } from "lucide-react";
+import { motion } from "motion/react";
+import { ArrowLeft, Server, Activity, Database, Zap, ArrowUpRight, Shield, HeartPulse, Landmark, Cpu, Rocket, Layers } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
 const WORK_DATABASE: Record<string, any> = {
-  "nexus-erp": {
-    title: "Nexus ERP",
-    category: "Enterprise System",
-    description: "Enterprise legacy systems are often burdened by monolith architectures. We engineered a zero-trust environment with a custom LLM core, reducing latency by 400% and completely automating the initial triage sequence.",
-    stack: ["React", "Node Core", "Redis", "Vector DB"],
+  "eduscheduler": {
+    title: "EduScheduler",
+    category: "AI Scheduling Engine",
+    description: "AI-driven institutional timetabling engine built for high-concurrency scheduling. Uses constraint-satisfaction heuristics and optimization algorithms to automate complex timetables across faculties, rooms, and time slots.",
+    stack: ["Python", "LangChain", "Next.js", "PostgreSQL", "Docker"],
     metrics: [
-      { label: "Speed Increase", value: "400%", icon: <Activity className="w-12 h-12 text-primary mb-6" /> },
-      { label: "Zero-Trust", desc: "End-to-end encrypted microservices isolated via VPCs.", icon: <Server className="text-foreground/40 mb-6" /> }
+      { label: "Internal Rank", value: "#4", icon: <Activity className="w-12 h-12 text-primary mb-6" /> },
+      { label: "Time Optimized", desc: "Reduces manual scheduling overhead from days to 10 seconds.", icon: <Server className="text-foreground/40 mb-6" /> }
     ],
-    impact: "$2.4M in operational costs saved within the first 12 months post-deployment due to serverless scaling.",
+    impact: "Ranked #4 in the Smart India Hackathon (SIH) 2025 institutional internal qualifiers for outstanding architecture.",
+    coreIcon: <Zap className="text-background" />
+  },
+  "project-mentor": {
+    title: "Project Mentor",
+    category: "EdTech Solution",
+    description: "A comprehensive mentor assessment and college-to-industry transition platform. Automates connection schedules and project progression tracking.",
+    stack: ["TypeScript", "React", "Node.js", "MongoDB"],
+    metrics: [
+      { label: "Mentorship Hours", value: "1,200+", icon: <Activity className="w-12 h-12 text-primary mb-6" /> },
+      { label: "Matching System", desc: "Intelligent match indexing based on tech stack profiles and learning targets.", icon: <Server className="text-foreground/40 mb-6" /> }
+    ],
+    impact: "Successfully connected hundreds of engineering students with professional industry developers to accelerate masterwork production.",
+    coreIcon: <Cpu className="text-background" />
+  },
+  "helpmate": {
+    title: "Helpmate Core",
+    category: "Agentic AI System",
+    description: "Autonomous virtual assistant engine built with dense RAG context embedding layers and custom institutional workflow automations.",
+    stack: ["TypeScript", "FastAPI", "LangChain", "ChromaDB"],
+    metrics: [
+      { label: "Query Latency", value: "<90ms", icon: <Activity className="w-12 h-12 text-primary mb-6" /> },
+      { label: "RAG Accuracy", desc: "Embeds proprietary documentation via recursive context indexing chunks.", icon: <Server className="text-foreground/40 mb-6" /> }
+    ],
+    impact: "Fully automated user administrative ticket queues, slashing average resolution latency times by over 60%.",
+    coreIcon: <Layers className="text-background" />
+  },
+  "posa": {
+    title: "POSA Ledger",
+    category: "Enterprise System",
+    description: "Point of Sale Agency enterprise system architected to process real-time transaction streams, secure ledger syncs, and digital invoices.",
+    stack: ["TypeScript", "React", "PostgreSQL", "TailwindCSS"],
+    metrics: [
+      { label: "TPS Capacity", value: "12,000", icon: <Activity className="w-12 h-12 text-primary mb-6" /> },
+      { label: "Data Integrity", desc: "Double-entry hashing ensures zero billing drift or ledger inconsistency.", icon: <Server className="text-foreground/40 mb-6" /> }
+    ],
+    impact: "Secured high-volume agency transaction routes with zero accounting leakage or server bottlenecks.",
     coreIcon: <Database className="text-background" />
   },
-  "aura-health": {
-    title: "Aura Health",
-    category: "Digital Health Core",
-    description: "Healthcare data demands extreme security and zero latency. We architected a HIPAA-compliant data pipeline that analyzes patient telemetry in real-time, instantly notifying providers of anomalies.",
-    stack: ["Next.js", "Python FastApi", "PostgreSQL", "Kafka"],
+  "codecyclon": {
+    title: "Codecyclon Hub",
+    category: "Agency Core Ecosystem",
+    description: "High-concurrency digital software studio portal featuring dynamic responsive design, live telemetry integrations, and premium dual-theme setups.",
+    stack: ["Next.js", "Node.js", "AWS", "n8n", "Three.js"],
     metrics: [
-      { label: "Latency", value: "<12ms", icon: <HeartPulse className="w-12 h-12 text-primary mb-6" /> },
-      { label: "Compliance", desc: "100% HIPAA and SOC2 Type II Certified infrastructure.", icon: <Shield className="text-foreground/40 mb-6" /> }
+      { label: "Speed Index", value: "100%", icon: <Activity className="w-12 h-12 text-primary mb-6" /> },
+      { label: "Sync Speed", desc: "Decoupled serverless pipelines build and deploy live production sites in under 40s.", icon: <Server className="text-foreground/40 mb-6" /> }
     ],
-    impact: "Reduced critical response times by 3 minutes, directly contributing to improved patient outcomes across 12 hospitals.",
-    coreIcon: <HeartPulse className="text-background" />
+    impact: "Functions as the high-velocity digital core of Codecyclon Agency, serving as a pristine branding hub globally.",
+    coreIcon: <Rocket className="text-background" />
   },
-  "titan-ledger": {
-    title: "Titan Ledger",
-    category: "Fintech Solution",
-    description: "Traditional ledgers suffer from consensus bottlenecks. We deployed a distributed architecture utilizing a custom Rust-based indexing engine, capable of handling 50,000 transactions per second.",
-    stack: ["Rust", "React", "Go", "ClickHouse"],
+  "emotion-ai": {
+    title: "Emotion AI",
+    category: "Cognitive Vision System",
+    description: "A highly responsive browser-based computer vision tool performing real-time facial expression and mood vector extraction at the edge.",
+    stack: ["Python", "TensorFlow Lite", "CSS", "HTML5 Canvas"],
     metrics: [
-      { label: "Throughput", value: "50k TPS", icon: <Activity className="w-12 h-12 text-primary mb-6" /> },
-      { label: "Durability", desc: "Multi-region active-active replication with zero data loss.", icon: <Landmark className="text-foreground/40 mb-6" /> }
+      { label: "FPS Level", value: "60 FPS", icon: <Activity className="w-12 h-12 text-primary mb-6" /> },
+      { label: "Model Latency", desc: "Edge model computation maps and translates facial landmarks with zero cloud overhead.", icon: <Server className="text-foreground/40 mb-6" /> }
     ],
-    impact: "Processed over $4B in transaction volume in Q1 2026 with zero downtime or consensus failures.",
-    coreIcon: <Landmark className="text-background" />
+    impact: "Demonstrated instant real-time model inferencing inside browsers for interactive cognitive customer flows.",
+    coreIcon: <Shield className="text-background" />
   }
 };
 

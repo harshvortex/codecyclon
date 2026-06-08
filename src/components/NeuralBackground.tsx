@@ -1,9 +1,22 @@
-import React, { useEffect, useRef } from 'react';
+// src/components/NeuralBackground.tsx
+// High-performance 2D canvas neural network node system, equipped with reduced-motion and mobile device hardware detection to return a static CSS fallback layout.
+
+import React, { useEffect, useRef, useState } from 'react';
 
 const NeuralBackground = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [isLowPowerFallback, setIsLowPowerFallback] = useState(false);
 
   useEffect(() => {
+    // Audit user agent capability and accessibility triggers before spinning up loop threads
+    const isMobile = window.matchMedia('(max-width: 768px)').matches;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (isMobile || prefersReducedMotion) {
+      setIsLowPowerFallback(true);
+      return;
+    }
+
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
@@ -99,6 +112,15 @@ const NeuralBackground = () => {
       cancelAnimationFrame(animationFrameId);
     };
   }, []);
+
+  if (isLowPowerFallback) {
+    return (
+      <div 
+        className="absolute inset-0 pointer-events-none z-0 opacity-40 bg-[radial-gradient(circle_at_center,var(--primary-glow),transparent_70%)]" 
+        style={{ mixBlendMode: 'plus-lighter' }}
+      />
+    );
+  }
 
   return (
     <canvas 
