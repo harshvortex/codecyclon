@@ -8,7 +8,7 @@ const SocialSidebar = () => {
     { icon: <Instagram size={18} />, href: "#", label: "Instagram" },
     { icon: <Twitter size={18} />, href: "#", label: "Twitter" },
     { icon: <Github size={18} />, href: "https://www.github.com/codecyclon/", label: "GitHub" },
-    { icon: <Mail size={18} />, href: "mailto:codecyclon@gmail.com", label: "Email" },
+    { icon: <Mail size={18} />, href: "mailto:harshvortex001@gmail.com", label: "Email" },
   ];
 
   return (

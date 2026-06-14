@@ -54,7 +54,7 @@ export default function Initiate() {
                   <h4 className="text-sm font-bold uppercase tracking-wider">Technical Discovery Call</h4>
                   <p className="text-xs text-foreground/40 mt-1">15 Mins · Video Call via Google Meet</p>
                 </div>
-                <a href="mailto:hq@codecyclon.com">
+                <a href="mailto:harshvortex001@gmail.com">
                   <Button className="h-10 bg-primary text-background font-bold text-[10px] uppercase tracking-wider rounded-xl hover:scale-105 transition-all">
                     Schedule Session
                   </Button>
@@ -201,11 +201,11 @@ export default function Initiate() {
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.4em] text-foreground/30 mb-4">Direct Channel</p>
             <a
-              href="mailto:hq@codecyclon.com"
+              href="mailto:harshvortex001@gmail.com"
               className="text-2xl md:text-4xl font-sans font-black text-foreground hover:text-primary transition-colors tracking-tighter flex items-center gap-4"
             >
               <Mail size={28} className="text-primary" />
-              hq@codecyclon.com
+              harshvortex001@gmail.com
             </a>
           </div>
 

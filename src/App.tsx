@@ -1,6 +1,6 @@
 import { useState, useEffect, lazy, Suspense } from "react";
 import { motion, AnimatePresence, useScroll, useTransform, useMotionValue, useSpring } from "motion/react";
-import { Routes, Route, useLocation, Link } from "react-router-dom";
+import { Routes, Route, useLocation, Link, Navigate } from "react-router-dom";
 import Home from "./pages/Home";
 import Services from "./pages/Services";
 import Work from "./pages/Work";
@@ -405,6 +405,7 @@ export default function App() {
           <Route path="/portal" element={<PageWrapper><Portal /></PageWrapper>} />
           <Route path="/privacy" element={<PageWrapper><Privacy /></PageWrapper>} />
           <Route path="/terms" element={<PageWrapper><Terms /></PageWrapper>} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </div>
       {/* Footer */}
@@ -505,7 +506,7 @@ export default function App() {
       {/* Floating Buttons */}
       <div className="fixed bottom-10 right-6 md:right-10 flex flex-col gap-4 z-[100]">
         <motion.a 
-          href="https://wa.me/1234567890"
+          href="https://wa.me/919520535135"
           target="_blank"
           rel="noopener noreferrer"
           initial={{ scale: 0, opacity: 0 }}

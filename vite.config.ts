@@ -12,7 +12,7 @@ export default defineConfig({
     react(), 
     tailwindcss(),
     visualizer({
-      open: true, // Auto opens the bundle size analysis map in the browser post-build
+      open: false, // Disabled to prevent build failures or hangs in headless CI/CD environments (like Vercel)
       filename: 'dist/bundle-analysis.html',
       gzipSize: true,
       brotliSize: true

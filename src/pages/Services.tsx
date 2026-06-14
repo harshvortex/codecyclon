@@ -159,29 +159,40 @@ export default function Services() {
           {/* Services List Column */}
           <div className="lg:col-span-1 space-y-4">
             <h3 className="text-xs uppercase tracking-[0.3em] font-bold text-foreground/30 mb-6 font-mono">Service Streams</h3>
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-4 relative">
               {SERVICES_DATA.map((service) => {
                 const isActive = activeServiceId === service.id;
                 return (
                   <div
                     key={service.id}
                     onClick={() => setActiveServiceId(service.id)}
-                    className={`glass-card p-6 cursor-pointer border-2 transition-all duration-300 select-none flex items-center gap-5 ${
-                      isActive
-                        ? "border-primary/60 bg-primary/5 shadow-md shadow-primary/5"
-                        : "border-border hover:border-foreground/20"
-                    }`}
+                    className="relative p-6 cursor-pointer border rounded-[2rem] transition-all duration-500 select-none flex items-center gap-5 overflow-hidden group border-border/60"
                   >
-                    <div className={`p-3 rounded-xl shrink-0 ${isActive ? "bg-primary text-background" : "bg-primary/10 text-primary"}`}>
-                      {service.icon}
-                    </div>
-                    <div className="text-left">
-                      <h4 className="text-sm font-black uppercase tracking-tight text-foreground">
-                        {service.title}
-                      </h4>
-                      <p className="text-[10px] text-foreground/40 font-mono tracking-wider mt-1 line-clamp-1">
-                        {service.tagline}
-                      </p>
+                    {/* Animated Sliding Background */}
+                    {isActive && (
+                      <motion.div
+                        layoutId="activeServiceStream"
+                        className="absolute inset-0 bg-primary/[0.04] dark:bg-primary/[0.06] border-2 border-primary/45 rounded-[2rem] z-0"
+                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      />
+                    )}
+                    {/* Hover border overlay */}
+                    {!isActive && (
+                      <div className="absolute inset-0 border border-transparent group-hover:border-foreground/10 dark:group-hover:border-white/10 rounded-[2rem] transition-colors duration-300 z-0" />
+                    )}
+
+                    <div className="relative z-10 flex items-center gap-5 w-full">
+                      <div className={`p-3 rounded-xl shrink-0 transition-all duration-500 ${isActive ? "bg-primary text-background scale-105 shadow-lg shadow-primary/25" : "bg-primary/10 text-primary group-hover:bg-primary/20"}`}>
+                        {service.icon}
+                      </div>
+                      <div className="text-left">
+                        <h4 className={`text-sm font-black uppercase tracking-tight transition-colors duration-300 ${isActive ? "text-primary text-glow" : "text-foreground"}`}>
+                          {service.title}
+                        </h4>
+                        <p className="text-[10px] text-foreground/40 font-mono tracking-wider mt-1 line-clamp-1">
+                          {service.tagline}
+                        </p>
+                      </div>
                     </div>
                   </div>
                 );
@@ -195,64 +206,79 @@ export default function Services() {
               <div className="absolute inset-0 bg-grid opacity-5 pointer-events-none" />
 
               <div className="relative z-10 flex flex-col h-full">
-                {/* Board Header */}
-                <div className="flex justify-between items-center border-b border-border/80 pb-6 mb-8">
-                  <div>
-                    <span className="text-[9px] uppercase font-bold text-foreground/30 tracking-widest block mb-1">SELECTED CONFIG</span>
-                    <h3 className="text-2xl font-sans font-black uppercase tracking-tighter text-primary">
-                      {currentService.title}
-                    </h3>
-                  </div>
-                  <Badge className="bg-primary/10 text-primary border-primary/20 uppercase text-[9px] tracking-widest h-7 shrink-0">
-                    SLA Checked
-                  </Badge>
-                </div>
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={currentService.id}
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -12 }}
+                    transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                    className="flex flex-col h-full justify-between"
+                  >
+                    <div>
+                      {/* Board Header */}
+                      <div className="flex justify-between items-center border-b border-border/80 pb-6 mb-8">
+                        <div>
+                          <span className="text-[9px] uppercase font-bold text-foreground/30 tracking-widest block mb-1">SELECTED CONFIG</span>
+                          <h3 className="text-2xl font-sans font-black uppercase tracking-tighter text-primary">
+                            {currentService.title}
+                          </h3>
+                        </div>
+                        <Badge className="bg-primary/10 text-primary border-primary/20 uppercase text-[9px] tracking-widest h-7 shrink-0">
+                          SLA Checked
+                        </Badge>
+                      </div>
 
-                <p className="text-base text-foreground/70 font-light leading-relaxed mb-8">
-                  {currentService.description}
-                </p>
+                      <p className="text-base text-foreground/70 font-light leading-relaxed mb-8">
+                        {currentService.description}
+                      </p>
 
-                {/* Tech Categories Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-                  {currentService.technologies.map((tech, i) => (
-                    <div key={i} className="glass-card p-5 border-border bg-foreground/[0.01]">
-                      <h5 className="text-[10px] uppercase font-mono font-bold text-foreground/40 tracking-widest mb-3 border-b border-border/40 pb-2">
-                        {tech.category}
-                      </h5>
-                      <div className="flex flex-wrap gap-1.5">
-                        {tech.items.map((item, idx) => (
-                          <Badge key={idx} variant="outline" className="text-[8px] uppercase tracking-wider border-border bg-primary/5 text-foreground/60 px-2 py-0.5">
-                            {item}
-                          </Badge>
+                      {/* Tech Categories Grid */}
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                        {currentService.technologies.map((tech, i) => (
+                          <div key={i} className="glass-card p-5 border-border bg-foreground/[0.01]">
+                            <h5 className="text-[10px] uppercase font-mono font-bold text-foreground/40 tracking-widest mb-3 border-b border-border/40 pb-2">
+                              {tech.category}
+                            </h5>
+                            <div className="flex flex-wrap gap-1.5">
+                              {tech.items.map((item, idx) => (
+                                <Badge key={idx} variant="outline" className="text-[8px] uppercase tracking-wider border-border bg-primary/5 text-foreground/60 px-2 py-0.5">
+                                  {item}
+                                </Badge>
+                              ))}
+                            </div>
+                          </div>
                         ))}
                       </div>
                     </div>
-                  ))}
-                </div>
 
-                {/* SLAs Performance Row */}
-                <div className="border-t border-border/80 pt-6 mt-auto">
-                  <h5 className="text-[10px] uppercase font-mono font-bold text-foreground/30 tracking-widest mb-4">Engineering Target SLAs</h5>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    {currentService.slas.map((sla, i) => (
-                      <div key={i} className="flex items-center gap-3 bg-foreground/[0.02] border border-border/60 p-4 rounded-xl">
-                        <CheckCircle2 size={14} className="text-primary shrink-0" />
-                        <div>
-                          <div className="text-[8px] uppercase font-bold text-foreground/40 tracking-widest mb-0.5">{sla.name}</div>
-                          <div className="text-sm font-black text-foreground tracking-tight">{sla.val}</div>
+                    {/* SLAs Performance Row */}
+                    <div>
+                      <div className="border-t border-border/80 pt-6 mt-auto">
+                        <h5 className="text-[10px] uppercase font-mono font-bold text-foreground/30 tracking-widest mb-4">Engineering Target SLAs</h5>
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                          {currentService.slas.map((sla, i) => (
+                            <div key={i} className="flex items-center gap-3 bg-foreground/[0.02] border border-border/60 p-4 rounded-xl">
+                              <CheckCircle2 size={14} className="text-primary shrink-0" />
+                              <div>
+                                <div className="text-[8px] uppercase font-bold text-foreground/40 tracking-widest mb-0.5">{sla.name}</div>
+                                <div className="text-sm font-black text-foreground tracking-tight">{sla.val}</div>
+                              </div>
+                            </div>
+                          ))}
                         </div>
                       </div>
-                    ))}
-                  </div>
-                </div>
 
-                <div className="flex justify-end gap-4 mt-8 pt-6 border-t border-border/80">
-                  <Link to="/initiate">
-                    <Button className="h-12 px-6 bg-primary text-background rounded-xl font-bold uppercase tracking-widest text-[9px] flex items-center gap-2 btn-sweep shadow-lg shadow-primary/10">
-                      Configure Stream <ArrowRight size={12} />
-                    </Button>
-                  </Link>
-                </div>
+                      <div className="flex justify-end gap-4 mt-8 pt-6 border-t border-border/80">
+                        <Link to="/initiate">
+                          <Button className="h-12 px-6 bg-primary text-background rounded-xl font-bold uppercase tracking-widest text-[9px] flex items-center gap-2 btn-sweep shadow-lg shadow-primary/10">
+                            Configure Stream <ArrowRight size={12} />
+                          </Button>
+                        </Link>
+                      </div>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
               </div>
             </div>
           </div>

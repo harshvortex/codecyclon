@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence, LayoutGroup } from "motion/react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Check, Zap, Rocket, Crown, MessageSquare, Clipboard, Layers, Shield, Cpu, Smartphone, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -358,22 +358,29 @@ export default function Pricing() {
                   <div
                     key={item.id}
                     onClick={() => handleToggleItem(item.id)}
-                    className={`glass-card p-6 cursor-pointer flex flex-col justify-between border-2 transition-all duration-300 select-none ${
+                    className={`glass-card p-6 cursor-pointer flex flex-col justify-between border-2 select-none group relative overflow-hidden transition-all duration-500 ${
                       isSelected
-                        ? "border-primary/60 bg-primary/5 shadow-md shadow-primary/5"
-                        : "border-border hover:border-foreground/20"
+                        ? "border-primary/60 bg-primary/[0.04] dark:bg-primary/[0.06] shadow-lg shadow-primary/5 scale-[1.01]"
+                        : "border-border hover:border-foreground/20 hover:scale-[1.01]"
                     }`}
                   >
                     <div>
                       <div className="flex items-center justify-between mb-4">
-                        <div className="p-2.5 rounded-xl bg-foreground/5">
+                        <div className={`p-2.5 rounded-xl bg-foreground/5 transition-transform duration-500 ${isSelected ? "scale-110 bg-primary/10 text-primary" : ""}`}>
                           {item.icon}
                         </div>
-                        <div className="w-5 h-5 rounded-md border border-border flex items-center justify-center">
-                          {isSelected && <div className="w-2.5 h-2.5 rounded-sm bg-primary" />}
+                        <div className="w-5 h-5 rounded-md border border-border flex items-center justify-center overflow-hidden bg-background">
+                          {isSelected && (
+                            <motion.div
+                              initial={{ scale: 0 }}
+                              animate={{ scale: 1 }}
+                              className="w-2.5 h-2.5 rounded-sm bg-primary"
+                              transition={{ type: "spring", stiffness: 400, damping: 15 }}
+                            />
+                          )}
                         </div>
                       </div>
-                      <h4 className="text-base font-bold text-foreground uppercase tracking-tight mb-2 group-hover:text-primary">
+                      <h4 className={`text-base font-bold uppercase tracking-tight mb-2 transition-colors duration-300 ${isSelected ? "text-primary" : "text-foreground group-hover:text-primary"}`}>
                         {item.name}
                       </h4>
                       <p className="text-xs text-foreground/50 leading-relaxed font-light mb-6">
@@ -382,7 +389,7 @@ export default function Pricing() {
                     </div>
 
                     <div className="text-right border-t border-border/40 pt-4 mt-auto">
-                      <span className="text-sm font-mono font-black text-primary">
+                      <span className={`text-sm font-mono font-black transition-all duration-300 ${isSelected ? "text-primary text-glow text-base" : "text-primary/70"}`}>
                         {currency === "INR" ? `+₹${item.costINR.toLocaleString()}` : `+$${item.costUSD.toLocaleString()}`}
                       </span>
                     </div>
@@ -407,18 +414,29 @@ export default function Pricing() {
                 </div>
 
                 <div className="space-y-4 mb-8">
-                  {selectedCalcItems.map((id) => {
-                    const item = CALCULATOR_OPTIONS.find(opt => opt.id === id);
-                    if (!item) return null;
-                    return (
-                      <div key={id} className="flex items-start justify-between text-xs gap-4">
-                        <span className="text-foreground/60 text-left line-clamp-1">{item.name}</span>
-                        <span className="text-foreground font-bold shrink-0">
-                          {currency === "INR" ? `₹${item.costINR.toLocaleString()}` : `$${item.costUSD.toLocaleString()}`}
-                        </span>
-                      </div>
-                    );
-                  })}
+                  <LayoutGroup>
+                    <AnimatePresence initial={false}>
+                      {selectedCalcItems.map((id) => {
+                        const item = CALCULATOR_OPTIONS.find(opt => opt.id === id);
+                        if (!item) return null;
+                        return (
+                          <motion.div
+                            key={id}
+                            initial={{ opacity: 0, height: 0, y: 5 }}
+                            animate={{ opacity: 1, height: "auto", y: 0 }}
+                            exit={{ opacity: 0, height: 0, y: -5 }}
+                            transition={{ duration: 0.25, ease: "easeInOut" }}
+                            className="flex items-start justify-between text-xs gap-4 overflow-hidden"
+                          >
+                            <span className="text-foreground/60 text-left line-clamp-1">{item.name}</span>
+                            <span className="text-foreground font-bold shrink-0">
+                              {currency === "INR" ? `₹${item.costINR.toLocaleString()}` : `$${item.costUSD.toLocaleString()}`}
+                            </span>
+                          </motion.div>
+                        );
+                      })}
+                    </AnimatePresence>
+                  </LayoutGroup>
                 </div>
 
                 <div className="border-t border-border/80 pt-6 mb-8">

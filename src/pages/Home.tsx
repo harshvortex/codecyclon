@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Rocket, Cpu, ShieldCheck, BarChart3, ArrowUpRight, Crown, Play, Pause, RotateCcw, Activity } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 
 const NeuralBackground = lazy(() => import("@/src/components/NeuralBackground"));
 
@@ -109,6 +110,26 @@ export default function Home() {
     setLogs(prev => [...prev, customLog].slice(-20));
   };
 
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.12,
+        delayChildren: 0.1,
+      }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 25 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] }
+    }
+  };
+
   return (
     <>
       {/* ── Hero ─────────────────────────────────────────── */}
@@ -120,36 +141,41 @@ export default function Home() {
 
         <div className="max-w-[1400px] mx-auto w-full relative z-10">
           <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
+            className="flex flex-col"
           >
             <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.4, duration: 0.8 }}
-              className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-primary/20 bg-primary/5 text-primary font-bold uppercase tracking-[0.3em] text-[10px] mb-10"
+              variants={itemVariants}
+              className="inline-flex self-start items-center gap-3 px-4 py-2 rounded-full border border-primary/20 bg-primary/5 text-primary font-bold uppercase tracking-[0.3em] text-[10px] mb-8"
             >
               <span className="w-1.5 h-1.5 bg-primary rounded-full animate-pulse" />
               Bareilly, India · Global Delivery
             </motion.div>
 
-            <h1 className="text-[clamp(3rem,9vw,10rem)] font-sans font-black leading-[0.85] tracking-tighter mb-10 uppercase">
+            <motion.h1 
+              variants={itemVariants} 
+              className="text-[clamp(3rem,8.5vw,9.5rem)] font-sans font-black leading-[0.85] tracking-[-0.04em] mb-8 uppercase"
+            >
               <span className="block text-foreground">Architecting</span>
-              <span className="block text-primary drop-shadow-[0_0_40px_rgba(14,165,233,0.25)]">Digital</span>
+              <span className="block text-primary drop-shadow-[0_0_35px_rgba(99,102,241,0.25)]">Digital</span>
               <span className="block text-foreground">Systems.</span>
-            </h1>
+            </motion.h1>
 
-            <p className="text-xl md:text-2xl text-foreground/50 max-w-xl leading-relaxed font-light mb-14 tracking-tight">
+            <motion.p 
+              variants={itemVariants} 
+              className="text-xl md:text-2xl text-foreground/50 max-w-xl leading-relaxed font-light mb-12 tracking-tight"
+            >
               We are a dedicated team of engineers and problem solvers. We design and build{" "}
               <span className="text-foreground font-medium">websites, apps, and custom systems</span>, provide reliable{" "}
               <span className="text-foreground font-medium">long-term maintenance</span>, and modernize or run{" "}
               <span className="text-foreground font-medium">your existing software</span>. No fluff—just high-performing tech.
-            </p>
+            </motion.p>
 
-            <div className="flex flex-wrap gap-5 items-center">
+            <motion.div variants={itemVariants} className="flex flex-wrap gap-5 items-center">
               <Link to="/initiate">
-                <Button className="h-14 md:h-16 px-8 md:px-10 bg-primary text-background hover:scale-105 transition-all rounded-2xl font-bold uppercase tracking-widest text-[11px] flex items-center gap-3 btn-sweep shadow-xl shadow-primary/20">
+                <Button className="h-14 md:h-16 px-8 md:px-10 bg-primary text-background hover:scale-[1.02] active:scale-[0.98] transition-all rounded-2xl font-bold uppercase tracking-widest text-[11px] flex items-center gap-3 btn-sweep shadow-xl shadow-primary/20">
                   Start a Project <ArrowRight size={18} />
                 </Button>
               </Link>
@@ -172,7 +198,7 @@ export default function Home() {
                   <div className="text-[9px] uppercase tracking-widest text-foreground/40 font-bold">SIH 2025 Rank</div>
                 </div>
               </div>
-            </div>
+            </motion.div>
           </motion.div>
         </div>
 
@@ -219,7 +245,7 @@ export default function Home() {
           </div>
 
           <div className="lg:col-span-2">
-            <div className="glass-card border-primary/20 overflow-hidden rounded-[2rem] bg-black/90 dark:bg-card-bg">
+            <div className="glass-card border-primary/20 overflow-hidden rounded-[2rem] bg-black/95 dark:bg-card-bg">
               {/* Terminal Title Bar */}
               <div className="px-6 py-4 bg-foreground/5 border-b border-border/80 flex items-center justify-between">
                 <div className="flex items-center gap-2">
@@ -233,25 +259,28 @@ export default function Home() {
                 <span className="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-ping" />
               </div>
 
-              {/* Terminal Body */}
+              {/* Terminal Body with Scanline */}
               <div 
                 ref={logScrollRef}
-                className="p-8 h-80 overflow-y-auto font-mono text-[11px] leading-relaxed text-emerald-400 space-y-2 select-text scrollbar-thin"
+                className="scanline p-8 h-80 overflow-y-auto font-mono text-[11px] leading-relaxed text-emerald-400 space-y-2 select-text scrollbar-none bg-black/95"
               >
-                <AnimatePresence>
-                  {logs.map((log, i) => (
-                    <motion.div
-                      key={i}
-                      initial={{ opacity: 0, x: -10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ duration: 0.3 }}
-                      className="whitespace-pre-wrap hover:bg-white/5 px-2 py-0.5 rounded transition-colors"
-                    >
-                      {log}
-                    </motion.div>
-                  ))}
-                </AnimatePresence>
-                <div className="inline-block w-2 h-4 bg-emerald-400 animate-pulse ml-1 align-middle" />
+                <div className="relative z-20">
+                  <AnimatePresence>
+                    {logs.map((log, i) => (
+                      <motion.div
+                        key={i}
+                        initial={{ opacity: 0, x: -10 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ duration: 0.3 }}
+                        className="whitespace-pre-wrap hover:bg-white/5 px-2 py-0.5 rounded transition-colors text-glow-accent"
+                        style={{ textShadow: "0 0 5px rgba(52, 211, 153, 0.5)" }}
+                      >
+                        {log}
+                      </motion.div>
+                    ))}
+                  </AnimatePresence>
+                  <div className="inline-block w-2 h-4 bg-emerald-400 animate-pulse ml-1 align-middle" />
+                </div>
               </div>
             </div>
           </div>
@@ -308,12 +337,12 @@ export default function Home() {
                 <div className="glass-card h-full p-10 md:p-14 relative overflow-hidden flex flex-col justify-between min-h-[300px] hover:border-primary/30 transition-all duration-500">
                   {/* Glow blob */}
                   <div
-                    className={`absolute -right-16 -top-16 w-56 h-56 rounded-full bg-gradient-to-br ${t.accent} blur-[80px] opacity-0 group-hover:opacity-100 transition-opacity duration-1000`}
+                    className={`absolute -right-8 -top-8 w-64 h-64 rounded-full bg-gradient-to-br ${t.accent} blur-[90px] opacity-0 group-hover:opacity-100 transition-opacity duration-700`}
                   />
 
                   <div className="relative z-10">
                     <div className="flex items-start justify-between mb-8">
-                      <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 group-hover:bg-primary group-hover:text-background transition-all duration-500 shadow-inner">
+                      <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary group-hover:scale-105 group-hover:bg-primary group-hover:text-background transition-all duration-500 shadow-inner">
                         {t.icon}
                       </div>
                       <ArrowUpRight
@@ -356,7 +385,7 @@ export default function Home() {
                 Start a Project <ArrowRight size={16} className="ml-2" />
               </Button>
             </Link>
-            <a href="mailto:hq@codecyclon.com">
+            <a href="mailto:harshvortex001@gmail.com">
               <Button
                 variant="outline"
                 className="h-14 px-8 border-border text-foreground rounded-2xl font-bold uppercase tracking-widest text-[11px] hover:bg-primary/5 transition-all"
