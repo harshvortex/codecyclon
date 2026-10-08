@@ -1,21 +1,31 @@
 import { useState, useEffect, lazy, Suspense } from "react";
 import { motion, AnimatePresence, useScroll, useTransform, useMotionValue, useSpring } from "motion/react";
 import { Routes, Route, useLocation, Link, Navigate } from "react-router-dom";
-import Home from "./pages/Home";
-import Services from "./pages/Services";
-import Work from "./pages/Work";
-import Pricing from "./pages/Pricing";
-import WorkDetail from "./pages/WorkDetail";
-import ServiceDetail from "./pages/ServiceDetail";
-import Ethos from "./pages/Ethos";
-import Insights from "./pages/Insights";
-import Initiate from "./pages/Initiate";
-import Portal from "./pages/Portal";
-import Privacy from "./pages/Privacy";
-import Terms from "./pages/Terms";
 import PageWrapper from "./components/PageWrapper";
 import ScrollToTop from "./components/ScrollToTop";
 import Lenis from "lenis";
+import { Analytics } from "@vercel/analytics/react";
+
+// Lazy-loaded routes for code-splitting and rapid first-paint
+const Home = lazy(() => import("./pages/Home"));
+const Services = lazy(() => import("./pages/Services"));
+const Work = lazy(() => import("./pages/Work"));
+const Pricing = lazy(() => import("./pages/Pricing"));
+const WorkDetail = lazy(() => import("./pages/WorkDetail"));
+const ServiceDetail = lazy(() => import("./pages/ServiceDetail"));
+const Ethos = lazy(() => import("./pages/Ethos"));
+const Insights = lazy(() => import("./pages/Insights"));
+const InsightArticle = lazy(() => import("./pages/InsightArticle"));
+const Initiate = lazy(() => import("./pages/Initiate"));
+const Portal = lazy(() => import("./pages/Portal"));
+const Privacy = lazy(() => import("./pages/Privacy"));
+const Terms = lazy(() => import("./pages/Terms"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+
+// Lazy-loaded interactive components
+const AIConsultant = lazy(() => import("@/src/components/AIConsultant"));
+const ThreeCursor = lazy(() => import("./components/ThreeCursor"));
+const NeuralGlobe = lazy(() => import("./components/NeuralGlobe"));
 import { 
   Globe, 
   Cpu, 
@@ -42,20 +52,17 @@ import {
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import AIConsultant from "@/src/components/AIConsultant";
 import SocialSidebar from "@/src/components/SocialSidebar";
 import NProgress from "nprogress";
-
-const NeuralGlobe = lazy(() => import("./components/NeuralGlobe"));
 import "nprogress/nprogress.css";
 
 const NAV_LINKS = [
-  { name: "Ethos", href: "/ethos" },
+  { name: "Home", href: "/" },
   { name: "Work", href: "/work" },
-  { name: "Services", href: "/services" },
-  { name: "Pricing", href: "/pricing" },
+  { name: "About", href: "/about" },
   { name: "Insights", href: "/insights" },
-  { name: "Initiate", href: "/initiate" },
+  { name: "Pricing", href: "/pricing" },
+  { name: "Contact", href: "/contact" },
 ];
 
 const SERVICES = [
@@ -185,16 +192,10 @@ export default function App() {
   const { scrollYProgress, scrollY } = useScroll();
   const scaleX = useTransform(scrollYProgress, [0, 1], [0, 1]);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [initialLoading, setInitialLoading] = useState(true);
+  const [initialLoading, setInitialLoading] = useState(false);
 
   useEffect(() => {
     NProgress.configure({ showSpinner: false });
-    NProgress.start();
-    const timer = setTimeout(() => {
-      setInitialLoading(false);
-      NProgress.done();
-    }, 1500);
-    return () => clearTimeout(timer);
   }, []);
 
   useEffect(() => {
@@ -258,9 +259,37 @@ export default function App() {
     }
   }, [themeMode]);
 
+  const isLinkActive = (href: string) => {
+    if (href === "/") {
+      return location.pathname === "/";
+    }
+    if (href === "/about") {
+      return location.pathname === "/about" || location.pathname === "/ethos";
+    }
+    if (href === "/contact") {
+      return location.pathname === "/contact" || location.pathname === "/initiate";
+    }
+    if (href === "/work") {
+      return location.pathname.startsWith("/work");
+    }
+    return location.pathname === href || location.pathname.startsWith(`${href}/`);
+  };
+
+  // Only load Three.js / React Three Fiber on routes that actively feature 3D canvas interaction.
+  // Home (/) uses the lightweight 2D NeuralBackground canvas and does NOT load Three.js.
+  const isThreeRoute = location.pathname.startsWith("/work");
+
   return (
     <div className="min-h-screen bg-background text-foreground transition-colors duration-500 overflow-x-hidden font-sans relative selection:bg-primary/20">
+      {import.meta.env.PROD && <Analytics mode="production" />}
       <ScrollToTop />
+
+      {/* Three.js / React Three Fiber interactive cursor - lazy-loaded ONLY on 3D routes */}
+      {isThreeRoute && (
+        <Suspense fallback={null}>
+          <ThreeCursor />
+        </Suspense>
+      )}
       
       <AnimatePresence>
         {initialLoading && (
@@ -310,16 +339,26 @@ export default function App() {
               </svg>
               <span className="text-foreground">Code</span><span className="text-primary -ml-[2px]">Cyclon</span>
             </Link>
-            <div className="hidden lg:flex items-center gap-10">
-              {NAV_LINKS.map((link) => (
-                <Link 
-                  key={link.name} 
-                  to={link.href} 
-                  className="text-[11px] uppercase tracking-[0.3em] font-bold text-foreground/50 hover:text-primary transition-all duration-300"
-                >
-                  {link.name}
-                </Link>
-              ))}
+            <div className="hidden lg:flex items-center gap-1.5">
+              {NAV_LINKS.map((link) => {
+                const isActive = isLinkActive(link.href);
+                return (
+                  <Link 
+                    key={link.name} 
+                    to={link.href} 
+                    className={`relative px-4 py-2 rounded-xl text-[11px] uppercase tracking-[0.25em] font-bold transition-all duration-300 flex items-center gap-2 ${
+                      isActive
+                        ? "text-primary bg-primary/10 border border-primary/25 shadow-sm"
+                        : "text-foreground/60 hover:text-primary hover:bg-foreground/5"
+                    }`}
+                  >
+                    {isActive && (
+                      <span className="w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_8px_var(--primary)] animate-pulse" />
+                    )}
+                    {link.name}
+                  </Link>
+                );
+              })}
             </div>
           </div>
 
@@ -328,8 +367,8 @@ export default function App() {
               whileHover={{ scale: 1.1, rotate: 5 }}
               whileTap={{ scale: 0.9 }}
               onClick={() => setThemeMode(themeMode === "dark" ? "light" : "dark")}
-              className="p-3 border border-border rounded-2xl hover:bg-foreground/5 transition-all shadow-sm"
-              aria-label="Toggle Theme"
+              className="p-3 border border-border rounded-2xl hover:bg-foreground/5 transition-all shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              aria-label={`Switch to ${themeMode === "dark" ? "light" : "dark"} mode`}
             >
               {themeMode === "dark" ? <Sun size={18} className="text-primary" /> : <Moon size={18} className="text-primary" />}
             </motion.button>
@@ -337,12 +376,17 @@ export default function App() {
               <span className="w-2 h-2 bg-primary rounded-full animate-pulse shadow-[0_0_8px_var(--primary)]" />
               Status: Available
             </div>
-            <Link to="/initiate" className="hidden sm:block">
+            <Link to="/contact" className="hidden sm:block">
               <Button className="bg-primary text-background px-8 h-12 rounded-2xl font-bold uppercase tracking-[0.2em] text-[10px] hover:shadow-xl hover:shadow-primary/20 transition-all btn-sweep border border-primary/20">
                 Initiate Strategy
               </Button>
             </Link>
-            <button className="lg:hidden p-2 text-foreground/60 hover:text-primary transition-colors" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+            <button 
+              className="lg:hidden p-2 text-foreground/60 hover:text-primary transition-colors rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background" 
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={isMenuOpen}
+            >
               {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
             </button>
           </div>
@@ -355,64 +399,101 @@ export default function App() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] bg-background/95 backdrop-blur-2xl flex flex-col items-center justify-center gap-12 lg:hidden"
+            className="fixed inset-0 z-[100] bg-background/95 backdrop-blur-2xl flex flex-col items-center justify-center gap-8 lg:hidden px-6"
           >
-            <button className="absolute top-8 right-8 p-2 text-foreground/60 hover:text-primary transition-colors" onClick={() => setIsMenuOpen(false)}>
-              <X size={32} />
+            <button 
+              className="absolute top-8 right-8 p-3 text-foreground/60 hover:text-primary transition-colors border border-border rounded-2xl hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background" 
+              onClick={() => setIsMenuOpen(false)}
+              aria-label="Close navigation menu"
+            >
+              <X size={28} />
             </button>
-            <div className="flex flex-col items-center gap-8">
-              {NAV_LINKS.map((link, i) => (
-                <motion.div 
-                  key={link.name}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.1 }}
-                >
-                  <Link 
-                    to={link.href} 
-                    className="text-4xl font-sans font-black uppercase tracking-tighter text-foreground hover:text-primary transition-all"
-                    onClick={() => setIsMenuOpen(false)}
+            <div className="flex flex-col items-center gap-4 w-full max-w-xs">
+              {NAV_LINKS.map((link, i) => {
+                const isActive = isLinkActive(link.href);
+                return (
+                  <motion.div 
+                    key={link.name}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: i * 0.08 }}
+                    className="w-full text-center"
                   >
-                    {link.name}
-                  </Link>
-                </motion.div>
-              ))}
+                    <Link 
+                      to={link.href} 
+                      className={`inline-flex items-center justify-center gap-3 w-full py-3.5 px-6 rounded-2xl text-2xl font-sans font-black uppercase tracking-tight transition-all duration-300 ${
+                        isActive
+                          ? "text-primary bg-primary/10 border border-primary/25 shadow-lg shadow-primary/10 scale-105"
+                          : "text-foreground/60 hover:text-foreground hover:bg-foreground/5"
+                      }`}
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      {isActive && (
+                        <span className="w-2.5 h-2.5 rounded-full bg-primary shadow-[0_0_10px_var(--primary)]" />
+                      )}
+                      {link.name}
+                    </Link>
+                  </motion.div>
+                );
+              })}
             </div>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5 }}
+              transition={{ delay: 0.45 }}
+              className="pt-4"
             >
-              <Button className="bg-primary text-background px-12 h-16 rounded-2xl font-bold uppercase tracking-widest text-sm shadow-xl shadow-primary/20" onClick={() => setIsMenuOpen(false)}>
-                Start Project
-              </Button>
+              <Link to="/contact" onClick={() => setIsMenuOpen(false)}>
+                <Button className="bg-primary text-background px-10 h-14 rounded-2xl font-bold uppercase tracking-widest text-xs shadow-xl shadow-primary/20">
+                  Initiate Strategy
+                </Button>
+              </Link>
             </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
 
       <div className="pt-20 relative z-10">
-        <Routes>
-          <Route path="/" element={<PageWrapper><Home /></PageWrapper>} />
-          <Route path="/services" element={<PageWrapper><Services /></PageWrapper>} />
-          <Route path="/work" element={<PageWrapper><Work /></PageWrapper>} />
-          <Route path="/pricing" element={<PageWrapper><Pricing /></PageWrapper>} />
-          <Route path="/work/:id" element={<PageWrapper><WorkDetail /></PageWrapper>} />
-          <Route path="/services/:slug" element={<PageWrapper><ServiceDetail /></PageWrapper>} />
-          <Route path="/ethos" element={<PageWrapper><Ethos /></PageWrapper>} />
-          <Route path="/insights" element={<PageWrapper><Insights /></PageWrapper>} />
-          <Route path="/initiate" element={<PageWrapper><Initiate /></PageWrapper>} />
-          <Route path="/portal" element={<PageWrapper><Portal /></PageWrapper>} />
-          <Route path="/privacy" element={<PageWrapper><Privacy /></PageWrapper>} />
-          <Route path="/terms" element={<PageWrapper><Terms /></PageWrapper>} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+        <Suspense fallback={
+          <div className="min-h-[60vh] flex flex-col items-center justify-center gap-4">
+            <div className="w-8 h-8 rounded-full border-2 border-primary/30 border-t-primary animate-spin" />
+            <div className="text-[10px] uppercase tracking-[0.3em] text-foreground/40 font-mono">Loading module...</div>
+          </div>
+        }>
+          <Routes>
+            <Route path="/" element={<PageWrapper><Home /></PageWrapper>} />
+            <Route path="/work" element={<PageWrapper><Work /></PageWrapper>} />
+            <Route path="/about" element={<PageWrapper><Ethos /></PageWrapper>} />
+            <Route path="/pricing" element={<PageWrapper><Pricing /></PageWrapper>} />
+            <Route path="/contact" element={<PageWrapper><Initiate /></PageWrapper>} />
+            <Route path="/services" element={<PageWrapper><Services /></PageWrapper>} />
+            <Route path="/work/:id" element={<PageWrapper><WorkDetail /></PageWrapper>} />
+            <Route path="/services/:slug" element={<PageWrapper><ServiceDetail /></PageWrapper>} />
+            <Route path="/ethos" element={<PageWrapper><Ethos /></PageWrapper>} />
+            <Route path="/insights" element={<PageWrapper><Insights /></PageWrapper>} />
+            <Route path="/insights/:slug" element={<PageWrapper><InsightArticle /></PageWrapper>} />
+            <Route path="/initiate" element={<PageWrapper><Initiate /></PageWrapper>} />
+            <Route path="/portal" element={<PageWrapper><Portal /></PageWrapper>} />
+            <Route path="/privacy" element={<PageWrapper><Privacy /></PageWrapper>} />
+            <Route path="/terms" element={<PageWrapper><Terms /></PageWrapper>} />
+            <Route path="*" element={<PageWrapper><NotFound /></PageWrapper>} />
+          </Routes>
+        </Suspense>
       </div>
       {/* Footer */}
       <footer className="border-t border-border bg-primary/5 dark:bg-foreground/[0.01] relative overflow-hidden">
-        <Suspense fallback={<div className="w-[300px] h-[300px] absolute right-[-10%] top-1/2 -translate-y-1/2 bg-transparent" />}>
-          <NeuralGlobe />
-        </Suspense>
+        {isThreeRoute && (
+          <Suspense
+            fallback={
+              <div 
+                className="w-[300px] h-[300px] md:w-[500px] md:h-[500px] absolute right-[-10%] top-1/2 -translate-y-1/2 pointer-events-none opacity-10 rounded-full border border-dashed border-primary/20" 
+                aria-hidden="true"
+              />
+            }
+          >
+            <NeuralGlobe />
+          </Suspense>
+        )}
         <div className="max-w-[1400px] mx-auto px-6 md:px-10 py-32 relative z-10">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-24">
             <div className="max-w-md">
@@ -492,42 +573,62 @@ export default function App() {
                   </div>
                 </div>
               </div>
-              <button onClick={() => setIsBotOpen(false)} className="w-10 h-10 flex items-center justify-center hover:bg-foreground/5 rounded-2xl transition-all">
+              <button 
+                onClick={() => setIsBotOpen(false)} 
+                aria-label="Close Arch Intelligence consultant dialog"
+                className="w-10 h-10 flex items-center justify-center hover:bg-foreground/5 rounded-2xl transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              >
                 <X size={20} />
               </button>
             </div>
             <div className="flex-1 overflow-y-auto p-8 bg-background/20">
-               <AIConsultant />
+              <Suspense fallback={
+                <div className="h-full flex flex-col items-center justify-center gap-3 p-8 text-center">
+                  <div className="w-6 h-6 rounded-full border-2 border-primary/30 border-t-primary animate-spin" />
+                  <div className="text-[10px] uppercase tracking-[0.3em] text-foreground/40 font-mono">Booting Arch Intelligence...</div>
+                </div>
+              }>
+                <AIConsultant />
+              </Suspense>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
       
       {/* Floating Buttons */}
-      <div className="fixed bottom-10 right-6 md:right-10 flex flex-col gap-4 z-[100]">
+      <div className="fixed bottom-10 right-6 md:right-10 flex flex-col items-center gap-4 z-[100]" role="region" aria-label="Direct action channels">
         <motion.a 
-          href="https://wa.me/919520535135"
+          href="https://wa.me/919520535135?text=Hello%20Codecyclon%2C%20I%20would%20like%20to%20discuss%20a%20software%20project."
           target="_blank"
           rel="noopener noreferrer"
+          aria-label="Contact Codecyclon on WhatsApp (+91 9520535135) (opens in a new tab)"
           initial={{ scale: 0, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           whileHover={{ scale: 1.05, y: -4 }}
           whileTap={{ scale: 0.95 }}
-          className="w-16 h-16 md:w-20 md:h-20 bg-[#25D366] text-white rounded-full shadow-[0_10px_30px_rgba(37,211,102,0.4)] flex items-center justify-center group relative border border-white/20"
+          className="w-14 h-14 md:w-16 md:h-16 bg-[#25D366] text-white rounded-full shadow-[0_10px_30px_rgba(37,211,102,0.4)] flex items-center justify-center group relative border border-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
-          <svg className="w-8 h-8 md:w-10 md:h-10 relative z-10" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.347-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.876 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+          <svg className="w-7 h-7 md:w-8 md:h-8 relative z-10" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.347-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.876 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+          <span className="hidden md:block absolute right-full mr-3 px-3 py-1 bg-background/95 border border-border text-foreground text-[10px] font-bold tracking-wider rounded-lg whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-xl" aria-hidden="true">
+            WhatsApp (+91 9520535135)
+          </span>
         </motion.a>
         
         <motion.button 
           onClick={() => setIsBotOpen(!isBotOpen)}
+          aria-label={isBotOpen ? "Close Arch Intelligence consultant" : "Open Arch Intelligence consultant"}
+          aria-expanded={isBotOpen}
           initial={{ scale: 0, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           whileHover={{ scale: 1.05, y: -4 }}
           whileTap={{ scale: 0.95 }}
-          className="w-16 h-16 md:w-20 md:h-20 bg-primary text-background rounded-full shadow-[0_20px_50px_rgba(14,165,233,0.4)] flex items-center justify-center overflow-hidden group"
+          className="w-14 h-14 md:w-16 md:h-16 bg-primary text-background rounded-full shadow-[0_20px_50px_rgba(14,165,233,0.4)] flex items-center justify-center overflow-hidden group relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
           <div className="absolute inset-0 bg-gradient-to-tr from-white/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-          {isBotOpen ? <X size={28} className="relative z-10 md:w-8 md:h-8" /> : <Bot size={28} className="relative z-10 md:w-8 md:h-8" />}
+          {isBotOpen ? <X size={24} className="relative z-10 md:w-7 md:h-7" /> : <Bot size={24} className="relative z-10 md:w-7 md:h-7" />}
+          <span className="hidden md:block absolute right-full mr-3 px-3 py-1 bg-background/95 border border-border text-foreground text-[10px] font-bold tracking-wider rounded-lg whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-xl" aria-hidden="true">
+            Arch Consultant
+          </span>
         </motion.button>
       </div>
     </div>

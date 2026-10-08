@@ -1,6 +1,8 @@
 {
-  "name": "Codecyclon | Premier Software Agency",
-  "description": "Futuristic software and web development agency specializing in high-performance digital solutions and AI integration.",
+  "name": "Codecyclon | Full-Stack Development Studio",
+  "description": "Codecyclon builds high-performance full-stack web apps, custom AI integrations, and automated workflow systems for startups and product teams.",
   "requestFramePermissions": [],
-  "majorCapabilities": []
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

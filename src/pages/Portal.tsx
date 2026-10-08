@@ -64,7 +64,8 @@ export default function Portal() {
         {isAuthenticated && (
           <button 
             onClick={handleLogout}
-            className="inline-flex items-center gap-2 text-foreground/50 hover:text-red-500 transition-colors text-sm uppercase tracking-widest font-bold border border-border px-4 py-2 rounded-xl"
+            aria-label="Disconnect and logout from Operations Console"
+            className="inline-flex items-center gap-2 text-foreground/50 hover:text-red-500 transition-colors text-sm uppercase tracking-widest font-bold border border-border px-4 py-2 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2"
           >
             <LogOut size={16} /> Disconnect
           </button>
@@ -152,22 +153,31 @@ export default function Portal() {
               </div>
 
               {/* Navigation Tabs */}
-              <div className="flex border border-border rounded-xl p-1 bg-background/50 w-full lg:w-auto">
+              <div className="flex border border-border rounded-xl p-1 bg-background/50 w-full lg:w-auto" role="tablist" aria-label="Operations console navigation tabs">
                 <button 
+                  role="tab"
+                  aria-selected={activeTab === "telemetry"}
+                  aria-label="View Telemetry operational metrics"
                   onClick={() => setActiveTab("telemetry")}
-                  className={`flex-1 lg:flex-none px-6 py-3 rounded-lg text-xs uppercase tracking-widest font-bold transition-all flex items-center justify-center gap-2 ${activeTab === "telemetry" ? "bg-primary text-background" : "text-foreground/50 hover:text-foreground"}`}
+                  className={`flex-1 lg:flex-none px-6 py-3 rounded-lg text-xs uppercase tracking-widest font-bold transition-all flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${activeTab === "telemetry" ? "bg-primary text-background" : "text-foreground/50 hover:text-foreground"}`}
                 >
                   <Activity size={14} /> Telemetry
                 </button>
                 <button 
+                  role="tab"
+                  aria-selected={activeTab === "docs"}
+                  aria-label="View Technical documents and blueprints"
                   onClick={() => setActiveTab("docs")}
-                  className={`flex-1 lg:flex-none px-6 py-3 rounded-lg text-xs uppercase tracking-widest font-bold transition-all flex items-center justify-center gap-2 ${activeTab === "docs" ? "bg-primary text-background" : "text-foreground/50 hover:text-foreground"}`}
+                  className={`flex-1 lg:flex-none px-6 py-3 rounded-lg text-xs uppercase tracking-widest font-bold transition-all flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${activeTab === "docs" ? "bg-primary text-background" : "text-foreground/50 hover:text-foreground"}`}
                 >
                   <FileText size={14} /> Documents
                 </button>
                 <button 
+                  role="tab"
+                  aria-selected={activeTab === "billing"}
+                  aria-label="View Financial ledger and invoices"
                   onClick={() => setActiveTab("billing")}
-                  className={`flex-1 lg:flex-none px-6 py-3 rounded-lg text-xs uppercase tracking-widest font-bold transition-all flex items-center justify-center gap-2 ${activeTab === "billing" ? "bg-primary text-background" : "text-foreground/50 hover:text-foreground"}`}
+                  className={`flex-1 lg:flex-none px-6 py-3 rounded-lg text-xs uppercase tracking-widest font-bold transition-all flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${activeTab === "billing" ? "bg-primary text-background" : "text-foreground/50 hover:text-foreground"}`}
                 >
                   <CreditCard size={14} /> Billing
                 </button>

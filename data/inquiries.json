@@ -1,0 +1,15 @@
+[
+  {
+    "id": "inq-1789286163047-4199l",
+    "timestamp": "2026-09-13T07:56:03.047Z",
+    "recipient": "harshvortex001@gmail.com",
+    "name": "Test Founder",
+    "email": "founder@example.com",
+    "company": "Acme Labs",
+    "engagementType": "Build a New High-Performance System",
+    "budget": "₹60,000 – ₹1,50,000",
+    "timeline": "Standard (4–8 Weeks)",
+    "projectBrief": "Need a custom high-performance web system with LLM agent integration.",
+    "clientIp": "127.0.0.1"
+  }
+]

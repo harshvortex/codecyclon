@@ -105,6 +105,12 @@
     color: #ffffff !important;
   }
 
+  /* Visible Focus States for Keyboard Navigation Accessibility (WCAG 2.4.7) */
+  :focus-visible {
+    outline: 2px solid var(--primary) !important;
+    outline-offset: 2px !important;
+  }
+
   /* Lenis Smooth Scroll Physics Support */
   html.lenis, html.lenis body {
     height: auto;

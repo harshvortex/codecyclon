@@ -2,39 +2,9 @@ import { motion } from "motion/react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { INSIGHTS_ARTICLES } from "@/src/data/insightsData";
 
 export default function Insights() {
-  const articles = [
-    { 
-      title: "The Zero-Trust Architecture", 
-      category: "Security", 
-      date: "Oct 2026",
-      desc: "Why traditional firewalls fail in modern microservice deployments and how we engineer impenetrable systems.",
-      readTime: "8 min read"
-    },
-    { 
-      title: "Scaling Next.js for Ultra-Low Latency", 
-      category: "Performance", 
-      date: "Sep 2026",
-      desc: "Techniques for achieving sub-50ms TTFB on global enterprise platforms using Edge computing.",
-      readTime: "12 min read"
-    },
-    { 
-      title: "Building Custom LLM Cores", 
-      category: "AI Ops", 
-      date: "Aug 2026",
-      desc: "A deep dive into our proprietary methodology for integrating LLMs without compromising data security.",
-      readTime: "15 min read"
-    },
-    { 
-      title: "The Fall of the Monolith", 
-      category: "Architecture", 
-      date: "Jul 2026",
-      desc: "Case study: How we saved $2.4M annually by breaking down a legacy payment gateway.",
-      readTime: "10 min read"
-    },
-  ];
-
   return (
     <div className="min-h-screen pt-40 px-6 md:px-10 max-w-[1400px] mx-auto pb-40">
       <Link to="/" className="inline-flex items-center gap-2 text-foreground/50 hover:text-primary transition-colors mb-12 text-sm uppercase tracking-widest font-bold">
@@ -42,14 +12,20 @@ export default function Insights() {
       </Link>
       
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-        <h1 className="text-[clamp(3rem,6vw,7rem)] font-sans font-black leading-[0.9] tracking-tighter mb-20 uppercase text-gradient">
+        <h1 className="text-[clamp(3rem,6vw,7rem)] font-sans font-black leading-[0.9] tracking-tighter mb-4 uppercase text-gradient">
           Neural <span className="text-primary">Insights.</span>
         </h1>
+        <p className="text-foreground/50 text-xl font-light max-w-2xl mb-16">
+          Architectural breakdowns, system fortification doctrines, and benchmarked engineering papers from our core lab.
+        </p>
 
         <div className="grid grid-cols-1 border-t border-border">
-          {articles.map((article, i) => (
-            <div key={i} className="group relative flex flex-col md:flex-row md:items-center justify-between p-8 md:p-12 border-b border-border hover:bg-primary/5 dark:bg-foreground/[0.02] transition-colors cursor-pointer overflow-hidden">
-              
+          {INSIGHTS_ARTICLES.map((article) => (
+            <Link 
+              key={article.slug} 
+              to={`/insights/${article.slug}`}
+              className="group relative flex flex-col md:flex-row md:items-center justify-between p-8 md:p-12 border-b border-border hover:bg-primary/5 dark:bg-foreground/[0.02] transition-colors cursor-pointer overflow-hidden block"
+            >
               {/* Animated Background Reveal */}
               <div className="absolute inset-0 bg-primary/5 translate-y-full group-hover:translate-y-0 transition-transform duration-700 ease-out pointer-events-none" />
 
@@ -60,7 +36,9 @@ export default function Insights() {
                   </Badge>
                   <span className="text-foreground/40 font-mono text-xs">{article.readTime}</span>
                 </div>
-                <h3 className="text-3xl md:text-5xl font-black uppercase tracking-tighter mb-4">{article.title}</h3>
+                <h3 className="text-3xl md:text-5xl font-black uppercase tracking-tighter mb-4 group-hover:text-primary transition-colors">
+                  {article.title}
+                </h3>
                 <p className="text-xl text-foreground/50 font-light leading-relaxed tracking-tight max-w-2xl">{article.desc}</p>
               </div>
 
@@ -70,7 +48,7 @@ export default function Insights() {
                    <ArrowRight size={24} className="-rotate-45 group-hover:rotate-0 transition-transform duration-500" />
                  </div>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </motion.div>

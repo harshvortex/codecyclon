@@ -71,7 +71,7 @@ Current Strategic Query: ${userMessage}`;
       botMessage = groqData.choices?.[0]?.message?.content || "";
     } else if (ai) {
       const response = await ai.models.generateContent({
-        model: 'gemini-2.0-flash',
+        model: process.env.GEMINI_MODEL || 'gemini-3.6-flash',
         contents: [
           {
             role: 'user',

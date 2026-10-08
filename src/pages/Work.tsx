@@ -1,182 +1,262 @@
-import { motion } from "motion/react";
+import { useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, Github, ExternalLink } from "lucide-react";
+import { ArrowRight, Github, ExternalLink, Filter } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+
+const CATEGORIES = ["All Systems", "Fintech & Ledger", "AI & Heuristics", "Platforms & Vision"];
 
 const PROJECTS = [
   {
     title: "POSA Ledger",
-    category: "Enterprise POS",
+    category: "Fintech & Ledger",
+    classification: "client_work",
+    classificationLabel: "Client Commercial",
     code: "PSA-01",
     tags: ["TypeScript", "React", "PostgreSQL"],
     description:
       "High-velocity client financial transaction portal securing ledger syncing and invoicing flows. Built for volume, hardened for compliance.",
+    metric: "Sub-4ms Ledger Sync",
     link: "/work/posa",
     github: "https://github.com/harshvortex",
-    color: "from-sky-500/10 to-blue-600/10",
+    color: "from-sky-500/15 to-blue-600/10",
   },
   {
     title: "Project Mentor",
-    category: "EdTech Solution",
+    category: "Platforms & Vision",
+    classification: "student_project",
+    classificationLabel: "Student Initiative",
     code: "MEN-02",
     tags: ["TypeScript", "React", "Node.js"],
     description:
       "Intelligent mentor assessment and developer progression platform matching students with senior engineers using stack-profile indexing.",
+    metric: "98% Match Precision",
     link: "/work/project-mentor",
     github: "https://github.com/harshvortex/Project_mentor",
-    color: "from-violet-500/10 to-purple-600/10",
+    color: "from-violet-500/15 to-purple-600/10",
   },
   {
     title: "Helpmate Core",
-    category: "Agentic AI System",
+    category: "AI & Heuristics",
+    classification: "personal_project",
+    classificationLabel: "Personal R&D",
     code: "HLP-03",
     tags: ["TypeScript", "FastAPI", "ChromaDB"],
     description:
       "Autonomous virtual assistant core designed for recursive vector context RAG retrieval and institutional workflow automation.",
+    metric: "Sub-120ms Vector Retrieval",
     link: "/work/helpmate",
     github: "https://github.com/harshvortex/Helpmate",
-    color: "from-emerald-500/10 to-teal-600/10",
+    color: "from-emerald-500/15 to-teal-600/10",
   },
   {
     title: "EduScheduler",
-    category: "AI Scheduling Engine",
+    category: "AI & Heuristics",
+    classification: "student_project",
+    classificationLabel: "Student / Hackathon Project",
     code: "SIH-04",
     tags: ["Python", "LangChain", "Next.js"],
     description:
       "SIH 2025 Internal Rank #4. AI institutional timetabling solver leveraging constraint-satisfaction heuristics to auto-generate resource schedules.",
+    metric: "SIH 2025 Rank #4",
     link: "/work/eduscheduler",
     github: "https://github.com/harshvortex",
-    color: "from-amber-500/10 to-orange-600/10",
+    color: "from-amber-500/15 to-orange-600/10",
   },
   {
     title: "Codecyclon Hub",
-    category: "Agency Core Ecosystem",
+    category: "Platforms & Vision",
+    classification: "internal_rd",
+    classificationLabel: "Internal Platform",
     code: "CYC-05",
     tags: ["Next.js", "Node.js", "Three.js"],
     description:
       "Sleek dynamic branding hub and Operations Console securing active retainer pipelines. Live at codecyclon.vercel.app.",
+    metric: "Global Low-Latency CDN",
     link: "/work/codecyclon",
     github: "https://github.com/harshvortex/codecyclon",
-    color: "from-rose-500/10 to-pink-600/10",
+    color: "from-rose-500/15 to-pink-600/10",
   },
   {
     title: "Emotion AI",
-    category: "Cognitive Vision System",
+    category: "Platforms & Vision",
+    classification: "student_project",
+    classificationLabel: "Student Initiative",
     code: "EMO-06",
     tags: ["Python", "TensorFlow Lite", "CSS"],
     description:
       "Edge computer vision tool performing real-time facial landmark detection and mood vector extraction at 60 FPS — zero cloud overhead.",
+    metric: "60 FPS Edge Vision",
     link: "/work/emotion-ai",
     github: "https://github.com/harshvortex/emotion-ai",
-    color: "from-cyan-500/10 to-sky-600/10",
+    color: "from-cyan-500/15 to-sky-600/10",
   },
 ];
 
 export default function Work() {
+  const [activeCategory, setActiveCategory] = useState("All Systems");
+
+  const filteredProjects = activeCategory === "All Systems" 
+    ? PROJECTS 
+    : PROJECTS.filter(p => p.category === activeCategory);
+
   return (
     <div className="min-h-screen pb-40">
       {/* ── Header ───────────────────────────────────────── */}
-      <section className="pt-40 pb-24 px-6 md:px-10 max-w-[1400px] mx-auto">
+      <section className="pt-40 pb-20 px-6 md:px-10 max-w-[1400px] mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
         >
-          <p className="text-primary font-bold uppercase tracking-[0.4em] text-[10px] mb-8">Portfolio</p>
+          <p className="text-primary font-bold uppercase tracking-[0.4em] text-[10px] mb-8">Production Portfolio</p>
           <div className="flex flex-col lg:flex-row justify-between items-start gap-12">
-            <h1 className="text-[clamp(3rem,7vw,8rem)] font-sans font-black leading-[0.85] tracking-tighter uppercase">
-              <span className="block text-foreground">Selected</span>
-              <span className="block text-primary">Masterworks.</span>
-            </h1>
+            <div>
+              <h1 className="text-[clamp(3rem,7vw,8rem)] font-sans font-black leading-[0.85] tracking-tighter uppercase">
+                <span className="block text-foreground">Selected</span>
+                <span className="block text-primary">Masterworks.</span>
+              </h1>
+            </div>
             <div className="lg:max-w-md pt-4">
               <p className="text-xl md:text-2xl text-foreground/50 font-light leading-relaxed tracking-tight mb-8">
-                Six live systems — all engineered under the Codecyclon architectural standard. Each one is a{" "}
-                <span className="text-foreground font-medium">production deployment</span>, not a demo.
+                Six live systems — all engineered under the Codecyclon architectural standard. Every item is a{" "}
+                <span className="text-foreground font-medium">production deployment</span>, not a concept mockup.
               </p>
-              <a href="https://github.com/harshvortex" target="_blank" rel="noopener noreferrer">
-                <Button
-                  variant="outline"
-                  className="h-14 px-8 border-border text-foreground rounded-2xl font-bold uppercase tracking-widest text-[11px] flex items-center gap-3 hover:bg-primary/5 transition-all"
-                >
-                  <Github size={16} /> View on GitHub
-                </Button>
-              </a>
+              <div className="flex flex-wrap gap-4">
+                <a href="https://github.com/harshvortex" target="_blank" rel="noopener noreferrer">
+                  <Button
+                    variant="outline"
+                    className="h-14 px-8 border-border text-foreground rounded-2xl font-bold uppercase tracking-widest text-[11px] flex items-center gap-3 hover:bg-primary/5 transition-all"
+                  >
+                    <Github size={16} /> Harsh's GitHub
+                  </Button>
+                </a>
+              </div>
             </div>
           </div>
         </motion.div>
       </section>
 
-      {/* ── Projects Grid ────────────────────────────────── */}
+      {/* ── Category Filter Bar ──────────────────────────── */}
+      <section className="px-6 md:px-10 max-w-[1400px] mx-auto mb-14">
+        <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none border-b border-border/60" role="group" aria-label="Project category filters">
+          <div className="flex items-center gap-2 text-foreground/40 text-[10px] font-mono uppercase tracking-widest mr-4 shrink-0">
+            <Filter size={13} /> Filter:
+          </div>
+          {CATEGORIES.map((cat) => (
+            <button
+              key={cat}
+              onClick={() => setActiveCategory(cat)}
+              aria-label={`Filter case studies by ${cat}`}
+              aria-pressed={activeCategory === cat}
+              className={`px-5 py-2.5 rounded-xl text-[10px] font-bold uppercase tracking-widest transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
+                activeCategory === cat
+                  ? "bg-primary text-background shadow-md shadow-primary/20"
+                  : "text-foreground/50 hover:text-foreground hover:bg-foreground/5"
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {/* ── Full Case Study Grid ─────────────────────────── */}
       <section className="px-6 md:px-10 max-w-[1400px] mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {PROJECTS.map((project, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1, duration: 0.7 }}
-              className="group"
-            >
-              <div className="glass-card h-full flex flex-col overflow-hidden hover:border-primary/30 transition-all duration-500">
-                {/* Card visual header */}
-                <div
-                  className={`relative h-52 bg-gradient-to-br ${project.color} border-b border-border flex items-center justify-center overflow-hidden`}
-                >
-                  <div className="absolute inset-0 bg-grid opacity-20 pointer-events-none" />
-                  <span className="text-5xl font-mono font-black text-foreground/10 group-hover:text-primary/20 transition-colors duration-700 select-none">
-                    {project.code}
-                  </span>
-                  {/* Hover overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-                  <div className="absolute bottom-4 left-4 translate-y-4 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-500">
-                    <Badge className="bg-primary text-background uppercase tracking-widest text-[9px] px-3 py-1">
-                      {project.category}
-                    </Badge>
-                  </div>
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    className="absolute top-4 right-4 w-10 h-10 rounded-xl bg-background/80 border border-border flex items-center justify-center text-foreground/40 hover:text-primary hover:border-primary/30 transition-all duration-300 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 backdrop-blur-sm"
+          <AnimatePresence mode="popLayout">
+            {filteredProjects.map((project, i) => (
+              <motion.div
+                key={project.code}
+                layout
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.4, delay: i * 0.05 }}
+                className="group"
+              >
+                <div className="glass-card h-full flex flex-col overflow-hidden rounded-[2rem] hover:border-primary/40 transition-all duration-500">
+                  {/* Card visual header */}
+                  <div
+                    className={`relative h-56 bg-gradient-to-br ${project.color} border-b border-border flex items-center justify-center overflow-hidden`}
                   >
-                    <ExternalLink size={14} />
-                  </a>
-                </div>
-
-                {/* Card body */}
-                <div className="p-8 flex flex-col flex-1">
-                  <div className="flex flex-wrap gap-2 mb-5">
-                    {project.tags.map((tag) => (
-                      <Badge
-                        key={tag}
-                        variant="outline"
-                        className="text-[9px] uppercase tracking-wider border-border text-foreground/40 bg-primary/5 px-2 py-0.5"
-                      >
-                        {tag}
+                    <div className="absolute inset-0 bg-grid opacity-20 pointer-events-none" />
+                    <span className="text-6xl font-mono font-black text-foreground/10 group-hover:text-primary/20 transition-colors duration-700 select-none">
+                      {project.code}
+                    </span>
+                    {/* Category pill */}
+                    <div className="absolute top-4 left-4">
+                      <Badge className="bg-primary/20 text-primary border border-primary/30 uppercase tracking-widest text-[8px] px-3 py-1">
+                        {project.category}
                       </Badge>
-                    ))}
-                  </div>
-                  <h2 className="text-2xl font-sans font-black mb-4 uppercase tracking-tighter group-hover:text-primary transition-colors duration-500">
-                    {project.title}
-                  </h2>
-                  <p className="text-base text-foreground/50 font-light leading-relaxed mb-8 flex-1 tracking-tight">
-                    {project.description}
-                  </p>
-                  <div className="pt-5 border-t border-border/50">
-                    <Link
-                      to={project.link}
-                      className="inline-flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.3em] text-primary group-hover:gap-5 transition-all duration-500"
+                    </div>
+                    {/* Metric pill */}
+                    <div className="absolute bottom-4 left-4">
+                      <span className="text-[9px] font-mono font-bold text-foreground/70 bg-background/80 px-2.5 py-1 rounded-md border border-border">
+                        {project.metric}
+                      </span>
+                    </div>
+                    {/* GitHub link button */}
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="absolute top-4 right-4 w-10 h-10 rounded-xl bg-background/80 border border-border flex items-center justify-center text-foreground/50 hover:text-primary hover:border-primary/40 transition-all duration-300 backdrop-blur-sm shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                      aria-label={`View source repository for ${project.title} on GitHub (opens in a new tab)`}
                     >
-                      Case Study <ArrowRight size={13} />
-                    </Link>
+                      <ExternalLink size={14} />
+                    </a>
+                  </div>
+
+                  {/* Card body */}
+                  <div className="p-8 flex flex-col flex-1 justify-between">
+                    <div>
+                      <div className="flex items-center justify-between gap-2 mb-3">
+                        <span className={`text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded ${
+                          project.classification === "student_project"
+                            ? "bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30"
+                            : project.classification === "client_work"
+                            ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30"
+                            : project.classification === "personal_project"
+                            ? "bg-blue-500/15 text-blue-600 dark:text-blue-400 border border-blue-500/30"
+                            : "bg-primary/15 text-primary border border-primary/30"
+                        }`}>
+                          {project.classificationLabel}
+                        </span>
+                      </div>
+                      <div className="flex flex-wrap gap-1.5 mb-4">
+                        {project.tags.map((tag) => (
+                          <Badge
+                            key={tag}
+                            variant="outline"
+                            className="text-[9px] uppercase tracking-wider border-border text-foreground/40 bg-primary/5 px-2.5 py-0.5"
+                          >
+                            {tag}
+                          </Badge>
+                        ))}
+                      </div>
+                      <h2 className="text-2xl font-sans font-black mb-3 uppercase tracking-tight group-hover:text-primary transition-colors duration-300">
+                        {project.title}
+                      </h2>
+                      <p className="text-base text-foreground/50 font-light leading-relaxed mb-6 tracking-tight">
+                        {project.description}
+                      </p>
+                    </div>
+                    <div className="pt-5 border-t border-border/50">
+                      <Link
+                        to={project.link}
+                        className="inline-flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.3em] text-primary group-hover:gap-5 transition-all duration-300"
+                      >
+                        Deep Dive Case Study <ArrowRight size={13} />
+                      </Link>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </motion.div>
-          ))}
+              </motion.div>
+            ))}
+          </AnimatePresence>
         </div>
       </section>
 
@@ -189,23 +269,23 @@ export default function Work() {
           className="glass-card p-12 md:p-20 flex flex-col md:flex-row items-center justify-between gap-12 rounded-[3rem] border-primary/20"
         >
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.4em] text-foreground/30 mb-4">Next Masterwork</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.4em] text-foreground/30 mb-4">Next Production System</p>
             <h2 className="text-3xl md:text-5xl font-sans font-black uppercase tracking-tighter">
-              Could be <span className="text-primary">yours.</span>
+              Ready to ship <span className="text-primary">yours?</span>
             </h2>
           </div>
-          <div className="flex gap-4">
-            <Link to="/initiate">
+          <div className="flex flex-wrap gap-4">
+            <Link to="/contact">
               <Button className="h-14 px-8 bg-primary text-background rounded-2xl font-bold uppercase tracking-widest text-[11px] btn-sweep shadow-xl shadow-primary/20">
-                Start a Project <ArrowRight size={16} className="ml-2" />
+                Initiate Project Brief <ArrowRight size={16} className="ml-2" />
               </Button>
             </Link>
-            <Link to="/services">
+            <Link to="/pricing">
               <Button
                 variant="outline"
                 className="h-14 px-8 border-border text-foreground rounded-2xl font-bold uppercase tracking-widest text-[11px] hover:bg-primary/5 transition-all"
               >
-                Our Services
+                Engagement Packages
               </Button>
             </Link>
           </div>

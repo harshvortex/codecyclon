@@ -35,7 +35,7 @@ Codecyclon is a premier software development agency specializing in high-perform
 3. Set up environment variables:
    Create a `.env.local` file and add your API keys:
    ```env
-   VITE_GEMINI_API_KEY=your_gemini_api_key
+   GEMINI_API_KEY=your_gemini_api_key
    ```
 4. Run the development server:
    ```bash

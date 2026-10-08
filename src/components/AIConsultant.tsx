@@ -1,5 +1,5 @@
 // src/components/AIConsultant.tsx
-// AIConsultant chat component that interfaces with the secure Express proxy `/api/chat` backend route instead of direct client-side Google Generative AI imports.
+// AIConsultant chat component that interfaces with the server-side `/api/gemini` route instead of direct client-side Google Generative AI imports.
 
 import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
@@ -19,7 +19,7 @@ export default function AIConsultant() {
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "bot",
-      content: "Hello, I'm Arch. I help technical founders and enterprise leaders map their architecture at Codecyclon. What are you looking to engineer today?",
+      content: "Hi, I'm Arch, an AI assistant — not a human team member. I help technical founders and enterprise leaders map their architecture at Codecyclon. What are you looking to engineer today?",
     },
   ]);
   const [input, setInput] = useState("");
@@ -45,12 +45,21 @@ export default function AIConsultant() {
     setIsLoading(true);
 
     try {
-      const response = await fetch("/api/chat", {
+      const prompt = `You are Arch, the Virtual Strategic Project Architect for Codecyclon, a premier software development agency based in India led by Harshwardhan (Founder).
+Help clients refine their software plans by answering questions about our 4 core pricing tiers:
+- Audit / Small Fix: ₹15,000 – ₹35,000 ($199 – $450) [Low-risk first engagement]
+- MVP Build: ₹60,000 – ₹1,50,000 ($750 – $1,800) [Real entry tier]
+- Full System: ₹1,50,000 – ₹3,50,000 ($1,800 – $4,200) [Comprehensive architecture]
+- Retainer: ₹25,000 – ₹50,000/mo ($320 – $650/mo) [Realistic dedicated scope, no fake 24/7]
+
+Client inquiry: "${userMessage}"`;
+
+      const response = await fetch("/api/gemini", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ messages: newMessages }),
+        body: JSON.stringify({ prompt }),
       });
 
       if (!response.ok) {
@@ -58,7 +67,7 @@ export default function AIConsultant() {
       }
 
       const data = await response.json();
-      const botMessage = data.text || "Operational disruption detected. Please re-synchronize your query.";
+      const botMessage = data.text || data.response || "Operational disruption detected. Please re-synchronize your query.";
       setMessages((prev) => [...prev, { role: "bot", content: botMessage }]);
     } catch (error) {
       console.error("AI Error:", error);
@@ -137,13 +146,15 @@ export default function AIConsultant() {
               placeholder="Query the architect..."
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              className="bg-foreground/5 border-border text-foreground placeholder:text-foreground/20 focus-visible:ring-primary rounded-xl h-14 text-sm"
+              aria-label="Ask Arch Intelligence a question"
+              className="bg-foreground/5 border-border text-foreground placeholder:text-foreground/20 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-xl h-14 text-sm"
               disabled={isLoading}
             />
             <Button 
               type="submit" 
               size="icon" 
-              className="bg-primary text-white hover:opacity-90 shrink-0 h-14 w-14 rounded-xl shadow-lg shadow-primary/20 cursor-none"
+              aria-label="Send architectural query"
+              className="bg-primary text-white hover:opacity-90 shrink-0 h-14 w-14 rounded-xl shadow-lg shadow-primary/20 cursor-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               disabled={isLoading || !input.trim()}
             >
               <Send size={20} />
