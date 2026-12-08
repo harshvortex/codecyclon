@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Rocket, Cpu, ShieldCheck, Zap, Check, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 
 interface TechCategory {
   category: string;
@@ -17,7 +17,7 @@ interface SLAItem {
 
 interface ServiceItem {
   id: string;
-  icon: React.ReactNode;
+  icon: ReactNode;
   title: string;
   tagline: string;
   color: string;
@@ -40,8 +40,8 @@ const SERVICES_DATA: ServiceItem[] = [
       { category: "Database / Queue", items: ["PostgreSQL", "Redis Cache", "MongoDB", "RabbitMQ"] },
     ],
     slas: [
-      { name: "Target API Latency", val: "Sub-50ms Edge p95" },
-      { name: "Production Uptime SLA", val: "99.9% Operational Guarantee" },
+      { name: "API Performance", val: "Edge Caching & CDN" },
+      { name: "Availability Design", val: "High-Availability Architecture" },
       { name: "Security Architecture", val: "Zero-Trust Encryption" },
     ]
   },
@@ -51,7 +51,7 @@ const SERVICES_DATA: ServiceItem[] = [
     title: "Strategic Tech Consultancy",
     tagline: "Solve complex architectural bottlenecks and structure technical paths.",
     color: "from-violet-500/15 to-purple-600/15",
-    description: "Our senior architects perform deep-dive reviews of your legacy codebases, infrastructure setups, and database designs to locate operational friction and establish concrete roadmaps.",
+    description: "The founder performs a deep-dive review of your legacy codebases, infrastructure setups, and database designs to locate operational friction and establish a concrete roadmap.",
     technologies: [
       { category: "Audit Targets", items: ["Codebase Quality", "Query Profiling", "Security Auditing"] },
       { category: "Deliverables", items: ["12-24 Month Roadmap", "Entity Diagrams", "Dependency Trees"] },
@@ -60,7 +60,7 @@ const SERVICES_DATA: ServiceItem[] = [
     slas: [
       { name: "Audit Depth Coverage", val: "Full Stack Profile" },
       { name: "Alignment Turnaround", val: "7-10 Business Days" },
-      { name: "Roadmap Actionability", val: "100% Executable Specs" },
+      { name: "Roadmap Actionability", val: "Executable Specs" },
     ]
   },
   {
@@ -77,15 +77,15 @@ const SERVICES_DATA: ServiceItem[] = [
     ],
     slas: [
       { name: "Downtime Safety Margin", val: "Zero Downtime Deployments" },
-      { name: "System Speedup Ratio", val: "2x - 5x Page Load Acceleration" },
-      { name: "Dependency Cleanup", val: "100% Deprecation Resolution" },
+      { name: "Page Load Improvement", val: "Asset & Bundle Optimization" },
+      { name: "Dependency Cleanup", val: "Deprecation Resolution" },
     ]
   },
   {
     id: "maintenance-operations",
     icon: <ShieldCheck className="w-6 h-6" />,
     title: "Ops & Dedicated Maintenance",
-    tagline: "Run and secure your existing or new software systems with proactive SLA support.",
+    tagline: "Run and secure your existing or new software systems with proactive maintenance support.",
     color: "from-rose-500/15 to-pink-600/15",
     description: "Proactive hosting management, automated daily backup protocols, continuous security patch integrations, and dedicated query and application performance monitoring.",
     technologies: [
@@ -94,9 +94,9 @@ const SERVICES_DATA: ServiceItem[] = [
       { category: "Database Health", items: ["Index Pruning", "Cache Re-indexing", "Log Pruning Sprints"] },
     ],
     slas: [
-      { name: "SLA Response Window", val: "< 15-Minute Critical Triage" },
-      { name: "Database Backup Policy", val: "Hourly Redundant Sinks" },
-      { name: "Active Retainer Scope", val: "24/7/365 Standby Squad" },
+      { name: "Response Window", val: "Business-Hours Triage" },
+      { name: "Database Backup Policy", val: "Scheduled Backups" },
+      { name: "Active Retainer Scope", val: "Direct Founder Access" },
     ]
   }
 ];
@@ -106,7 +106,7 @@ const PROCESS = [
   { step: "02", title: "Architecture", desc: "System design, refactoring mappings, or UI/UX schematics." },
   { step: "03", title: "Engineering", desc: "Writing modular code, upgrading legacy libraries, & custom building." },
   { step: "04", title: "Modernize & Launch", desc: "Safe cloud migrations, deep QA testing, & seamless transition." },
-  { step: "05", title: "Run & Maintain", desc: "Continuous SLA support, health telemetry, & iterative enhancements." },
+  { step: "05", title: "Run & Maintain", desc: "Continuous maintenance support, health checks, & iterative enhancements." },
 ];
 
 export default function Services() {
@@ -151,7 +151,7 @@ export default function Services() {
             Service <span className="text-primary">Configurator.</span>
           </h2>
           <p className="text-lg text-foreground/50 max-w-xl mx-auto font-light">
-            Select a service stream to inspect our engineering stack matrices and performance target SLAs.
+            Select a service stream to inspect our engineering stack matrices and delivery standards.
           </p>
         </div>
 
@@ -225,7 +225,7 @@ export default function Services() {
                           </h3>
                         </div>
                         <Badge className="bg-primary/10 text-primary border-primary/20 uppercase text-[9px] tracking-widest h-7 shrink-0">
-                          SLA Checked
+                          Spec Checked
                         </Badge>
                       </div>
 
@@ -255,7 +255,7 @@ export default function Services() {
                     {/* SLAs Performance Row */}
                     <div>
                       <div className="border-t border-border/80 pt-6 mt-auto">
-                        <h5 className="text-[10px] uppercase font-mono font-bold text-foreground/30 tracking-widest mb-4">Engineering Target SLAs</h5>
+                        <h5 className="text-[10px] uppercase font-mono font-bold text-foreground/30 tracking-widest mb-4">Engineering Standards</h5>
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                           {currentService.slas.map((sla, i) => (
                             <div key={i} className="flex items-center gap-3 bg-foreground/[0.02] border border-border/60 p-4 rounded-xl">

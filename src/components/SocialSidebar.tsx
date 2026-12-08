@@ -4,12 +4,11 @@ import { Linkedin, Instagram, Twitter, Github, Mail, MessageCircle } from 'lucid
 
 const SocialSidebar = () => {
   const socials = [
-    { icon: <Linkedin size={18} />, href: "https://linkedin.com/in/harshwardhan-259674313", label: "LinkedIn", ariaLabel: "Visit Codecyclon on LinkedIn (opens in a new tab)", isExternal: true },
+    { icon: <Linkedin size={18} />, href: "https://www.linkedin.com/in/harshwardhan-kashyap-6750552b2/", label: "LinkedIn", ariaLabel: "Visit Codecyclon on LinkedIn (opens in a new tab)", isExternal: true },
     { icon: <Instagram size={18} />, href: "https://instagram.com/harshvortex1", label: "Instagram", ariaLabel: "Visit Codecyclon on Instagram (opens in a new tab)", isExternal: true },
-    { icon: <Twitter size={18} />, href: "https://x.com/harsh_vortex", label: "Twitter", ariaLabel: "Visit Codecyclon on Twitter / X (opens in a new tab)", isExternal: true },
+    { icon: <Twitter size={18} />, href: "https://x.com/VortexHars38428", label: "Twitter", ariaLabel: "Visit Codecyclon on Twitter / X (opens in a new tab)", isExternal: true },
     { icon: <Github size={18} />, href: "https://github.com/harshvortex", label: "GitHub", ariaLabel: "Visit Codecyclon on GitHub (opens in a new tab)", isExternal: true },
-    { icon: <MessageCircle size={18} className="text-[#25D366]" />, href: "https://wa.me/919520535135?text=Hello%20Codecyclon%2C%20I%20would%20like%20to%20discuss%20a%20project.", label: "WhatsApp", ariaLabel: "Chat with Codecyclon on WhatsApp (+91 9520535135)", isExternal: true },
-    { icon: <Mail size={18} />, href: "mailto:vinodkumar548930@gmail.com", label: "vinodkumar548930@gmail.com", ariaLabel: "Send an email to Codecyclon at vinodkumar548930@gmail.com", isExternal: false },
+    { icon: <Mail size={18} />, href: "mailto:harshvortex001@gmail.com", label: "harshvortex001@gmail.com", ariaLabel: "Send an email to Codecyclon at harshvortex001@gmail.com", isExternal: false },
   ];
 
   return (

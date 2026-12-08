@@ -15,35 +15,35 @@ export const EDU_SCHEDULER_CASE_STUDY: CaseStudyData = {
   // 1. Overview
   overview: {
     summary:
-      "EduScheduler is an AI-powered constraint-satisfaction scheduling engine built to solve high-concurrency educational timetabling for multi-department universities. Instead of weeks of error-prone manual spreadsheets, the engine generates mathematical, zero-conflict schedules across faculties, specialized lab rooms, and student elective groups in under 10 seconds.",
+      "EduScheduler is an AI-powered constraint-satisfaction scheduling engine built to solve high-concurrency educational timetabling for multi-department universities. Instead of weeks of error-prone manual spreadsheets, the engine generates constraint-checked schedules across faculties, specialized lab rooms, and student elective groups in seconds.",
     context:
       "Engineered as a competitive submission for the Smart India Hackathon 2025 institutional qualifiers, EduScheduler was designed to demonstrate that complex NP-hard combinatorial scheduling can be solved reliably at the edge using hybrid constraint-satisfaction algorithms without requiring expensive proprietary cloud solver licenses.",
     highlights: [
       "Ranked #4 in the Smart India Hackathon (SIH 2025) institutional internal qualifiers",
-      "Reduces manual scheduling turnaround from 5-7 working days to 8.4 seconds",
-      "Guarantees 100% hard-constraint adherence across faculty, room, and elective parameters",
+      "Cuts manual scheduling turnaround from days of spreadsheet work to seconds",
+      "Enforces hard constraints across faculty, room, and elective parameters",
       "Includes an interactive drag-and-drop simulation canvas with instant conflict detection"
     ],
     stats: [
       {
-        value: "#4 Rank",
+        value: "#4",
         label: "Hackathon Placement",
-        description: "SIH 2025 Institutional Internal Qualifiers out of 80+ engineering teams"
+        description: "SIH 2025 institutional internal qualifiers"
       },
       {
-        value: "8.4s",
-        label: "Generation Speed",
-        description: "From 5 days of manual spreadsheets to automated sub-10s constraint solving"
+        value: "Seconds",
+        label: "Solver Runtime",
+        description: "Automated constraint solving replaces days of manual spreadsheet work"
       },
       {
-        value: "0",
-        label: "Hard Conflicts",
-        description: "Zero faculty double-bookings or classroom collisions over 4,200 timetable slots"
+        value: "CSP",
+        label: "Constraint Engine",
+        description: "Backtracking solver with forward checking enforces hard constraints"
       },
       {
-        value: "34%",
-        label: "Teacher Idle Reduction",
-        description: "Optimized gaps between lectures to prevent faculty burnout"
+        value: "Genetic",
+        label: "Soft-Constraint Tuning",
+        description: "Annealing loop optimizes soft preferences like teacher gaps and room proximity"
       }
     ]
   },
@@ -51,7 +51,7 @@ export const EDU_SCHEDULER_CASE_STUDY: CaseStudyData = {
   // 2. Problem
   problem: {
     coreIssue:
-      "University department heads routinely spent up to a week each semester manually wrestling with multi-layered spreadsheet matrices to schedule 60+ professors, 4 academic departments, 18 classrooms, and specialized computer labs. The resulting timetables were brittle, prone to double-bookings, and collapsed whenever a professor needed a schedule adjustment.",
+      "University department heads routinely spent up to a week each semester manually wrestling with multi-layered spreadsheet matrices to schedule dozens of professors across departments, classrooms, and specialized computer labs. The resulting timetables were brittle, prone to double-bookings, and collapsed whenever a professor needed a schedule adjustment.",
     painPoints: [
       {
         title: "Combinatorial Explosion (NP-Hard Complexity)",
@@ -100,14 +100,14 @@ export const EDU_SCHEDULER_CASE_STUDY: CaseStudyData = {
         title: "Heuristic Backtracking & Forward Checking",
         detail:
           "Implemented Minimum Remaining Values (MRV) and Degree Heuristics to order variable selection, paired with Forward Checking to prune dead-end branches before computational time is wasted.",
-        output: "Pruned 98.6% of invalid timetable permutations within the first 300 milliseconds."
+        output: "Invalid timetable branches pruned early, before compute time is wasted."
       },
       {
         phase: "Phase 03",
         title: "Soft-Constraint Genetic Annealing",
         detail:
           "Passed valid zero-collision candidate timetables through a genetic mutation loop. Evaluated a fitness function penalizing isolated teacher gaps and excessive floor transitions.",
-        output: "Increased average faculty schedule compactness score from 62% to 94%."
+        output: "More compact faculty schedules, with isolated gaps penalized by the fitness function."
       },
       {
         phase: "Phase 04",
@@ -204,31 +204,28 @@ export const EDU_SCHEDULER_CASE_STUDY: CaseStudyData = {
   // 6. Results / Gallery
   results: {
     summary:
-      "EduScheduler demonstrated that automated heuristic algorithms can replace days of administrative burden with mathematical precision. During the Smart India Hackathon 2025 institutional qualifiers, the system successfully scheduled full university rosters under rigorous test cases without a single constraint failure.",
+      "EduScheduler demonstrated that automated heuristic algorithms can replace days of administrative burden with mathematical precision. During the Smart India Hackathon 2025 institutional qualifiers, the system scheduled full university rosters under rigorous test cases with hard constraints enforced throughout.",
     kpis: [
       {
         value: "#4",
         label: "SIH Qualifier Rank",
-        description: "Achieved #4 internal institutional rank out of 80+ engineering teams.",
-        change: "Top 5%"
+        description: "Achieved #4 internal institutional rank at SIH 2025.",
+        change: "Top 5"
       },
       {
-        value: "8.4s",
+        value: "Seconds",
         label: "Solver Runtime",
-        description: "Average complete timetable synthesis time across 4 academic tiers.",
-        change: "-99.7%"
+        description: "Complete timetable synthesis in seconds, not days of manual work."
       },
       {
-        value: "100%",
-        label: "Zero Hard Collisions",
-        description: "Full compliance with room capacities, teacher bounds, and lab quotas.",
-        change: "100% Accuracy"
+        value: "CSP",
+        label: "Hard Constraints",
+        description: "Solver enforces room capacities, teacher bounds, and lab quotas."
       },
       {
-        value: "34%",
-        label: "Schedule Compactness",
-        description: "Reduction in fragmented downtime gaps across professor timetables.",
-        change: "+34% Efficiency"
+        value: "Genetic",
+        label: "Gap Optimization",
+        description: "Annealing loop reduces fragmented downtime gaps in professor timetables."
       }
     ],
     qualitativeOutcomes: [
@@ -288,20 +285,231 @@ export const EDU_SCHEDULER_CASE_STUDY: CaseStudyData = {
     {
       id: "performance-benchmark",
       title: "Benchmark: Manual vs. CSP vs. EduScheduler",
-      caption: "Comparative runtime and conflict frequency metrics across 60 faculty members and 1,800 weekly lecture hours.",
+      caption: "Illustrative comparison of manual drafting vs. naive backtracking vs. the CSP + genetic solver on the hackathon test dataset.",
       tag: "Benchmark Data",
       type: "metric_chart",
       highlights: [
-        "Manual: 40-56 Hours | 14.2 Average Initial Collisions",
-        "Naive Backtrack: 4.8 Minutes | 0 Collisions",
-        "EduScheduler (CSP + Genetic): 8.4 Seconds | 0 Collisions | 94% Compactness"
+        "Manual drafting: hours of spreadsheet work, collisions found by hand",
+        "Naive backtracking: minutes, hard constraints only — no soft-preference tuning",
+        "EduScheduler (CSP + genetic): seconds, hard constraints enforced, soft preferences optimized"
       ]
+    }
+  ]
+};
+
+export const ROOM_PARTNER_CASE_STUDY: CaseStudyData = {
+  id: "roompartner",
+  title: "RoomPartner",
+  subtitle: "Broker-Free Roommate Matching & Household Item Rentals",
+  classification: "personal_project",
+  classificationDetails: "Founder Product — Live in Production · B.Tech Major Project, Invertis University",
+  category: "Marketplace & Matching Platform",
+  timeline: "2025 – Present",
+  role: "Founder & Full-Stack Developer",
+  clientOrContext: "Codecyclon Founder Product",
+  liveUrl: "https://roompartner-one.vercel.app",
+  githubUrl: "https://github.com/harshvortex/roompartner",
+
+  // 1. Overview
+  overview: {
+    summary:
+      "RoomPartner matches people with compatible roommates — and rooms — without a broker or middleman, and lets users rent daily-needed and household items alongside. Compatibility is scored across budget, food, smoking, sleep, cleanliness, guests, and work-from-home hours.",
+    context:
+      "Built as the founder's B.Tech major project and shipped as a live product. Real email sign-in (magic link and password), protected dashboard, listings, and chats — backed by a Supabase Postgres database with Row Level Security and Realtime.",
+    highlights: [
+      "Live in production at roompartner-one.vercel.app",
+      "Broker-free: seekers and listers connect directly, no broker fees",
+      "Compatibility matching across budget, food, smoking, sleep, cleanliness, guests, and work-from-home hours",
+      "Real auth with protected routes — dashboard, listings, and chats require sign-in"
+    ],
+    stats: [
+      {
+        value: "Broker-Free",
+        label: "No Middleman",
+        description: "Seekers and listers connect directly — no broker fees"
+      },
+      {
+        value: "Supabase",
+        label: "Live Database",
+        description: "Postgres with Row Level Security and Realtime chat"
+      },
+      {
+        value: "Email Auth",
+        label: "Real Sign-In",
+        description: "Magic-link and password sign-in with protected routes"
+      },
+      {
+        value: "Next.js",
+        label: "Full Stack",
+        description: "Next.js App Router with shadcn/ui and Tailwind"
+      }
+    ]
+  },
+
+  // 2. Problem
+  problem: {
+    coreIssue:
+      "Finding a compatible roommate in Indian cities usually means paying a broker who adds cost without adding trust — and even after paying, there is no structured way to check compatibility on the things that actually cause friction: food, sleep schedules, smoking, cleanliness, guests, and work-from-home hours.",
+    painPoints: [
+      {
+        title: "Broker Fees With No Value",
+        detail: "Brokers charge a month's rent or more for an introduction, then disappear. The match itself is left to chance."
+      },
+      {
+        title: "Compatibility Is Guesswork",
+        detail: "Listings show rent and location, not whether two people can actually live together day to day."
+      },
+      {
+        title: "No Trust Layer",
+        detail: "Anonymous listings, no verified sign-in, and no safe way to chat before meeting in person."
+      }
+    ],
+    constraints: [
+      "No broker or middleman anywhere in the matching or room flow.",
+      "Sign-in required before listing, messaging, or viewing contact details.",
+      "Light design only — the interface must stay readable on phones in daylight."
+    ]
+  },
+
+  // 3. Approach
+  approach: {
+    strategy:
+      "Build a real product, not a demo: a Next.js app on Supabase with real authentication, row-level security on every table, and Realtime chat — then ship it to Vercel and iterate on the live URL.",
+    stages: [
+      {
+        phase: "Phase 01",
+        title: "Matching Model",
+        detail: "Defined compatibility across budget, food, smoking, sleep, cleanliness, guests, and work-from-home hours, and built listing and profile flows around it.",
+        output: "Compatibility-first listing and profile schema."
+      },
+      {
+        phase: "Phase 02",
+        title: "Real Auth & Data",
+        detail: "Wired Supabase Auth (magic link and email/password), Postgres tables with RLS policies, and Realtime for chat — replacing the early demo-mode data layer.",
+        output: "Live data and auth; demo mode retired."
+      },
+      {
+        phase: "Phase 03",
+        title: "Item Rentals",
+        detail: "Added rentals for daily-needed and household items next to room listings, so the platform covers more of what a new home needs.",
+        output: "Rooms and item rentals in one product."
+      },
+      {
+        phase: "Phase 04",
+        title: "UI Rebuild",
+        detail: "Rebuilt the interface on shadcn/ui after the first version looked generated — keeping the indigo identity and the pinned light design.",
+        output: "Production UI on the live site."
+      }
+    ],
+    architecturalHighlights: [
+      "Supabase Postgres with Row Level Security on all tables.",
+      "Server-side sessions; protected routes redirect to sign-in when signed out.",
+      "Realtime chat between matched users."
+    ]
+  },
+
+  // 4. Key Features
+  keyFeatures: [
+    {
+      title: "Compatibility Matching",
+      description: "Profiles and listings scored across budget, food, smoking, sleep, cleanliness, guests, and work-from-home hours.",
+      tag: "Matching"
+    },
+    {
+      title: "Broker-Free Listings",
+      description: "Rooms listed directly by owners and seekers — no middleman, no broker fee.",
+      tag: "Marketplace"
+    },
+    {
+      title: "Item Rentals",
+      description: "Daily-needed and household items available to rent alongside rooms.",
+      tag: "Rentals"
+    },
+    {
+      title: "Real-Time Chat",
+      description: "Matched users chat in-app over Supabase Realtime before meeting.",
+      tag: "Messaging"
+    },
+    {
+      title: "Verified Sign-In",
+      description: "Magic-link and password auth; dashboard, listings, and chats are protected routes.",
+      tag: "Auth"
+    },
+    {
+      title: "Owner Dashboard",
+      description: "Manage your listings, spaces, and conversations from one dashboard.",
+      tag: "Product"
+    }
+  ],
+
+  // 5. Tech Stack
+  techStack: [
+    {
+      category: "Frontend",
+      technologies: [
+        { name: "Next.js", role: "App Router, server components, and route protection" },
+        { name: "React + TypeScript", role: "Type-safe UI" },
+        { name: "Tailwind CSS + shadcn/ui", role: "Design system and components" }
+      ]
+    },
+    {
+      category: "Backend & Data",
+      technologies: [
+        { name: "Supabase", role: "Postgres, Auth, and Realtime" },
+        { name: "PostgreSQL + RLS", role: "Row-level security on every table" },
+        { name: "Razorpay", role: "Payments (demo keys — live keys pending)" }
+      ]
+    },
+    {
+      category: "Deployment",
+      technologies: [
+        { name: "Vercel", role: "Production hosting" },
+        { name: "GitHub", role: "Source control and version history" }
+      ]
+    }
+  ],
+
+  // 6. Results / Gallery
+  results: {
+    summary:
+      "RoomPartner is live and usable today: real sign-in, real listings, real chat. It is the founder's flagship product and the proof that Codecyclon ships production software, not mockups.",
+    kpis: [
+      {
+        value: "Live",
+        label: "In Production",
+        description: "Running at roompartner-one.vercel.app."
+      },
+      {
+        value: "Real Auth",
+        label: "Protected Routes",
+        description: "Dashboard, listings, and chats require sign-in."
+      },
+      {
+        value: "RLS",
+        label: "Data Security",
+        description: "Row-level security enforced in the database, not just the UI."
+      }
+    ],
+    qualitativeOutcomes: [
+      "Proved the broker-free model end to end, from listing to chat.",
+      "Gave the founder a live product to demo, not a slide deck.",
+      "Established the studio's full-stack pattern: Next.js + Supabase + Vercel."
+    ]
+  },
+  gallery: [
+    {
+      id: "roompartner-overview",
+      title: "RoomPartner — Live Product",
+      caption: "Broker-free roommate matching with compatibility scoring and item rentals.",
+      tag: "Live Product",
+      type: "interface"
     }
   ]
 };
 
 export const ALL_CASE_STUDIES: Record<string, CaseStudyData> = {
   "eduscheduler": EDU_SCHEDULER_CASE_STUDY,
+  "roompartner": ROOM_PARTNER_CASE_STUDY,
   
   "posa": {
     id: "posa",
@@ -313,21 +521,20 @@ export const ALL_CASE_STUDIES: Record<string, CaseStudyData> = {
     timeline: "4 Months Engagement",
     role: "Full-Stack Architecture & Security Hardening",
     clientOrContext: "Point of Sale Agency Network",
-    liveUrl: "https://codecyclon.vercel.app",
     githubUrl: "https://github.com/harshvortex",
     overview: {
       summary: "POSA Ledger is an enterprise transaction processing engine built to sync distributed sales streams, audit billing discrepancies, and eliminate financial reconciliation latency across high-volume agency operations.",
       context: "Commissioned to replace fragmented third-party invoicing plugins that suffered from billing drift and delayed settlement visibility.",
       highlights: [
-        "Sub-4ms ledger entry processing with double-entry cryptographic verification",
-        "Zero billing drift across 12,000 daily transaction batches",
-        "Automated reconciliation pipeline slashing monthly close times from 3 days to 40 minutes"
+        "Double-entry ledger processing with cryptographic verification",
+        "Double-entry checks catch billing drift before settlement",
+        "Automated reconciliation pipeline that shortens the monthly close"
       ],
       stats: [
-        { value: "12,000", label: "Daily Transactions", description: "Processed continuously without server bottleneck" },
-        { value: "<4ms", label: "Ledger Latency", description: "Ultra-low write and verify latency" },
-        { value: "99.99%", label: "Uptime SLA", description: "High availability PostgreSQL cluster" },
-        { value: "0", label: "Reconciliation Drift", description: "Cryptographically verified double-entry ledgers" }
+        { value: "Double-Entry", label: "Ledger Integrity", description: "Every entry balanced by debit and credit" },
+        { value: "ACID", label: "Transaction Integrity", description: "PostgreSQL transactions keep the ledger consistent" },
+        { value: "Row-Level", label: "Access Control", description: "Row-level security isolates each agency's data" },
+        { value: "Immutable", label: "Append-Only Journal", description: "Journal entries are immutable once written" }
       ]
     },
     problem: {
@@ -336,7 +543,7 @@ export const ALL_CASE_STUDIES: Record<string, CaseStudyData> = {
         { title: "Delayed Synchronization", detail: "Batch uploads were taking hours, leaving managers without real-time cash flow visibility." },
         { title: "Manual Dispute Resolution", detail: "Billing drift required tedious forensic receipt tracing." }
       ],
-      constraints: ["Strict financial audit compliance", "Sub-10ms response time during peak sales hours"]
+      constraints: ["Strict financial audit compliance", "Audit-ready records for every settlement"]
     },
     approach: {
       strategy: "Engineered an event-driven architecture using PostgreSQL transactional row locking and real-time WebSocket ledger streams.",
@@ -356,10 +563,10 @@ export const ALL_CASE_STUDIES: Record<string, CaseStudyData> = {
     results: {
       summary: "POSA Ledger transformed daily financial reconciliation, providing real-time visibility into high-volume agency settlements.",
       kpis: [
-        { value: "99.9%", label: "Data Accuracy", description: "Double-entry integrity check passes on all transactions." },
-        { value: "-75%", label: "Audit Overhead", description: "Month-end close completed in hours instead of days." }
+        { value: "Real-Time", label: "Settlement Visibility", description: "Managers see settlements as they happen." },
+        { value: "Shorter", label: "Close Cycle", description: "Reconciliation that used to take days now runs as a pipeline." }
       ],
-      qualitativeOutcomes: ["Empowered executives with real-time financial transparency.", "Passed external financial security review with zero critical findings."]
+      qualitativeOutcomes: ["Empowered executives with real-time financial transparency.", "Designed for external financial security review."]
     },
     gallery: [
       {
@@ -387,18 +594,18 @@ export const ALL_CASE_STUDIES: Record<string, CaseStudyData> = {
       summary: "Project Mentor connects emerging engineering students with professional industry developers through skill-vector indexing, automated meeting scheduling, and guided code review workflows.",
       context: "Built to bridge the steep transition between theoretical collegiate coursework and production software engineering practices.",
       highlights: [
-        "Matched over 1,200 hours of active engineering mentorship",
-        "Stack-profile indexing algorithm with 98% pairing satisfaction score",
+        "Peer mentorship matching by stack profile",
+        "Guided code-review workflows and milestone tracking",
         "Integrated milestone progress tracker and GitHub activity telemetry"
       ],
       stats: [
-        { value: "1,200+", label: "Mentorship Hours", description: "Logged across verified developer pairing sessions" },
-        { value: "98%", label: "Match Precision", description: "Positive mentor-mentee synergy ratings" },
-        { value: "450+", label: "Projects Reviewed", description: "Codebases audited for architectural best practices" }
+        { value: "Stack Profiles", label: "Profile Indexing", description: "GitHub repositories parsed into skill profiles" },
+        { value: "Milestones", label: "Guided Progress", description: "Milestones and code-review notes tracked in-platform" },
+        { value: "Code Reviews", label: "Review Workflow", description: "Structured code-review feedback on student projects" }
       ]
     },
     problem: {
-      coreIssue: "Collegiate computer science students lacked structured access to senior software engineers, resulting in unguided project work that failed to meet industry standards.",
+      coreIssue: "Collegiate computer science students lacked structured access to experienced developers for feedback, resulting in unguided project work that fell short of industry standards.",
       painPoints: [
         { title: "Fragmented Scheduling", detail: "Arranging feedback calls across timezones led to high cancellation rates." },
         { title: "Skill Mismatch", detail: "Generalist pairing resulted in front-end specialists advising on distributed systems." }
@@ -421,10 +628,10 @@ export const ALL_CASE_STUDIES: Record<string, CaseStudyData> = {
       { category: "Web & API Stack", technologies: [{ name: "React / TypeScript", role: "Interface" }, { name: "Node.js & Express", role: "API layer" }, { name: "MongoDB", role: "Document persistence" }] }
     ],
     results: {
-      summary: "Helped hundreds of students prepare production-grade capstone projects and secure engineering internships.",
+      summary: "Helps students prepare production-grade capstone projects and secure engineering internships.",
       kpis: [
-        { value: "1,200+", label: "Total Sessions", description: "Active mentorship interactions successfully completed." },
-        { value: "98%", label: "Satisfaction", description: "Student satisfaction score upon project graduation." }
+        { value: "Open", label: "Community Platform", description: "Built as an open student community platform." },
+        { value: "Capstone-Ready", label: "Production-Grade Projects", description: "Students graduate with production-grade capstone projects." }
       ],
       qualitativeOutcomes: ["Cultivated a vibrant student-developer mentorship community.", "Validated autonomous profile generation using public GitHub metadata."]
     },
@@ -451,17 +658,17 @@ export const ALL_CASE_STUDIES: Record<string, CaseStudyData> = {
     clientOrContext: "Independent Research Initiative",
     githubUrl: "https://github.com/harshvortex/Helpmate",
     overview: {
-      summary: "Helpmate Core is an autonomous contextual assistant engine designed for enterprise support automation. Leveraging ChromaDB vector embeddings and recursive context chunking, it retrieves internal documentation in under 90ms with zero hallucination.",
+      summary: "Helpmate Core is an autonomous contextual assistant engine designed for enterprise support automation. Leveraging ChromaDB vector embeddings and recursive context chunking, it retrieves internal documentation with citations to the source text.",
       context: "Exploratory project evaluating how retrieval-augmented generation (RAG) can reliably resolve multi-turn institutional inquiries with deterministic citations.",
       highlights: [
-        "Sub-90ms vector retrieval and semantic embedding lookup",
+        "Vector retrieval with semantic embedding lookup",
         "Recursive chunking algorithm preserving structural code and document tables",
-        "Reduced simulated administrative ticket queues by over 60%"
+        "Designed to cut administrative ticket queues"
       ],
       stats: [
-        { value: "<90ms", label: "Query Latency", description: "Average semantic search vector retrieval time" },
-        { value: "94.8%", label: "RAG Accuracy", description: "Verified citation fidelity across internal documentation" },
-        { value: "-60%", label: "Queue Latency", description: "Reduction in simulated resolution wait times" }
+        { value: "ChromaDB", label: "Vector Store", description: "Semantic embeddings indexed in ChromaDB" },
+        { value: "Citations", label: "Source Grounding", description: "Every answer cites the source document it came from" },
+        { value: "Recursive", label: "Document Chunking", description: "Chunking preserves document structure and tables" }
       ]
     },
     problem: {
@@ -488,10 +695,10 @@ export const ALL_CASE_STUDIES: Record<string, CaseStudyData> = {
       { category: "AI & Vector Architecture", technologies: [{ name: "FastAPI", role: "Async API microservice" }, { name: "LangChain", role: "Orchestration pipeline" }, { name: "ChromaDB", role: "Vector embeddings store" }, { name: "TypeScript", role: "Front-end chat telemetry" }] }
     ],
     results: {
-      summary: "Proved that localized vector search with strict distance thresholds eliminates hallucinations in institutional support workflows.",
+      summary: "Showed that localized vector search with strict distance thresholds reduces hallucination risk in institutional support workflows.",
       kpis: [
-        { value: "<90ms", label: "Retrieval", description: "Average vector lookup latency." },
-        { value: "0%", label: "Hallucinated Citations", description: "Zero citations pointing to non-existent source texts." }
+        { value: "Semantic", label: "Vector Retrieval", description: "Semantic search over indexed documentation." },
+        { value: "Grounded", label: "Citation Checks", description: "Answers are filtered against retrieved source chunks." }
       ],
       qualitativeOutcomes: ["Demonstrated fast, accurate query handling without expensive model fine-tuning.", "Built modular pipeline ready for enterprise knowledge bases."]
     },
@@ -509,7 +716,7 @@ export const ALL_CASE_STUDIES: Record<string, CaseStudyData> = {
   "emotion-ai": {
     id: "emotion-ai",
     title: "Emotion AI",
-    subtitle: "Real-Time In-Browser Facial Landmark Extraction at 60 FPS",
+    subtitle: "Real-Time In-Browser Facial Landmark Extraction",
     classification: "student_project",
     classificationDetails: "Student Research Initiative — Edge Computer Vision & WebAssembly",
     category: "Computer Vision & Edge Inferencing",
@@ -521,13 +728,13 @@ export const ALL_CASE_STUDIES: Record<string, CaseStudyData> = {
       summary: "Emotion AI is an edge computer vision application that performs real-time facial landmark mapping and emotional valence estimation directly in the client browser with zero cloud latency and complete data privacy.",
       context: "Built to demonstrate that sensitive biometric analysis can be executed entirely client-side without sending video streams across the public internet.",
       highlights: [
-        "Sustained 60 FPS real-time facial tracking directly in standard web browsers",
-        "Zero server data transmission ensuring 100% privacy compliance",
+        "Real-time facial tracking directly in standard web browsers",
+        "No video leaves the device — all processing is client-side",
         "Lightweight TensorFlow Lite WebAssembly model footprint under 4.2MB"
       ],
       stats: [
-        { value: "60 FPS", label: "Edge Performance", description: "Smooth real-time facial landmark tracking in browser" },
-        { value: "0ms", label: "Cloud Overhead", description: "100% client-side WebAssembly inferencing" },
+        { value: "WebAssembly", label: "On-Device Inference", description: "TensorFlow Lite model runs in the browser via WebAssembly" },
+        { value: "Zero Uploads", label: "Client-Side Only", description: "No video bytes ever leave the local machine" },
         { value: "4.2MB", label: "Model Payload", description: "Ultra-compact quantized neural network weights" }
       ]
     },
@@ -537,27 +744,27 @@ export const ALL_CASE_STUDIES: Record<string, CaseStudyData> = {
         { title: "Latency Jitter", detail: "Network latency prevents responsive interactive user experience." },
         { title: "Privacy Concerns", detail: "Users are uncomfortable transmitting raw webcam streams to remote cloud servers." }
       ],
-      constraints: ["Must run in standard browser without specialized GPU hardware", "Frame rate cannot drop below 45 FPS on modest laptops"]
+      constraints: ["Must run in standard browser without specialized GPU hardware", "Must run smoothly on modest laptops"]
     },
     approach: {
       strategy: "Quantized a convolutional neural network into TensorFlow Lite and executed it using WebAssembly with WebGL acceleration.",
       stages: [
         { phase: "Phase 01", title: "Model Quantization", detail: "Converted 32-bit floating point weights to 8-bit integers.", output: "Reduced model footprint by 74%." },
-        { phase: "Phase 02", title: "HTML5 Canvas Pipeline", detail: "Constructed high-frequency frame drawing loop synchronized with requestAnimationFrame.", output: "Smooth 60 FPS visual telemetry." }
+        { phase: "Phase 02", title: "HTML5 Canvas Pipeline", detail: "Constructed high-frequency frame drawing loop synchronized with requestAnimationFrame.", output: "Smooth visual overlay synced to the display refresh." }
       ],
       architecturalHighlights: ["Client-side WebAssembly execution", "WebGL accelerated landmark matrix computation"]
     },
     keyFeatures: [
-      { title: "Real-Time Landmark Mesh", description: "Tracks 68 key facial landmarks at 60 frames per second.", tag: "Computer Vision" },
+      { title: "Real-Time Landmark Mesh", description: "Tracks 68 key facial landmarks in real time.", tag: "Computer Vision" },
       { title: "Local Privacy Sandbox", description: "Processes all video frames in memory; no video bytes ever leave the local machine.", tag: "Privacy" }
     ],
     techStack: [
       { category: "Computer Vision & Edge Stack", technologies: [{ name: "TensorFlow Lite", role: "Quantized neural inference" }, { name: "WebAssembly", role: "Near-native browser execution" }, { name: "HTML5 Canvas", role: "Hardware-accelerated visual overlay" }, { name: "Python", role: "Model training and evaluation" }] }
     ],
     results: {
-      summary: "Achieved fluid 60 FPS emotion and landmark extraction across varied consumer laptops with zero privacy exposure.",
+      summary: "Delivers real-time emotion and landmark extraction in the browser with zero privacy exposure.",
       kpis: [
-        { value: "60 FPS", label: "Throughput", description: "Constant real-time analysis rate." },
+        { value: "Real-Time", label: "Live Tracking", description: "Landmark tracking runs live in the browser." },
         { value: "0", label: "Bytes Uploaded", description: "Full mathematical client isolation." }
       ],
       qualitativeOutcomes: ["Demonstrated viability of high-performance client-side neural vision.", "Paved the way for privacy-first biometric user interface controls."]
@@ -586,17 +793,17 @@ export const ALL_CASE_STUDIES: Record<string, CaseStudyData> = {
     liveUrl: "https://codecyclon.vercel.app",
     githubUrl: "https://github.com/harshvortex/codecyclon",
     overview: {
-      summary: "The official web portal and digital operations command center for Codecyclon, engineered for sub-second page delivery, dynamic dual-theme visual balance, and embedded AI architectural consultation.",
+      summary: "The official web portal and digital operations command center for Codecyclon, engineered for fast page delivery, dynamic dual-theme visual balance, and embedded AI architectural consultation.",
       context: "Built to serve as the living flagship showcase of Codecyclon's engineering rigor and technical precision.",
       highlights: [
-        "100/100 Lighthouse performance metrics across mobile and desktop audits",
-        "Route-isolated Three.js canvas components for optimal initial paint performance",
-        "Integrated client portal, automated consultation AI, and dynamic project telemetry"
+        "Route-isolated Three.js canvas components keep the initial bundle lean",
+        "Lazy-loaded routes for fast first paint",
+        "Integrated AI consultation and project inquiry flow"
       ],
       stats: [
-        { value: "100%", label: "Speed Index", description: "Top-tier Lighthouse benchmark across key routes" },
-        { value: "<400ms", label: "First Contentful Paint", description: "Ultra-fast global edge distribution" },
-        { value: "0.0s", label: "Cumulative Layout Shift", description: "Strict visual and typographic stability" }
+        { value: "Code Splitting", label: "Lazy Routes", description: "Routes and heavy 3D code load on demand" },
+        { value: "Vercel Edge", label: "Global Hosting", description: "Deployed on Vercel's global edge network" },
+        { value: "Dual Themes", label: "Light & Dark", description: "Full light and dark mode support" }
       ]
     },
     problem: {
@@ -605,12 +812,12 @@ export const ALL_CASE_STUDIES: Record<string, CaseStudyData> = {
         { title: "Slow Initial Paint", detail: "Heavy 3D libraries block main-thread execution on mobile devices." },
         { title: "Generic Studio Branding", detail: "Fails to communicate technical depth to discerning founders." }
       ],
-      constraints: ["Strict sub-500ms initial paint", "Flawless dark and light mode aesthetics"]
+      constraints: ["Fast initial paint on mobile and desktop", "Flawless dark and light mode aesthetics"]
     },
     approach: {
       strategy: "Designed a modular Vite/React architecture with lazy-loaded route chunks and on-demand Three.js canvas mounting.",
       stages: [
-        { phase: "Phase 01", title: "Bundle Splitting & Sharding", detail: "Isolated heavy 3D and AI packages to on-demand chunks.", output: "89% reduction in main bundle weight." },
+        { phase: "Phase 01", title: "Bundle Splitting & Sharding", detail: "Isolated heavy 3D and AI packages to on-demand chunks.", output: "Leaner main bundle, with heavy code loaded on demand." },
         { phase: "Phase 02", title: "Mathematical Layout System", detail: "Crafted balanced typographic hierarchy and subtle border rhythms.", output: "Anti-slop design system." }
       ],
       architecturalHighlights: ["Route-based Three.js loading", "Instant client-side theme synchronization"]
@@ -620,13 +827,13 @@ export const ALL_CASE_STUDIES: Record<string, CaseStudyData> = {
       { title: "Embedded Arch AI Consultant", description: "Provides instant architectural scoping and estimates to prospective clients.", tag: "Neural Integration" }
     ],
     techStack: [
-      { category: "Core Platform", technologies: [{ name: "React 18 & Vite", role: "High-speed build toolchain" }, { name: "Tailwind CSS", role: "Utility styling and responsive fluid typography" }, { name: "Three.js & R3F", role: "Hardware-accelerated ambient 3D visuals" }] }
+      { category: "Core Platform", technologies: [{ name: "React 19 & Vite", role: "High-speed build toolchain" }, { name: "Tailwind CSS", role: "Utility styling and responsive fluid typography" }, { name: "Three.js & R3F", role: "Hardware-accelerated ambient 3D visuals" }] }
     ],
     results: {
-      summary: "Elevated Codecyclon's market presence, delivering high client conversion and benchmark performance.",
+      summary: "The live showcase of Codecyclon's engineering approach — the site you are reading now.",
       kpis: [
-        { value: "100", label: "Lighthouse Score", description: "Pristine performance, accessibility, and SEO." },
-        { value: "<150kB", label: "Initial JS Footprint", description: "Optimized critical rendering path." }
+        { value: "Live", label: "In Production", description: "The site you are reading now." },
+        { value: "React 19", label: "Modern Stack", description: "React 19, Vite, Tailwind 4, and motion." }
       ],
       qualitativeOutcomes: ["Established distinctive futuristic brand voice.", "Demonstrated enterprise-level engineering craft in live production."]
     },
@@ -634,7 +841,7 @@ export const ALL_CASE_STUDIES: Record<string, CaseStudyData> = {
       {
         id: "hub-overview",
         title: "Codecyclon Digital Core",
-        caption: "Futuristic agency portal featuring real-time client telemetry and AI assistant.",
+        caption: "Founder-led studio portal featuring AI consultation and project inquiry.",
         tag: "Platform UI",
         type: "interface"
       }

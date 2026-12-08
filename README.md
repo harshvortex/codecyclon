@@ -1,10 +1,10 @@
 # Codecyclon | Neural Systems & Strategic Engineering
 
-Codecyclon is a premier software development agency specializing in high-performance web architectures, neural integrations, and cross-platform mobility. We don't just build apps; we architect futures.
+Codecyclon is a founder-led software studio specializing in high-performance web architectures, neural integrations, and cross-platform mobility. We don't just build apps; we architect futures.
 
 ## 🚀 Key Specializations
 
-- **High-Performance Web:** React, Next.js, Vite, and ultra-low latency architectures.
+- **High-Performance Web:** React, Next.js, Vite, and well-engineered low-latency architectures.
 - **Neural Integrations:** Custom LLM agents, RAG systems, and intelligent workflow automation.
 - **Cross-Platform Mobility:** Flutter and React Native experiences that feel native.
 - **Digital Fortification:** Rigorous cybersecurity audits and AI-driven vulnerability testing.
@@ -26,7 +26,7 @@ Codecyclon is a premier software development agency specializing in high-perform
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/your-username/codecyclon.git
+   git clone https://github.com/harshvortex/codecyclon.git
    ```
 2. Install dependencies:
    ```bash

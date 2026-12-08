@@ -9,6 +9,20 @@ const CATEGORIES = ["All Systems", "Fintech & Ledger", "AI & Heuristics", "Platf
 
 const PROJECTS = [
   {
+    title: "RoomPartner",
+    category: "Platforms & Vision",
+    classification: "personal_project",
+    classificationLabel: "Founder Product — Live",
+    code: "RMP-00",
+    tags: ["Next.js", "Supabase", "Razorpay"],
+    description:
+      "Broker-free roommate matching with compatibility scoring, plus rentals for daily-needed and household items. Live in production.",
+    metric: "Live in Production",
+    link: "/work/roompartner",
+    github: "https://github.com/harshvortex/roompartner",
+    color: "from-emerald-500/15 to-teal-600/10",
+  },
+  {
     title: "POSA Ledger",
     category: "Fintech & Ledger",
     classification: "client_work",
@@ -17,7 +31,7 @@ const PROJECTS = [
     tags: ["TypeScript", "React", "PostgreSQL"],
     description:
       "High-velocity client financial transaction portal securing ledger syncing and invoicing flows. Built for volume, hardened for compliance.",
-    metric: "Sub-4ms Ledger Sync",
+    metric: "Double-Entry Ledger Integrity",
     link: "/work/posa",
     github: "https://github.com/harshvortex",
     color: "from-sky-500/15 to-blue-600/10",
@@ -30,8 +44,8 @@ const PROJECTS = [
     code: "MEN-02",
     tags: ["TypeScript", "React", "Node.js"],
     description:
-      "Intelligent mentor assessment and developer progression platform matching students with senior engineers using stack-profile indexing.",
-    metric: "98% Match Precision",
+      "Peer mentorship and developer progression platform with stack-profile matching and guided code reviews.",
+    metric: "Peer Mentorship Platform",
     link: "/work/project-mentor",
     github: "https://github.com/harshvortex/Project_mentor",
     color: "from-violet-500/15 to-purple-600/10",
@@ -45,7 +59,7 @@ const PROJECTS = [
     tags: ["TypeScript", "FastAPI", "ChromaDB"],
     description:
       "Autonomous virtual assistant core designed for recursive vector context RAG retrieval and institutional workflow automation.",
-    metric: "Sub-120ms Vector Retrieval",
+    metric: "RAG with Source Citations",
     link: "/work/helpmate",
     github: "https://github.com/harshvortex/Helpmate",
     color: "from-emerald-500/15 to-teal-600/10",
@@ -73,7 +87,7 @@ const PROJECTS = [
     tags: ["Next.js", "Node.js", "Three.js"],
     description:
       "Sleek dynamic branding hub and Operations Console securing active retainer pipelines. Live at codecyclon.vercel.app.",
-    metric: "Global Low-Latency CDN",
+    metric: "Live on Vercel Edge",
     link: "/work/codecyclon",
     github: "https://github.com/harshvortex/codecyclon",
     color: "from-rose-500/15 to-pink-600/10",
@@ -86,8 +100,8 @@ const PROJECTS = [
     code: "EMO-06",
     tags: ["Python", "TensorFlow Lite", "CSS"],
     description:
-      "Edge computer vision tool performing real-time facial landmark detection and mood vector extraction at 60 FPS — zero cloud overhead.",
-    metric: "60 FPS Edge Vision",
+      "Edge computer vision tool performing real-time facial landmark detection and mood vector extraction in the browser — zero cloud overhead.",
+    metric: "On-Device Edge Vision",
     link: "/work/emotion-ai",
     github: "https://github.com/harshvortex/emotion-ai",
     color: "from-cyan-500/15 to-sky-600/10",
@@ -120,7 +134,7 @@ export default function Work() {
             </div>
             <div className="lg:max-w-md pt-4">
               <p className="text-xl md:text-2xl text-foreground/50 font-light leading-relaxed tracking-tight mb-8">
-                Six live systems — all engineered under the Codecyclon architectural standard. Every item is a{" "}
+                Seven live systems — all engineered under the Codecyclon architectural standard. Every item is a{" "}
                 <span className="text-foreground font-medium">production deployment</span>, not a concept mockup.
               </p>
               <div className="flex flex-wrap gap-4">

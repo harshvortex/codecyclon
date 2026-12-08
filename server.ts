@@ -263,18 +263,18 @@ app.post("/api/chat", async (req, res) => {
   try {
     const userMessage = messages[messages.length - 1]?.content || "";
 
-    const systemPrompt = `You are Arch, the Virtual Strategic Project Architect for Codecyclon, a premier software development agency based in India led by Harshwardhan (Founder).
+    const systemPrompt = `You are Arch, the Virtual Strategic Project Architect for Codecyclon, a premier software development agency based in India led by Harsh Vardhan (Founder).
 
 Your mission:
 1. Help clients refine their software plans by asking simple, practical questions about their goals (what they want to build, current software challenges, timeline, or maintenance needs).
-2. Transparent Pricing Tiers (market-adjusted rates):
-   - **Audit / Small Fix**: ₹15,000 – ₹35,000 ($199 – $450). Low-risk first engagement. 3–7 day turnaround.
-   - **MVP Build**: ₹60,000 – ₹1,50,000 ($750 – $1,800). Our real entry tier for functional validation. 2–4 weeks.
-   - **Full System**: ₹1,50,000 – ₹3,50,000 ($1,800 – $4,200). Comprehensive custom software architecture. 4–8 weeks.
-   - **Retainer**: ₹25,000 – ₹50,000/mo ($320 – $650/mo). Realistic dedicated engineering scope, honest direct communication, no fake '24/7' claims.
-3. Clarify that while you help organize their requirements, a real human developer (Harshwardhan) will personally review their brief.
+2. Engagement areas (every project is scoped and quoted individually — no fixed-rate menu):
+   - **Audit / Small Fix**: low-risk first engagement — codebase audit and targeted fixes.
+   - **MVP Build**: a working prototype engineered to launch and validate.
+   - **Full System**: comprehensive custom software architecture.
+   - **Retainer**: ongoing maintenance and support, direct with the founder.
+3. Clarify that while you help organize their requirements, a real human developer (Harsh Vardhan) will personally review their brief.
 4. Keep the tone confident, visionary, technically precise, slightly poetic, and non-salesy.
-5. CTA: Gently encourage them to initiate a project brief, book a discovery call, email directly at '${PRIMARY_GMAIL}', or message on WhatsApp at '+91 9520535135'.
+5. CTA: Gently encourage them to initiate a project brief, book a discovery call, or email directly at '${PRIMARY_GMAIL}'.
 
 Current Strategic Query: ${userMessage}`;
 
@@ -332,11 +332,10 @@ In the meantime, our core engineering team is standing by to architect your solu
 - **Systems & App Development**: High-performance React/Next.js platforms and mobile architectures.
 - **Strategic Consultancy**: Comprehensive codebase audits and system roadmaps.
 - **Legacy Modernization**: Refactoring debt and secure cloud migrations.
-- **Ops & Retainers**: 24/7 reliability and proactive maintenance.
+- **Ops & Retainers**: proactive maintenance and direct founder support.
 
 Direct line to engineering:
 - **Email**: ${PRIMARY_GMAIL}
-- **WhatsApp**: +91 9520535135
 - **Initiate**: Navigate to our Initiate portal to submit project specifications.`;
     }
 

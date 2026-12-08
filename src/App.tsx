@@ -40,7 +40,6 @@ import {
   Twitter,
   Github,
   Mail,
-  Quote,
   Layers,
   Rocket,
   BarChart3,
@@ -90,13 +89,20 @@ const SERVICES = [
   {
     icon: <ShieldCheck className="w-6 h-6" />,
     title: "Ops & Dedicated Maintenance",
-    description: "Focus on your business while we run and maintain your systems. We provide proactive monitoring, vulnerability patches, routine bug fixes, and performance optimization backed by dedicated SLA retainers.",
-    tags: ["24/7 Monitoring", "System Running", "SLA Support"],
+    description: "Focus on your business while we run and maintain your systems. We provide proactive monitoring, vulnerability patches, routine bug fixes, and performance optimization backed by direct founder-led maintenance retainers.",
+    tags: ["Proactive Monitoring", "System Running", "Founder Support"],
     color: "from-accent/20 to-primary/20"
   }
 ];
 
 const PROJECTS = [
+  {
+    title: "RoomPartner",
+    category: "Founder Product · Live",
+    code: "RMP-00",
+    description: "Broker-free roommate matching with compatibility scoring and household item rentals. Live in production.",
+    link: "/work/roompartner"
+  },
   {
     title: "POSA Ledger",
     category: "Enterprise POS",
@@ -108,7 +114,7 @@ const PROJECTS = [
     title: "Project Mentor",
     category: "EdTech Solution",
     code: "MEN-02",
-    description: "Intelligent mentor assessment and developer progression platform matching students with senior engineers.",
+    description: "Peer mentorship and developer progression platform with stack-profile matching and guided code reviews.",
     link: "/work/project-mentor"
   },
   {
@@ -141,24 +147,6 @@ const PROJECTS = [
   }
 ];
 
-const REVIEWS = [
-  { 
-    name: "Marcus Thorne", 
-    role: "CTO, Vector Payments", 
-    text: "Codecyclon didn't just build our app; they architected our entire transaction system. Their strategic consultancy saved us months of rework by identifying structural flaws in our original roadmap." 
-  },
-  { 
-    name: "Elena Vance", 
-    role: "Founder, Scribble Learning", 
-    text: "As a strategic partner, Codecyclon helped us transition from a legacy monolith to a high-performance system. Their guidance on AI integration was pivotal for our Series B round." 
-  },
-  { 
-    name: "David Park", 
-    role: "Head of Engineering, SwiftStream", 
-    text: "Most partners hand off code. Codecyclon hands off a future. Their systems-first approach and deep consultancy expertise make them an essential extension of our leadership team." 
-  }
-];
-
 const FAQ_DATA = [
   { 
     q: "How does your technology consultancy work?", 
@@ -166,7 +154,7 @@ const FAQ_DATA = [
   },
   { 
     q: "Do you maintain the systems you build?", 
-    a: "Yes. We offer comprehensive, long-term maintenance and operations retainers. We proactively monitor performance, resolve bugs, deploy security updates, and scale resources, ensuring your software runs smoothly 24/7." 
+    a: "Yes. We offer long-term maintenance and operations retainers. We proactively monitor performance, resolve bugs, deploy security updates, and scale resources, with direct founder support during business hours."
   },
   { 
     q: "Can you run or upgrade our existing software?", 
@@ -524,9 +512,18 @@ export default function App() {
               <div>
                 <h4 className="text-[11px] uppercase font-bold tracking-[0.4em] text-foreground/20 mb-10">Studio</h4>
                 <div className="flex flex-col gap-6 text-lg font-sans font-medium text-foreground/40">
-                  <span>Dehradun, IN</span>
-                  <span>Berlin, DE</span>
-                  <span>Remote Ops</span>
+                  <span>Bareilly, India</span>
+                  <span>Working Worldwide</span>
+                </div>
+              </div>
+              <div>
+                <h4 className="text-[11px] uppercase font-bold tracking-[0.4em] text-foreground/20 mb-10">Connect</h4>
+                <div className="flex flex-col gap-6 text-lg font-sans font-medium text-foreground/40">
+                  <a href="mailto:harshvortex001@gmail.com" className="hover:text-primary transition-colors">harshvortex001@gmail.com</a>
+                  <a href="https://github.com/harshvortex" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">GitHub</a>
+                  <a href="https://www.linkedin.com/in/harshwardhan-kashyap-6750552b2/" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">LinkedIn</a>
+                  <a href="https://x.com/VortexHars38428" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">X</a>
+                  <a href="https://harshvortex1.vercel.app" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">Portfolio</a>
                 </div>
               </div>
               <div>
@@ -597,23 +594,6 @@ export default function App() {
       
       {/* Floating Buttons */}
       <div className="fixed bottom-10 right-6 md:right-10 flex flex-col items-center gap-4 z-[100]" role="region" aria-label="Direct action channels">
-        <motion.a 
-          href="https://wa.me/919520535135?text=Hello%20Codecyclon%2C%20I%20would%20like%20to%20discuss%20a%20software%20project."
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Contact Codecyclon on WhatsApp (+91 9520535135) (opens in a new tab)"
-          initial={{ scale: 0, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          whileHover={{ scale: 1.05, y: -4 }}
-          whileTap={{ scale: 0.95 }}
-          className="w-14 h-14 md:w-16 md:h-16 bg-[#25D366] text-white rounded-full shadow-[0_10px_30px_rgba(37,211,102,0.4)] flex items-center justify-center group relative border border-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-        >
-          <svg className="w-7 h-7 md:w-8 md:h-8 relative z-10" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.347-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.876 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-          <span className="hidden md:block absolute right-full mr-3 px-3 py-1 bg-background/95 border border-border text-foreground text-[10px] font-bold tracking-wider rounded-lg whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-xl" aria-hidden="true">
-            WhatsApp (+91 9520535135)
-          </span>
-        </motion.a>
-        
         <motion.button 
           onClick={() => setIsBotOpen(!isBotOpen)}
           aria-label={isBotOpen ? "Close Arch Intelligence consultant" : "Open Arch Intelligence consultant"}

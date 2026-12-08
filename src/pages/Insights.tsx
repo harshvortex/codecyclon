@@ -16,7 +16,7 @@ export default function Insights() {
           Neural <span className="text-primary">Insights.</span>
         </h1>
         <p className="text-foreground/50 text-xl font-light max-w-2xl mb-16">
-          Architectural breakdowns, system fortification doctrines, and benchmarked engineering papers from our core lab.
+          Architectural breakdowns, system fortification doctrines, and engineering essays from our core lab.
         </p>
 
         <div className="grid grid-cols-1 border-t border-border">

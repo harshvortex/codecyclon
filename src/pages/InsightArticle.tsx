@@ -219,7 +219,7 @@ export default function InsightArticle() {
                   Building mission-critical software?
                 </h3>
                 <p className="text-sm text-foreground/60 max-w-md font-light">
-                  Codecyclon architects zero-trust web architectures and sub-100ms neural cores for venture-backed startups and enterprise teams.
+                  Codecyclon architects zero-trust web architectures and low-latency neural cores for venture-backed startups and enterprise teams.
                 </p>
               </div>
               <Link 

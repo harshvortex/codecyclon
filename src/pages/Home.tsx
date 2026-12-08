@@ -24,7 +24,7 @@ const OVERVIEW_PILLARS = [
     code: "ARC-01",
     icon: <Rocket className="w-6 h-6 text-sky-400" />,
     description:
-      "Engineered on modern React, Next.js, and low-latency Node/Go backends. Zero-lag interactions, hardened state trees, and sub-100ms API response rates.",
+      "Engineered on modern React, Next.js, and Node backends. Type-safe code, hardened state trees, and tested API layers.",
     tags: ["React 19 / Vite", "Distributed Backends", "Edge Caching"],
   },
   {
@@ -48,7 +48,7 @@ const OVERVIEW_PILLARS = [
     code: "SRE-04",
     icon: <ShieldCheck className="w-6 h-6 text-amber-400" />,
     description:
-      "Long-term engineering stewardship. 24/7 telemetry monitoring, vulnerability patching, database optimization, and guaranteed uptime SLAs.",
+      "Long-term engineering stewardship. Proactive monitoring, vulnerability patching, database optimization, and direct founder-led maintenance.",
     tags: ["SRE Retainers", "Zero-Trust Security", "Performance Tuning"],
   },
 ];
@@ -61,7 +61,7 @@ const FEATURED_PROJECTS = [
     tags: ["TypeScript", "React", "PostgreSQL"],
     description:
       "High-velocity client financial transaction portal securing ledger syncing and automated invoicing. Hardened for strict compliance and multi-tenant scale.",
-    metric: "4ms Ledger Sync Latency",
+    metric: "Double-Entry Ledger Integrity",
     link: "/work/posa",
     color: "from-sky-500/15 to-blue-600/10",
   },
@@ -77,14 +77,14 @@ const FEATURED_PROJECTS = [
     color: "from-amber-500/15 to-orange-600/10",
   },
   {
-    title: "Helpmate Core",
-    category: "Agentic AI System",
-    code: "HLP-03",
-    tags: ["TypeScript", "FastAPI", "ChromaDB"],
+    title: "RoomPartner",
+    category: "Founder Product · Live",
+    code: "RMP-00",
+    tags: ["Next.js", "Supabase", "Razorpay"],
     description:
-      "Autonomous enterprise assistant core utilizing recursive vector RAG retrieval and automated multi-step organizational workflows.",
-    metric: "Sub-120ms Vector Retrieval",
-    link: "/work/helpmate",
+      "Broker-free roommate matching with compatibility scoring and household item rentals. Live in production at roompartner-one.vercel.app.",
+    metric: "Live in Production",
+    link: "/work/roompartner",
     color: "from-emerald-500/15 to-teal-600/10",
   },
 ];
@@ -167,16 +167,20 @@ export default function Home() {
 
               <div className="flex items-center gap-8 md:gap-12 pl-6 md:pl-10 border-l border-border mt-4 md:mt-0">
                 <div>
-                  <div className="text-3xl font-sans font-bold text-primary">26+</div>
-                  <div className="text-[9px] uppercase tracking-widest text-foreground/40 font-bold">Systems Shipped</div>
+                  <a href="https://github.com/harshvortex" target="_blank" rel="noopener noreferrer" className="block">
+                    <div className="text-3xl font-sans font-bold text-primary">22</div>
+                    <div className="text-[9px] uppercase tracking-widest text-foreground/40 font-bold">Public Repositories</div>
+                  </a>
                 </div>
                 <div>
                   <div className="text-3xl font-sans font-bold text-primary">#4</div>
                   <div className="text-[9px] uppercase tracking-widest text-foreground/40 font-bold">SIH 2025 Rank</div>
                 </div>
                 <div className="hidden sm:block">
-                  <div className="text-3xl font-sans font-bold text-primary">99.9%</div>
-                  <div className="text-[9px] uppercase tracking-widest text-foreground/40 font-bold">Uptime Standard</div>
+                  <Link to="/work/roompartner" className="block">
+                    <div className="text-3xl font-sans font-bold text-primary">Live</div>
+                    <div className="text-[9px] uppercase tracking-widest text-foreground/40 font-bold">RoomPartner in Production</div>
+                  </Link>
                 </div>
               </div>
             </motion.div>
@@ -204,7 +208,7 @@ export default function Home() {
               </h2>
             </div>
             <p className="text-lg text-foreground/50 font-light max-w-md leading-relaxed">
-              We partner with funded startups and enterprise product teams to engineer systems that refuse to break under load.
+              We partner with funded startups and enterprise product teams to engineer systems that hold up under real load.
             </p>
           </div>
         </motion.div>
@@ -274,7 +278,7 @@ export default function Home() {
               variant="outline"
               className="h-14 px-8 border-border hover:border-primary/40 text-foreground rounded-2xl font-bold uppercase tracking-widest text-[11px] flex items-center gap-3 hover:bg-primary/5 transition-all"
             >
-              View Full Work Catalog ({FEATURED_PROJECTS.length}+ Systems) <ArrowRight size={15} />
+              View Full Work Catalog <ArrowRight size={15} />
             </Button>
           </Link>
         </motion.div>

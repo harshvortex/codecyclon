@@ -57,9 +57,9 @@ export default function Terms() {
 
           {/* Section 3 - Preserved */}
           <section>
-            <h2 className="text-2xl font-bold uppercase tracking-tight text-foreground mb-4">3. High-Velocity SLAs</h2>
+            <h2 className="text-2xl font-bold uppercase tracking-tight text-foreground mb-4">3. Support & Maintenance</h2>
             <p>
-              Our operations operate on tier-1 delivery matrices. System maintenance and deployments are guaranteed with a 99.9% operational uptime framework. All service issues are triaged in real-time by Senior Architects.
+              System maintenance and deployments follow the support terms agreed in each project's Statement of Work. Service issues are triaged directly by the founder during business hours.
             </p>
           </section>
 

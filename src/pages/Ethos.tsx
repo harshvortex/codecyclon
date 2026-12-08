@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Link } from "react-router-dom";
 import { 
@@ -22,7 +22,7 @@ import { Badge } from "@/components/ui/badge";
 
 interface PillarDetail {
   id: string;
-  icon: React.ReactNode;
+  icon: ReactNode;
   title: string;
   desc: string;
   blueprintTitle: string;
@@ -36,7 +36,7 @@ const PILLARS: PillarDetail[] = [
     id: "longevity",
     icon: <Shield className="w-6 h-6" />,
     title: "Build for Longevity",
-    desc: "Every system we design anticipates 5+ years of scale. Strict TypeScript types, decoupled services, and zero technical debt.",
+    desc: "Every system we design is built to last. Strict TypeScript types, decoupled services, and minimal technical debt.",
     blueprintTitle: "Longevity Blueprint Schema",
     specLines: [
       "Decoupled Microservice Boundaries",
@@ -45,8 +45,8 @@ const PILLARS: PillarDetail[] = [
       "Upgraded Node/React 19 Core Assemblies",
       "Type-Safe GraphQL/REST Integrations",
     ],
-    metricLabel: "Average Stack Lifespan",
-    metricVal: "5+ Years",
+    metricLabel: "Design Standard",
+    metricVal: "Type-Safe",
   },
   {
     id: "velocity",
@@ -61,8 +61,8 @@ const PILLARS: PillarDetail[] = [
       "Automatic Unit Testing Rollback Rules",
       "Instant Serverless API Allocations",
     ],
-    metricLabel: "Time to First Prototype",
-    metricVal: "72 Hours",
+    metricLabel: "First Prototype",
+    metricVal: "Days, Not Months",
   },
   {
     id: "intelligence",
@@ -77,8 +77,8 @@ const PILLARS: PillarDetail[] = [
       "Streamed Token Generation Frameworks",
       "Recursive LLM Agent Execution loops",
     ],
-    metricLabel: "RAG Context Query Latency",
-    metricVal: "< 120ms",
+    metricLabel: "Retrieval Approach",
+    metricVal: "RAG & Agents",
   },
   {
     id: "client",
@@ -93,59 +93,41 @@ const PILLARS: PillarDetail[] = [
       "Automated Monthly Ledger Log Exports",
       "Zero Vendor-Lock Database Migrations",
     ],
-    metricLabel: "IP Security SLA Integrity",
-    metricVal: "100%",
+    metricLabel: "IP Ownership",
+    metricVal: "100% Yours",
   },
 ];
 
 const TEAM_MEMBERS = [
   {
-    name: "Harshwardhan",
-    role: "Founder & Principal Systems Architect",
-    pedigree: "Invertis University · SIH 2025 Rank #4 Finalist",
-    bio: "Systems architect and lead engineer behind 26+ production systems including POSA Ledger and EduScheduler. Specializes in distributed high-concurrency systems, low-latency microservices, and AI heuristic solvers.",
-    skills: ["Distributed Architecture", "TypeScript / React", "PostgreSQL / Redis", "LangChain / AI Solvers"],
+    name: "Harsh Vardhan",
+    role: "Founder & CEO",
+    pedigree: "B.Tech CSE @ Invertis University · SIH 2025 Internal Rank #4",
+    bio: "Founder and principal engineer behind Codecyclon. B.Tech CSE at Invertis University; completed a Full Stack Developer (MERN) internship at Techiguru in August 2026. Builds and ships live products — RoomPartner, a broker-free roommate-matching platform, and EduScheduler, an AI timetabling solver ranked #4 in the SIH 2025 institutional internal qualifiers. Specializes in full-stack systems, databases, and AI-assisted workflows.",
+    skills: ["Full-Stack Architecture", "TypeScript / React / Next.js", "PostgreSQL / Supabase", "MERN & AI Integrations"],
     github: "https://github.com/harshvortex",
-    linkedin: "https://linkedin.com/in/harshwardhan-259674313",
+    linkedin: "https://www.linkedin.com/in/harshwardhan-kashyap-6750552b2/",
+    portfolio: "https://harshvortex1.vercel.app",
     highlight: true,
   },
   {
-    name: "Neural & Agentic Systems Squad",
-    role: "AI Architecture & Vector Engineering",
-    pedigree: "Specialized Deep-Learning & NLP Practitioners",
-    bio: "Dedicated engineers orchestrating recursive LLM agent loops, RAG vector pipelines, semantic indexing with ChromaDB and pgvector, and automated institutional workflows.",
-    skills: ["RAG Pipelines", "ChromaDB / pgvector", "Prompt Evaluation", "Autonomous Agent Workflows"],
-    github: "https://github.com/harshvortex/Helpmate",
-    linkedin: "https://linkedin.com/in/harshwardhan-259674313",
-    highlight: false,
-  },
-  {
-    name: "Full-Stack & Cloud SRE Squad",
-    role: "Infrastructure & Platform Resilience",
-    pedigree: "Cloud-Native DevOps & Reliability Specialists",
-    bio: "Ensures sub-100ms API response times, zero-downtime CI/CD container pipelines, edge CDN caching, multi-region replication, and continuous automated backup strategies.",
-    skills: ["Docker & Kubernetes", "GitHub Actions CI/CD", "AWS / Vercel Edge", "PostgreSQL Query Tuning"],
+    name: "Founder-Led, By Design",
+    role: "How Engagements Work",
+    pedigree: "No account managers · No hand-offs",
+    bio: "Codecyclon is a founder-led studio, not a multi-team agency. You work directly with the founder who architects and builds your system — the same person who reviews your brief, writes the code, and answers your email. No junior layers, no disconnected sales reps, no hand-offs between teams.",
+    skills: ["Direct Founder Access", "One Point of Contact", "Full-Stack Ownership", "Business-Hours Support"],
     github: "https://github.com/harshvortex",
-    linkedin: "https://linkedin.com/in/harshwardhan-259674313",
-    highlight: false,
-  },
-  {
-    name: "Digital Fortification & Security",
-    role: "Cybersecurity & Vulnerability Audit",
-    pedigree: "Zero-Trust Protocol Implementation",
-    bio: "Responsible for comprehensive threat modeling, CVE penetration testing, cryptographic token rotation, and ironclad client IP compartmentalization.",
-    skills: ["Zero-Trust Architecture", "Penetration Audits", "JWT / OAuth Rotation", "GDPR / Compliance"],
-    github: "https://github.com/harshvortex",
-    linkedin: "https://linkedin.com/in/harshwardhan-259674313",
+    linkedin: "https://www.linkedin.com/in/harshwardhan-kashyap-6750552b2/",
+    portfolio: "https://harshvortex1.vercel.app",
     highlight: false,
   },
 ];
 
 const MILESTONES = [
   { year: "2023", title: "Codecyclon Inception", desc: "Founded in Bareilly with a mandate to eliminate generic agency bloat and deliver hardened, senior-level code." },
-  { year: "2024", title: "Scale to Enterprise Fintech", desc: "Delivered POSA Ledger and scalable transaction pipelines for multi-client operational deployments." },
-  { year: "2025", title: "National Recognition — SIH Rank #4", desc: "Selected and ranked 4th nationally at Smart India Hackathon for EduScheduler, an AI constraint solver." },
-  { year: "2026", title: "Global Systems Delivery", desc: "Expanding operational retainers across international clients with 26+ shipped production repositories." },
+  { year: "2024", title: "Scale to Enterprise Fintech", desc: "Delivered POSA Ledger, a double-entry transaction ledger for agency operations." },
+  { year: "2025", title: "National Recognition — SIH Rank #4", desc: "Ranked 4th in the Smart India Hackathon 2025 institutional internal qualifiers for EduScheduler, an AI constraint solver." },
+  { year: "2026", title: "Live Products & Founder Studio", desc: "RoomPartner live in production; 22 public repositories on GitHub." },
 ];
 
 export default function Ethos() {
@@ -200,13 +182,13 @@ export default function Ethos() {
                 bloated frameworks, outsourced mediocrity, and disposable codebases that collapse after the first funding round.
               </p>
               <p>
-                Founded by Harshwardhan during his computer science engineering tenure at Invertis University, 
-                Codecyclon proved that top-tier digital architecture has no geographic boundary. In 2025, our AI scheduling engine 
-                <span className="text-foreground font-medium"> EduScheduler</span> clinched 
-                <span className="text-primary font-bold"> National Rank #4</span> in the Smart India Hackathon against premier technical institutions.
+                Founded by Harsh Vardhan during his computer science engineering tenure at Invertis University,
+                Codecyclon proved that top-tier digital architecture has no geographic boundary. In 2025, our AI scheduling engine
+                <span className="text-foreground font-medium"> EduScheduler</span> clinched
+                <span className="text-primary font-bold"> Rank #4 in the SIH 2025 institutional internal qualifiers</span> against premier technical institutions.
               </p>
               <p>
-                Today, with over 26 production repositories shipped, we operate not as a vendor who writes tickets, 
+                Today, with 22 public repositories on GitHub and RoomPartner live in production, we operate not as a vendor who writes tickets,
                 but as a dedicated technical partner who architects software to outlast changes in trends, scale, and personnel.
               </p>
             </div>
@@ -305,11 +287,11 @@ export default function Ethos() {
             <div>
               <p className="text-primary font-bold uppercase tracking-[0.4em] text-[10px] mb-4">Engineering Leadership</p>
               <h2 className="text-[clamp(2.5rem,5vw,5rem)] font-sans font-black uppercase tracking-tighter leading-tight">
-                The <span className="text-primary">Architects.</span>
+                The <span className="text-primary">Founder.</span>
               </h2>
             </div>
             <p className="text-lg text-foreground/50 font-light max-w-md leading-relaxed">
-              No junior layers or disconnected sales reps. You collaborate directly with senior technical practitioners.
+              No account managers, no hand-offs. You work directly with the founder who builds your system.
             </p>
           </div>
         </motion.div>
@@ -360,6 +342,17 @@ export default function Ethos() {
                     >
                       <Linkedin size={15} />
                     </a>
+                    {member.portfolio && (
+                      <a
+                        href={member.portfolio}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-9 h-9 rounded-xl border border-border flex items-center justify-center text-foreground/50 hover:text-primary hover:border-primary/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                        aria-label={`View ${member.name}'s portfolio (opens in a new tab)`}
+                      >
+                        <Globe size={15} />
+                      </a>
+                    )}
                   </div>
                 </div>
 
@@ -402,7 +395,7 @@ export default function Ethos() {
             We do not sell hours. We architect assets that compound in value, secure your sovereignty, and scale seamlessly.
           </blockquote>
           <cite className="text-[10px] font-bold uppercase tracking-[0.4em] text-foreground/40 not-italic">
-            — Harshwardhan, Founder & Principal Architect · Codecyclon
+            — Harsh Vardhan, Founder & CEO · Codecyclon
           </cite>
         </motion.div>
 

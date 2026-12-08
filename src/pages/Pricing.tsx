@@ -3,16 +3,12 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Check, Zap, Rocket, Crown, MessageSquare, Clipboard, Layers, Shield, Cpu, Smartphone, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 
 const PLANS = [
   {
     name: "Audit / Small Fix",
     tag: "Low-risk first engagement",
-    wasPrice: "₹74,999",
-    wasPriceUSD: "$899",
-    price: "₹15,000 – ₹35,000",
-    priceUSD: "$199 – $450",
     period: "one-time",
     tagline: "Surgical codebase audit, bottleneck diagnosis, and rapid targeted fixes.",
     icon: <Zap className="w-6 h-6" />,
@@ -34,10 +30,6 @@ const PLANS = [
   {
     name: "MVP Build",
     tag: "Real Entry Tier",
-    wasPrice: "₹2,49,999",
-    wasPriceUSD: "$2,999",
-    price: "₹60,000 – ₹1,50,000",
-    priceUSD: "$750 – $1,800",
     period: "project",
     tagline: "High-performance working MVP prototype engineered to launch and validate.",
     icon: <Layers className="w-6 h-6" />,
@@ -52,17 +44,13 @@ const PLANS = [
       "User authentication & session security",
       "Continuous CI/CD & cloud deployment",
       "2–4 week delivery lifecycle",
-      "30 days post-launch warranty SLA",
+      "30 days post-launch support",
     ],
     cta: "Build Your MVP",
   },
   {
     name: "Full System",
     tag: "Most Popular",
-    wasPrice: "₹6,49,999",
-    wasPriceUSD: "$7,999",
-    price: "₹1,50,000 – ₹3,50,000",
-    priceUSD: "$1,800 – $4,200",
     period: "project",
     tagline: "Custom full-stack web platforms, mobile apps, or enterprise software engines.",
     icon: <Rocket className="w-6 h-6" />,
@@ -77,31 +65,27 @@ const PLANS = [
       "Optimized database clustering & indexing",
       "Automated CI/CD & multi-cloud deployment",
       "4–8 week milestone-based lifecycle",
-      "60 days post-launch warranty & SLA",
+      "60 days post-launch support",
     ],
     cta: "Build Full System",
   },
   {
     name: "Retainer",
     tag: "Maintenance & Support",
-    wasPrice: "₹1,24,999/mo",
-    wasPriceUSD: "$1,499/mo",
-    price: "₹25,000 – ₹50,000/mo",
-    priceUSD: "$320 – $650/mo",
     period: "month",
-    tagline: "Realistic dedicated engineering scope. Honest communication, no fake '24/7' claims.",
+    tagline: "Realistic dedicated engineering scope. Honest communication, direct with the founder.",
     icon: <Crown className="w-6 h-6" />,
     color: "from-violet-500/15 to-purple-600/15",
     borderColor: "border-border",
     highlight: false,
     framing: "Realistic dedicated scope",
     features: [
-      "Direct founder & senior developer availability",
+      "Direct founder availability",
       "Proactive system health & uptime monitoring",
       "Bi-weekly security patch engineering",
       "Continuous library & dependency upgrades",
       "Routine bug fixes & minor enhancements",
-      "Direct WhatsApp / Slack engineering channel",
+      "Direct email channel with the founder",
       "Honest, reliable business-hours support",
     ],
     cta: "Request Retainer Plan",
@@ -109,21 +93,19 @@ const PLANS = [
 ];
 
 const ADD_ONS = [
-  { name: "Codebase Technical Audit & Roadmap", price: "₹15,000", priceUSD: "$199" },
-  { name: "Monthly Dedicated Retainer (Base)", price: "₹25,000/mo", priceUSD: "$320/mo" },
-  { name: "Legacy Stack Upgrade & Modernization", price: "₹45,000", priceUSD: "$580" },
-  { name: "Security Penetration & Hardening Audit", price: "₹20,000", priceUSD: "$260" },
-  { name: "Database & Query Performance Tuning", price: "₹15,000", priceUSD: "$199" },
-  { name: "UI/UX System Refresh Sprint", price: "₹18,000", priceUSD: "$230" },
+  "Codebase Technical Audit & Roadmap",
+  "Monthly Dedicated Retainer (Base)",
+  "Legacy Stack Upgrade & Modernization",
+  "Security Penetration & Hardening Audit",
+  "Database & Query Performance Tuning",
+  "UI/UX System Refresh Sprint",
 ];
 
 interface CalculatorItem {
   id: string;
   name: string;
   desc: string;
-  costINR: number;
-  costUSD: number;
-  icon: React.ReactNode;
+  icon: ReactNode;
 }
 
 const CALCULATOR_OPTIONS: CalculatorItem[] = [
@@ -131,54 +113,41 @@ const CALCULATOR_OPTIONS: CalculatorItem[] = [
     id: "mvp-core",
     name: "MVP Build Base Core",
     desc: "Lightweight frontend & custom API routing prototype.",
-    costINR: 85000,
-    costUSD: 1100,
     icon: <Zap size={18} className="text-sky-500" />,
   },
   {
     id: "full-scale",
     name: "Full-Scale Enterprise Core",
     desc: "Complete production-ready multi-tenant system architecture.",
-    costINR: 195000,
-    costUSD: 2450,
     icon: <Layers size={18} className="text-violet-500" />,
   },
   {
     id: "database",
     name: "Custom Database & Cache Cluster",
     desc: "Optimized Postgres/Redis schemas with pooling & scaling configurations.",
-    costINR: 20000,
-    costUSD: 260,
     icon: <Cpu size={18} className="text-emerald-500" />,
   },
   {
     id: "security",
     name: "Zero-Trust Security & Auth Bundle",
     desc: "JWT rotation, data encryption at rest/transit, & endpoint hardening.",
-    costINR: 18000,
-    costUSD: 230,
     icon: <Shield size={18} className="text-rose-500" />,
   },
   {
     id: "mobile",
     name: "Cross-Platform Mobile Application",
     desc: "Dedicated Flutter/React Native app matching web systems.",
-    costINR: 50000,
-    costUSD: 650,
     icon: <Smartphone size={18} className="text-amber-500" />,
   },
   {
     id: "ai-engine",
     name: "AI Agent & LLM Vector RAG Module",
     desc: "Embed search capabilities, semantic parsing, and autonomous chat routing.",
-    costINR: 35000,
-    costUSD: 450,
     icon: <Sparkles size={18} className="text-cyan-500" />,
   },
 ];
 
 export default function Pricing() {
-  const [currency, setCurrency] = useState<"INR" | "USD">("INR");
   const [selectedCalcItems, setSelectedCalcItems] = useState<string[]>(["mvp-core"]);
   const [copied, setCopied] = useState(false);
 
@@ -204,27 +173,17 @@ export default function Pricing() {
     }
   };
 
-  const getCalculatedTotal = () => {
-    return selectedCalcItems.reduce((acc, currId) => {
-      const item = CALCULATOR_OPTIONS.find(opt => opt.id === currId);
-      if (!item) return acc;
-      return currency === "INR" ? acc + item.costINR : acc + item.costUSD;
-    }, 0);
-  };
-
-  const handleCopyQuote = () => {
-    const total = getCalculatedTotal();
-    const currencySymbol = currency === "INR" ? "₹" : "$";
+  const handleCopyScope = () => {
     const selectedText = selectedCalcItems
       .map(id => {
         const item = CALCULATOR_OPTIONS.find(opt => opt.id === id);
-        return `- ${item?.name} (${currencySymbol}${currency === "INR" ? item?.costINR.toLocaleString() : item?.costUSD})`;
+        return `- ${item?.name}: ${item?.desc}`;
       })
       .join("\n");
 
-    const fullQuoteText = `CODECYCLON ESTIMATED QUOTE\n-----------------------------\nSelected Modules:\n${selectedText}\n\nTotal Estimated Investment: ${currencySymbol}${total.toLocaleString()}\nCurrency Mode: ${currency}\n-----------------------------\nGenerated dynamically on Codecyclon.`;
+    const fullScopeText = `CODECYCLON PROJECT SCOPE\n-----------------------------\nSelected Modules:\n${selectedText}\n\nQuoted individually after scoping — send this scope to harshvortex001@gmail.com.\n-----------------------------\nScoped on Codecyclon.`;
     
-    navigator.clipboard.writeText(fullQuoteText);
+    navigator.clipboard.writeText(fullScopeText);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -244,36 +203,9 @@ export default function Pricing() {
             <span className="block text-primary">Pricing.</span>
           </h1>
           <p className="text-xl md:text-2xl text-foreground/50 font-light leading-relaxed tracking-tight max-w-2xl mx-auto mb-12">
-            Engineered with absolute transparency. No hidden markups. We size your systems based on complexity and deliver elite software that drives scale.
+            Every project is scoped and quoted individually — no fixed-rate menu, no hidden markups. Tell us what you're building and we'll quote it.
           </p>
 
-          {/* Currency Toggle */}
-          <div className="inline-flex items-center rounded-2xl border border-border bg-background/50 p-1 gap-1" role="group" aria-label="Currency selector">
-            <button
-              onClick={() => setCurrency("INR")}
-              aria-label="Switch currency to Indian Rupee (INR)"
-              aria-pressed={currency === "INR"}
-              className={`px-6 py-2.5 rounded-xl text-[11px] font-bold uppercase tracking-widest transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
-                currency === "INR"
-                  ? "bg-primary text-background shadow-lg shadow-primary/20"
-                  : "text-foreground/50 hover:text-foreground"
-              }`}
-            >
-              ₹ INR
-            </button>
-            <button
-              onClick={() => setCurrency("USD")}
-              aria-label="Switch currency to US Dollar (USD)"
-              aria-pressed={currency === "USD"}
-              className={`px-6 py-2.5 rounded-xl text-[11px] font-bold uppercase tracking-widest transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
-                currency === "USD"
-                  ? "bg-primary text-background shadow-lg shadow-primary/20"
-                  : "text-foreground/50 hover:text-foreground"
-              }`}
-            >
-              $ USD
-            </button>
-          </div>
         </motion.div>
       </section>
 
@@ -337,19 +269,11 @@ export default function Pricing() {
 
                   {/* Price Block */}
                   <div className="mb-8 pb-6 border-b border-border/70">
-                    <div className="flex items-center gap-2 mb-1.5">
-                      <span className="text-xs text-foreground/40 font-mono line-through">
-                        Was {currency === "INR" ? plan.wasPrice : plan.wasPriceUSD}
-                      </span>
-                      <span className="text-[9px] uppercase font-bold text-emerald-500 bg-emerald-500/10 px-1.5 py-0.5 rounded">
-                        Market Adjusted
-                      </span>
-                    </div>
                     <div className="text-2xl sm:text-3xl font-sans font-black text-primary tracking-tight">
-                      {currency === "INR" ? plan.price : plan.priceUSD}
+                      Contact for a quote
                     </div>
                     <div className="text-[10px] uppercase tracking-widest text-foreground/30 font-bold mt-1.5">
-                      per {plan.period}
+                      Quoted per project after scoping
                     </div>
                   </div>
 
@@ -392,7 +316,7 @@ export default function Pricing() {
             Estimate Your <span className="text-primary">System.</span>
           </h2>
           <p className="text-lg text-foreground/50 max-w-xl mx-auto font-light">
-            Toggle building blocks below to construct your custom platform architecture and receive a dynamic cost telemetry matrix.
+            Toggle building blocks below to outline your platform's scope, then send it with your project brief for a quote.
           </p>
         </div>
 
@@ -410,7 +334,7 @@ export default function Pricing() {
                     role="checkbox"
                     aria-checked={isSelected}
                     tabIndex={0}
-                    aria-label={`Include ${item.name} in estimate (${currency === "INR" ? `₹${item.costINR.toLocaleString()}` : `$${item.costUSD.toLocaleString()}`}): ${item.desc}`}
+                    aria-label={`Include ${item.name} in scope: ${item.desc}`}
                     onClick={() => handleToggleItem(item.id)}
                     onKeyDown={(e) => {
                       if (e.key === "Enter" || e.key === " ") {
@@ -449,8 +373,8 @@ export default function Pricing() {
                     </div>
 
                     <div className="text-right border-t border-border/40 pt-4 mt-auto">
-                      <span className={`text-sm font-mono font-black transition-all duration-300 ${isSelected ? "text-primary text-glow text-base" : "text-primary/70"}`}>
-                        {currency === "INR" ? `+₹${item.costINR.toLocaleString()}` : `+$${item.costUSD.toLocaleString()}`}
+                      <span className="text-sm font-mono font-black text-primary/70">
+                        In scope
                       </span>
                     </div>
                   </div>
@@ -467,7 +391,7 @@ export default function Pricing() {
               
               <div className="relative z-10 flex flex-col h-full font-mono">
                 <div className="flex justify-between items-center border-b border-border/80 pb-6 mb-6">
-                  <span className="text-[10px] uppercase font-bold text-foreground/30 tracking-widest">SYSTEM QUOTE SPEC</span>
+                  <span className="text-[10px] uppercase font-bold text-foreground/30 tracking-widest">YOUR PROJECT SCOPE</span>
                   <Badge className="bg-primary/10 text-primary border-primary/20 uppercase text-[8px] tracking-widest">
                     Live Telemetry
                   </Badge>
@@ -489,9 +413,7 @@ export default function Pricing() {
                             className="flex items-start justify-between text-xs gap-4 overflow-hidden"
                           >
                             <span className="text-foreground/60 text-left line-clamp-1">{item.name}</span>
-                            <span className="text-foreground font-bold shrink-0">
-                              {currency === "INR" ? `₹${item.costINR.toLocaleString()}` : `$${item.costUSD.toLocaleString()}`}
-                            </span>
+                            <span className="text-foreground font-bold shrink-0 text-primary">✓</span>
                           </motion.div>
                         );
                       })}
@@ -500,25 +422,25 @@ export default function Pricing() {
                 </div>
 
                 <div className="border-t border-border/80 pt-6 mb-8">
-                  <div className="flex justify-between items-end">
-                    <div>
-                      <div className="text-[9px] uppercase font-bold text-foreground/30 tracking-widest mb-1">Total Estimated Investment</div>
-                      <div className="text-3xl font-black text-primary tracking-tighter font-sans">
-                        {currency === "INR" ? `₹${getCalculatedTotal().toLocaleString()}` : `$${getCalculatedTotal().toLocaleString()}`}
-                      </div>
+                  <div>
+                    <div className="text-[9px] uppercase font-bold text-foreground/30 tracking-widest mb-1">Your Scope</div>
+                    <div className="text-xl font-black text-primary tracking-tighter font-sans">
+                      {selectedCalcItems.length} module{selectedCalcItems.length === 1 ? "" : "s"} selected
                     </div>
-                    <span className="text-[10px] uppercase font-bold text-foreground/30 tracking-widest">{currency} Mode</span>
+                    <p className="text-xs text-foreground/50 font-light mt-2 leading-relaxed">
+                      Every project is quoted individually after scoping. Copy your scope and send it with your brief.
+                    </p>
                   </div>
                 </div>
 
                 <div className="space-y-3">
                   <Button
-                    onClick={handleCopyQuote}
+                    onClick={handleCopyScope}
                     variant="outline"
                     className="w-full h-12 rounded-xl text-[10px] uppercase tracking-widest font-bold flex items-center justify-center gap-2 border-border text-foreground hover:bg-foreground/5 transition-all"
                   >
                     <Clipboard size={14} />
-                    {copied ? "Copied Spec!" : "Copy Configuration Spec"}
+                    {copied ? "Copied Scope!" : "Copy Scope"}
                   </Button>
 
                   <Link to="/contact" className="block w-full">
@@ -550,7 +472,7 @@ export default function Pricing() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {ADD_ONS.map((addon, i) => (
             <motion.div
-              key={addon.name}
+              key={addon}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -562,11 +484,11 @@ export default function Pricing() {
                   <Check size={14} className="text-primary" />
                 </div>
                 <span className="text-sm font-medium text-foreground/70 group-hover:text-foreground transition-colors">
-                  {addon.name}
+                  {addon}
                 </span>
               </div>
-              <span className="text-primary font-black text-sm tracking-tight whitespace-nowrap ml-4">
-                {currency === "INR" ? addon.price : addon.priceUSD}
+              <span className="text-primary font-bold text-xs tracking-wide whitespace-nowrap ml-4">
+                Quoted per project
               </span>
             </motion.div>
           ))}
@@ -582,8 +504,8 @@ export default function Pricing() {
               Talk to <span className="text-primary">Arch.</span>
             </h2>
             <p className="text-lg text-foreground/50 font-light leading-relaxed mb-10">
-              Not sure which tier fits your project? Our AI Strategist will ask the right questions and recommend the
-              exact service scope — for free, in real time. Or speak to our team directly on WhatsApp.
+              Not sure which engagement fits your project? Our AI Strategist will ask the right questions and recommend the
+              exact service scope — for free, in real time. Or email the founder directly.
             </p>
             <div className="flex flex-wrap items-center gap-4">
               <Link to="/contact">
@@ -592,13 +514,11 @@ export default function Pricing() {
                 </Button>
               </Link>
               <a
-                href="https://wa.me/919520535135?text=Hello%20Codecyclon%2C%20I%20have%20a%20question%20regarding%20software%20pricing%20and%20packages."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="h-14 px-6 bg-[#25D366] text-white rounded-2xl font-bold uppercase tracking-widest text-[11px] hover:brightness-110 transition-all shadow-lg shadow-[#25D366]/20 flex items-center gap-2"
+                href="mailto:harshvortex001@gmail.com"
+                className="h-14 px-6 bg-primary text-background rounded-2xl font-bold uppercase tracking-widest text-[11px] hover:brightness-110 transition-all shadow-lg shadow-primary/20 flex items-center gap-2"
               >
-                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.347-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.876 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-                Chat on WhatsApp
+                <MessageSquare size={16} />
+                harshvortex001@gmail.com
               </a>
             </div>
           </div>
@@ -608,7 +528,7 @@ export default function Pricing() {
               { q: "Do you work with international clients?", a: "Yes. We deliver globally. Invoicing is available in INR and USD." },
               { q: "Is there a discovery call before kickoff?", a: "Always. Every project begins with a 30-minute technical alignment session — no charge." },
               { q: "What if my project scope changes?", a: "We scope via milestones. Scope adjustments are discussed transparently and repriced fairly." },
-              { q: "Do you offer payment plans?", a: "Yes. For projects above ₹30,000 we split into 2 to 3 milestone-based installments." },
+              { q: "Do you offer payment plans?", a: "Yes. For larger projects we split into 2 to 3 milestone-based installments." },
             ].map((item, i) => (
               <motion.div
                 key={i}

@@ -722,7 +722,7 @@ export default function CaseStudy({ data }: CaseStudyProps) {
                         <div className="flex justify-center text-primary">↓</div>
                         <div className="p-4 rounded-xl bg-primary text-background text-center font-bold">
                           <div className="text-xs font-mono uppercase tracking-wider opacity-90">OUTPUT</div>
-                          <div>Zero-Conflict Global Timetable Matrix (8.4s)</div>
+                          <div>Constraint-Checked Global Timetable Matrix</div>
                         </div>
                       </div>
                     </div>
@@ -775,7 +775,7 @@ export default function CaseStudy({ data }: CaseStudyProps) {
                         <div>
                           <div className="flex justify-between text-xs font-mono mb-1">
                             <span className="text-foreground/70">Manual Scheduling Time</span>
-                            <span className="font-bold text-rose-500">40 - 56 Hours</span>
+                            <span className="font-bold text-rose-500">Days of manual work</span>
                           </div>
                           <div className="h-3 w-full bg-border rounded-full overflow-hidden">
                             <div className="h-full bg-rose-500 rounded-full w-full" />
@@ -784,7 +784,7 @@ export default function CaseStudy({ data }: CaseStudyProps) {
                         <div>
                           <div className="flex justify-between text-xs font-mono mb-1">
                             <span className="text-foreground/70">Naive Backtracking Solver</span>
-                            <span className="font-bold text-amber-500">288 Seconds (~4.8m)</span>
+                            <span className="font-bold text-amber-500">Minutes</span>
                           </div>
                           <div className="h-3 w-full bg-border rounded-full overflow-hidden">
                             <div className="h-full bg-amber-500 rounded-full w-[25%]" />
@@ -793,7 +793,7 @@ export default function CaseStudy({ data }: CaseStudyProps) {
                         <div>
                           <div className="flex justify-between text-xs font-mono mb-1">
                             <span className="text-foreground/70">EduScheduler (CSP + Genetic Annealing)</span>
-                            <span className="font-bold text-emerald-500">8.4 Seconds (99.7% Reduction)</span>
+                            <span className="font-bold text-emerald-500">Seconds</span>
                           </div>
                           <div className="h-3 w-full bg-border rounded-full overflow-hidden">
                             <div className="h-full bg-emerald-500 rounded-full w-[4%]" />

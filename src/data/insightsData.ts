@@ -12,8 +12,8 @@ export const INSIGHTS_ARTICLES: InsightArticle[] = [
     date: "Oct 2026",
     readTime: "8 min read",
     author: {
-      name: "Harsh Sharma",
-      role: "Lead Systems & Security Architect",
+      name: "Harsh Vardhan",
+      role: "Founder & CEO, Codecyclon",
     },
     desc: "Why perimeter firewalls inevitably fail in distributed microservice deployments, and how we engineer cryptographically attested, zero-trust distributed backends.",
     tableOfContents: [
@@ -35,7 +35,7 @@ export const INSIGHTS_ARTICLES: InsightArticle[] = [
         callout: {
           type: "warning",
           title: "The Lateral Movement Metric",
-          body: "Over 82% of enterprise data exfiltrations originate from compromised internal credentials traversing east-west service boundaries without mutual authentication.",
+          body: "Most enterprise data exfiltrations originate from compromised internal credentials traversing east-west service boundaries without mutual authentication.",
         },
       },
       {
@@ -67,7 +67,7 @@ export const INSIGHTS_ARTICLES: InsightArticle[] = [
         paragraphs: [
           "Attestation is only half the equation; transit security is the other. In our zero-trust mesh, all east-west microservice traffic is encrypted using Mutual TLS 1.3 with forward secrecy. Both client and server present SVID certificates during the cryptographic handshake, verifying both origin and target validity before a single byte of payload is parsed.",
           "To bypass the high user-space context-switching penalties historically associated with service meshes, we engineer transport using eBPF (Extended Berkeley Packet Filter) socket-layer routing. By intercepting TCP stream connections directly at the Linux kernel socket level (sockops), TLS handshakes and packet transfers bypass overhead while maintaining end-to-end cryptographic boundaries.",
-          "The consequence is profound: full mutual encryption and micro-segmentation with less than 0.8ms added transit latency across cluster nodes.",
+          "The consequence is meaningful: full mutual encryption and micro-segmentation with minimal added transit latency across cluster nodes.",
         ],
       },
       {
@@ -75,12 +75,12 @@ export const INSIGHTS_ARTICLES: InsightArticle[] = [
         heading: "4. Ephemeral Tokens & Dynamic Revocation",
         paragraphs: [
           "Beyond network-level transport, application-level authorization requires fine-grained, policy-as-code enforcement. We couple SPIFFE workload identity with Open Policy Agent (OPA) / Rego engines to evaluate authorization decisions locally on every call.",
-          "Instead of static API keys or persistent database passwords, microservices exchange scoped, ephemeral asymmetric JWTs minted on demand with maximum 15-minute lifespans. If anomaly telemetry detects suspicious batch-read behavior—such as a user-service querying 50,000 ledger rows in three seconds—automated revocation webhooks broadcast tombstone entries to in-memory Redis sentinel clusters in sub-10 milliseconds, instantly severing active sessions.",
+          "Instead of static API keys or persistent database passwords, microservices exchange scoped, ephemeral asymmetric JWTs minted on demand with short lifespans. If anomaly telemetry detects suspicious batch-read behavior—such as a user-service querying an unusually large number of ledger rows in seconds—automated revocation webhooks broadcast tombstone entries to in-memory Redis sentinel clusters, severing active sessions quickly.",
         ],
         callout: {
           type: "metric",
-          title: "Revocation Propagation SLA",
-          body: "Sub-10ms global tombstone propagation across edge nodes prevents exfiltration before database buffers can flush anomalous query results.",
+          title: "Fast Revocation",
+          body: "Rapid tombstone propagation across edge nodes cuts off exfiltration before database buffers can flush anomalous query results.",
         },
       },
       {
@@ -95,7 +95,7 @@ export const INSIGHTS_ARTICLES: InsightArticle[] = [
           "Perimeters are obsolete; assume the hostile actor is already inside your VPC.",
           "Bind identities to cryptographic machine attestation, never static IP ranges or long-lived API keys.",
           "Kernel-level eBPF routing enables zero-overhead Mutual TLS 1.3 across high-velocity microservices.",
-          "Decouple authorization into policy-as-code engines with sub-10ms active revocation capabilities.",
+          "Decouple authorization into policy-as-code engines with fast active revocation.",
         ],
       },
     ],
@@ -104,19 +104,19 @@ export const INSIGHTS_ARTICLES: InsightArticle[] = [
   {
     slug: "custom-llm-cores",
     title: "Building Custom LLM Cores",
-    subtitle: "Orchestrating Sub-100ms Vector Retrieval & Private Agentic RAG",
+    subtitle: "Orchestrating Low-Latency Vector Retrieval & Private Agentic RAG",
     category: "Neural Integrations",
     date: "Aug 2026",
     readTime: "10 min read",
     author: {
-      name: "Vinod Kumar",
-      role: "Chief AI Architect",
+      name: "Harsh Vardhan",
+      role: "Founder & CEO, Codecyclon",
     },
     desc: "A deep architectural breakdown on orchestrating low-latency vector retrieval pipelines, hybrid search indexation, and data privacy isolation for enterprise LLM agents.",
     tableOfContents: [
       { id: "rag-drift", title: "1. The Failure Modes of Naive RAG" },
       { id: "hybrid-search", title: "2. Dual-Path Hybrid Search (BM25 + HNSW)" },
-      { id: "sub-100ms-latency", title: "3. Architecting the Sub-100ms Pipeline" },
+      { id: "low-latency-pipeline", title: "3. Architecting a Low-Latency Pipeline" },
       { id: "context-hardening", title: "4. Zero-Retention Memory & Privacy Fortification" },
       { id: "production-metrics", title: "5. Real-World Benchmarks & Architecture" },
     ],
@@ -132,7 +132,7 @@ export const INSIGHTS_ARTICLES: InsightArticle[] = [
         callout: {
           type: "warning",
           title: "The Dilution Penalty",
-          body: "When context windows exceed 40% noise, model instruction-following accuracy drops by up to 34%, regardless of parameter scale.",
+          body: "When context windows are mostly noise, model instruction-following accuracy drops sharply, regardless of parameter scale.",
         },
       },
       {
@@ -172,17 +172,17 @@ export function calculateRRF(
         },
       },
       {
-        sectionId: "sub-100ms-latency",
-        heading: "3. Architecting the Sub-100ms Pipeline",
+        sectionId: "low-latency-pipeline",
+        heading: "3. Architecting a Low-Latency Pipeline",
         paragraphs: [
-          "To smash the latency ceiling, we eliminate serial HTTP hops across the retrieval stack. The embedding model is served on edge inference nodes using ONNX Runtime with TensorRT optimizations, generating vector coordinates in sub-8ms.",
-          "The vector index resides directly in memory using scalar quantization (SQ8) or product quantization (PQ), compressing memory footprints by 75% without sacrificing recall accuracy. The entire vector lookup, cross-ranking, and reranking stage completes in under 35ms.",
-          "When invoking the generative model, we stream tokens immediately via SSE (Server-Sent Events) with speculative decoding. By predicting common boilerplate tokens using an ultra-lightweight draft model (1B parameter) while the primary reasoning model verifies tokens in parallel, First-Token-Time (TTFT) drops to 95ms.",
+          "To bring the latency ceiling down, we eliminate serial HTTP hops across the retrieval stack. The embedding model is served on edge inference nodes using ONNX Runtime with TensorRT optimizations, generating vector coordinates in milliseconds.",
+          "The vector index resides directly in memory using scalar quantization (SQ8) or product quantization (PQ), compressing memory footprints substantially without sacrificing recall accuracy. The entire vector lookup, cross-ranking, and reranking stage completes in tens of milliseconds.",
+          "When invoking the generative model, we stream tokens immediately via SSE (Server-Sent Events) with speculative decoding. By predicting common boilerplate tokens using an ultra-lightweight draft model (1B parameter) while the primary reasoning model verifies tokens in parallel, time-to-first-token comes down sharply.",
         ],
         callout: {
           type: "metric",
-          title: "Benchmarked TTFT Reduction",
-          body: "By implementing quantized HNSW and speculative edge streaming, Time-to-First-Token dropped from 1,240ms to 92ms on 40,000 document corpuses.",
+          title: "Design Goal: Fast First Token",
+          body: "Quantized HNSW plus speculative edge streaming is designed to bring time-to-first-token down from over a second to well under a quarter of a second on large document corpuses.",
         },
       },
       {
@@ -198,14 +198,14 @@ export function calculateRRF(
         sectionId: "production-metrics",
         heading: "5. Real-World Benchmarks & Architecture",
         paragraphs: [
-          "We deployed this custom neural core architecture across our internal enterprise operations and client fintech solutions. The audited performance metrics speak directly to the efficacy of the methodology:",
-          "• Vector Retrieval Latency: 28ms median (down from 320ms on vanilla cloud vector databases).\n• Information Precision: 94.2% top-3 retrieval relevancy score on domain-specific regulatory filings.\n• End-to-End Stream Handshake: 110ms average TTFT across global edge clients.\n• Memory Footprint: 2.1GB RAM for 500,000 indexed technical document chunks.",
+          "This architecture is what we build toward in our own R&D and client work: retrieval that feels instant, answers grounded in the source documents, and a memory footprint small enough to run on modest infrastructure.",
+          "• Vector retrieval: in-memory quantized indexes instead of round-trips to a cloud vector database.\n• Information precision: hybrid BM25 + vector search with reciprocal rank fusion, so exact keys and semantic matches both count.\n• Streaming: tokens stream from the first token, not after the full response is generated.\n• Memory footprint: quantized indexes keep large document collections in RAM.",
           "When you build neural cores as high-performance distributed systems rather than simplistic API wrappers, AI ceases to be an unpredictable novelty and becomes an ultra-fast, hardened operational foundation.",
         ],
         keyTakeaways: [
           "Never rely on naive chunking; structure knowledge around logical syntactic nodes.",
           "Combine dense semantic vectors with sparse BM25 indexing via Reciprocal Rank Fusion.",
-          "Quantize vector indices to memory to achieve sub-35ms retrieval times.",
+          "Quantize vector indices to memory to keep retrieval fast.",
           "Enforce zero-retention ephemeral memory buffers and deterministic PII redaction.",
         ],
       },
